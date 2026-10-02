@@ -1,8 +1,8 @@
 import httpx
 import pytest
 
-from literature_agent import build_literature_graph
-from tools import search_chembl, search_europepmc
+from agents.literature_agent import build_literature_graph
+from agents.literature_agent.tools import search_chembl, search_europepmc
 
 SPEC = {"disease": "Y", "target_name": "X", "objective": "inhibitors"}
 

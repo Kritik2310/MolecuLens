@@ -8,8 +8,8 @@ import sys
 
 from groq import Groq
 
-from literature_agent import build_literature_graph
-from tools import search_chembl, search_europepmc, search_pubmed
+from . import build_literature_graph
+from .tools import search_chembl, search_europepmc, search_pubmed
 
 
 PREFERRED = ["llama-3.3-70b", "gpt-oss-120b", "llama-3.1-70b", "llama-3.1-8b-instant", "gpt-oss-20b", "llama"]
