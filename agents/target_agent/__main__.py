@@ -9,6 +9,15 @@ from .config import Config
 from .pipeline import output_path, run_target_agent
 
 
+def print_completion(report: dict, saved_path) -> None:
+    warnings = report.get("warnings", [])
+    if warnings:
+        print(f"Completed with status '{report['status']}' ({len(warnings)} warning(s)).")
+    else:
+        print(f"Completed with status '{report['status']}'.")
+    print(f"Report generated: {saved_path}")
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(prog="target_agent", description="MolecuLens Biology/Target Agent")
     ap.add_argument("--objective", help="Free-text objective, e.g. 'Find small-molecule inhibitors for EGFR in lung cancer'")
@@ -28,6 +37,7 @@ def main(argv=None) -> int:
         cfg.output_dir = a.out
     if a.no_cache:
         cfg.use_cache = False
+    print("Running Biology/Target Agent...", flush=True)
     report = run_target_agent(a.objective, target=a.target, gene=a.gene, disease=a.disease, run_id=a.run_id, cfg=cfg)
     target = report.get("target", {})
     disease = report.get("disease", {})
@@ -36,9 +46,7 @@ def main(argv=None) -> int:
         target.get("gene_symbol") or target.get("name", ""),
         disease.get("name", ""),
     )
-    print(f"status: {report['status']}  ->  {saved_path}", file=sys.stderr)
-    for w in report.get("warnings", []):
-        print(f"  warning: {w}", file=sys.stderr)
+    print_completion(report, saved_path)
     if a.print:
         print(json.dumps(report, indent=2, ensure_ascii=False))
     return 0 if report["status"] != "failed" else 1

@@ -4,6 +4,7 @@ import tempfile
 import unittest
 
 from agents.target_agent import Config, run_target_agent, validate_report
+from agents.target_agent.__main__ import print_completion
 from agents.target_agent.evidence import noisy_or, verify_quote, literature_confidence
 from agents.target_agent.http_client import HttpClient
 from agents.target_agent.tests.fakes import ABSTRACT, FakeLLM, FakeSession
@@ -17,6 +18,24 @@ def make(overrides=None, llm="fake"):
 
 
 class Helpers(unittest.TestCase):
+    def test_completion_output_is_concise_and_shows_report_path(self):
+        from io import StringIO
+        from contextlib import redirect_stdout
+
+        output = StringIO()
+        with redirect_stdout(output):
+            print_completion(
+                {"status": "partial", "warnings": ["source warning details"]},
+                "outputs/report.json",
+            )
+
+        self.assertEqual(
+            output.getvalue(),
+            "Completed with status 'partial' (1 warning(s)).\n"
+            "Report generated: outputs/report.json\n",
+        )
+        self.assertNotIn("source warning details", output.getvalue())
+
     def test_default_groq_model_is_current(self):
         self.assertEqual(Config().groq_model, "openai/gpt-oss-120b")
 

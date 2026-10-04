@@ -2,7 +2,7 @@ import httpx
 import pytest
 
 from agents.literature_agent import build_literature_graph
-from agents.literature_agent.run_live import default_output_path
+from agents.literature_agent.run_live import default_output_path, print_completion
 from agents.literature_agent.tools import search_chembl, search_europepmc
 
 SPEC = {"disease": "Y", "target_name": "X", "objective": "inhibitors"}
@@ -28,6 +28,21 @@ def test_default_output_path_identifies_agent_and_query(tmp_path):
     first.touch()
     second = default_output_path("EGFR", "non-small cell lung cancer", tmp_path)
     assert second.name.startswith("run_") and "_002_literature_agent_" in second.name
+
+
+def test_completion_output_is_concise_and_includes_report_path(capsys, tmp_path):
+    report_path = tmp_path / "literature_report.json"
+    print_completion({
+        "papers": [{}] * 8,
+        "claims": [{}] * 55,
+        "errors": [],
+        "trace": ["verbose trace"],
+        "chembl": {"verbose": "summary"},
+    }, report_path)
+
+    output = capsys.readouterr().out
+    assert output == f"Completed: 8 papers, 55 claims.\nReport saved to: {report_path}\n"
+    assert "trace" not in output and "chembl" not in output
 
 
 def fake_llm(prompt):

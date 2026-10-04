@@ -136,6 +136,9 @@ report:
 python -m agents.literature_agent.run_live "EGFR" "non-small cell lung cancer" --out outputs\egfr_literature.json
 ```
 
+The terminal shows a short running message and a completion message with the report
+path. Detailed papers, claims, and any source errors are saved in the JSON report.
+
 Show command help:
 
 ```powershell
@@ -179,6 +182,9 @@ python -m agents.target_agent --help
 
 The Target Agent saves reports to `OUTPUT_DIR` (default `outputs`). Its report
 filename includes the run ID, agent name, and sanitized target/disease labels.
+In the terminal it shows a short running message and a completion status with the
+report path; detailed warnings and report data remain in the saved JSON. Use
+`--print` only when you want the full JSON echoed to the terminal.
 
 ## Run both agents
 

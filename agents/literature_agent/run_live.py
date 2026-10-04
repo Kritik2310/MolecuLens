@@ -37,6 +37,15 @@ def default_output_path(target: str, disease: str, output_dir: Path | str | None
     return output_dir / f"{date_prefix}{run_number:03d}_literature_agent_{query}.json"
 
 
+def print_completion(out: dict, output_path: Path) -> None:
+    errors = out.get("errors", [])
+    if errors:
+        print(f"Completed with {len(errors)} warning(s).")
+    else:
+        print(f"Completed: {len(out['papers'])} papers, {len(out['claims'])} claims.")
+    print(f"Report saved to: {output_path}")
+
+
 def pick_model(client) -> str:
     """Choose a model your key can actually use, from Groq's live model list."""
     ids = [m.id for m in client.models.list().data]
@@ -50,7 +59,6 @@ def pick_model(client) -> str:
 def make_llm():
     client = Groq(api_key=os.environ["GROQ_API_KEY"], max_retries=3)
     model = os.getenv("GROQ_MODEL") or pick_model(client)
-    print("Using Groq model:", model)
 
     def llm_json(prompt: str) -> dict:
         resp = client.chat.completions.create(
@@ -74,6 +82,7 @@ if __name__ == "__main__":
     sources = args.sources.split(",")
     email, ncbi_key = os.getenv("NCBI_EMAIL", ""), os.getenv("NCBI_API_KEY", "")
 
+    print(f"Running Literature Agent for {target} - {disease}...", flush=True)
     graph = build_literature_graph(
         make_llm(),
         text_searchers={
@@ -87,16 +96,8 @@ if __name__ == "__main__":
         "strategy": {"max_papers": 8, "sources": sources},
     })
 
-    print("ChEMBL summary:", json.dumps(out.get("chembl"), indent=2))
-    print(f"{len(out['papers'])} papers, {len(out['claims'])} claims, {len(out.get('errors', []))} errors")
-    for t in out.get("trace", []):
-        print("trace:", t)
-    for e in out.get("errors", []):
-        print("error:", e)
     output_path.parent.mkdir(parents=True, exist_ok=True)
     with output_path.open("w", encoding="utf-8") as f:
         json.dump({"chembl": out.get("chembl"), "papers": out["papers"], "claims": out["claims"],
                    "errors": out.get("errors", [])}, f, indent=2)
-    print(f"Full output saved to {output_path}")
-    for c in out["claims"][:3]:
-        print(json.dumps(c, indent=2))
+    print_completion(out, output_path)
