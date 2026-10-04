@@ -1,2 +1,10 @@
 __pycache__/
 *.py[cod]
+outputs/
+**/.env
+**/.venv/
+**/.cache/
+**/live_output.json
+agents/literature_agent/.env
+agents/target_agent/.env
+agents/target_agent/.cache/

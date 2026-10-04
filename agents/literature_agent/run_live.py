@@ -2,11 +2,19 @@
 Usage:  python run_live.py "TARGET NAME" "DISEASE NAME" [chembl,pubmed,europepmc]
 Env:    GROQ_API_KEY (required), GROQ_MODEL (optional), NCBI_EMAIL (recommended), NCBI_API_KEY (optional)
 """
+import argparse
 import json
 import os
-import sys
+import re
+from datetime import datetime, timezone
+from pathlib import Path
 
 from groq import Groq
+from dotenv import load_dotenv
+
+
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
+load_dotenv(Path(__file__).resolve().parent / ".env", override=True)
 
 if __package__:
     from . import build_literature_graph
@@ -17,6 +25,16 @@ else:
 
 
 PREFERRED = ["llama-3.3-70b", "gpt-oss-120b", "llama-3.1-70b", "llama-3.1-8b-instant", "gpt-oss-20b", "llama"]
+
+
+def default_output_path(target: str, disease: str, output_dir: Path | str | None = None) -> Path:
+    output_dir = Path(output_dir) if output_dir is not None else PROJECT_ROOT / "outputs"
+    date_prefix = f"run_{datetime.now(timezone.utc):%Y_%m_%d}_"
+    existing = output_dir.glob(f"{date_prefix}*_literature_agent_*.json")
+    run_number = sum(1 for _ in existing) + 1
+    query = re.sub(r"[^a-z0-9]+", "_", f"{target}_{disease}".lower()).strip("_")
+    query = query[:80].rstrip("_") or "unspecified_query"
+    return output_dir / f"{date_prefix}{run_number:03d}_literature_agent_{query}.json"
 
 
 def pick_model(client) -> str:
@@ -44,9 +62,16 @@ def make_llm():
 
 
 if __name__ == "__main__":
-    target = sys.argv[1] if len(sys.argv) > 1 else "TARGET"
-    disease = sys.argv[2] if len(sys.argv) > 2 else "DISEASE"
-    sources = sys.argv[3].split(",") if len(sys.argv) > 3 else ["chembl", "pubmed", "europepmc"]
+    parser = argparse.ArgumentParser(description="Run the MolecuLens literature agent.")
+    parser.add_argument("target", nargs="?", default="TARGET")
+    parser.add_argument("disease", nargs="?", default="DISEASE")
+    parser.add_argument("sources", nargs="?", default="chembl,pubmed,europepmc")
+    parser.add_argument("--out", type=Path,
+                        help="JSON output file (default: dated, query-labeled file under outputs/)")
+    args = parser.parse_args()
+    target, disease = args.target, args.disease
+    output_path = args.out or default_output_path(target, disease)
+    sources = args.sources.split(",")
     email, ncbi_key = os.getenv("NCBI_EMAIL", ""), os.getenv("NCBI_API_KEY", "")
 
     graph = build_literature_graph(
@@ -68,9 +93,10 @@ if __name__ == "__main__":
         print("trace:", t)
     for e in out.get("errors", []):
         print("error:", e)
-    with open("live_output.json", "w") as f:
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    with output_path.open("w", encoding="utf-8") as f:
         json.dump({"chembl": out.get("chembl"), "papers": out["papers"], "claims": out["claims"],
                    "errors": out.get("errors", [])}, f, indent=2)
-    print("Full output saved to live_output.json")
+    print(f"Full output saved to {output_path}")
     for c in out["claims"][:3]:
         print(json.dumps(c, indent=2))

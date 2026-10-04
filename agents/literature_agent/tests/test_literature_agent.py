@@ -2,6 +2,7 @@ import httpx
 import pytest
 
 from agents.literature_agent import build_literature_graph
+from agents.literature_agent.run_live import default_output_path
 from agents.literature_agent.tools import search_chembl, search_europepmc
 
 SPEC = {"disease": "Y", "target_name": "X", "objective": "inhibitors"}
@@ -19,6 +20,14 @@ P1_EPMC = paper("PMID:1", "1", None, "T1", "", 2024, "europepmc")
 P2 = paper("PMID:2", "2", None, "T2", "We describe an assay for X.", 2022, "pubmed")
 P3_NOABS = paper("PMID:3", "3", None, "T3", "", 2023, "pubmed")
 SUMMARY = {"found": True, "target_chembl_id": "CHEMBL1", "potent_activity_total": 120}
+
+
+def test_default_output_path_identifies_agent_and_query(tmp_path):
+    first = default_output_path("EGFR", "non-small cell lung cancer", tmp_path)
+    assert first.name.endswith("_literature_agent_egfr_non_small_cell_lung_cancer.json")
+    first.touch()
+    second = default_output_path("EGFR", "non-small cell lung cancer", tmp_path)
+    assert second.name.startswith("run_") and "_002_literature_agent_" in second.name
 
 
 def fake_llm(prompt):
@@ -52,6 +61,18 @@ def test_merges_sources_and_chembl_ranks_first():
 def test_hallucinated_quote_dropped():
     out = run({"pubmed": lambda q, n: [P1_PUBMED]})
     assert len(out["claims"]) == 1 and out["claims"][0]["paper_id"] == "PMID:1"
+
+
+def test_claim_extraction_accepts_list_response():
+    def list_response(prompt):
+        if "VERIFICATION TASK" in prompt:
+            return {"verifications": [{"index": 0, "status": "supported", "reason": "Directly stated."}]}
+        return [{"type": "mechanism", "text": "X drives P", "entities": ["X", "P"],
+                 "quote": "Protein X drives pathway P in disease Y."}]
+
+    out = run({"pubmed": lambda q, n: [P1_PUBMED]}, llm=list_response)
+    assert len(out["claims"]) == 1
+    assert out["claims"][0]["verification_status"] == "supported"
 
 
 def test_claim_verifier_flags_unsupported_overstatement():

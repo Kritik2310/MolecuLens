@@ -94,11 +94,11 @@ def merge_papers(raw: list[dict]) -> tuple[list[dict], int]:
     return kept, no_abs
 
 
-def build_literature_graph(llm_json: Callable[[str], dict],
+def build_literature_graph(llm_json: Callable[[str], dict | list],
                            text_searchers: dict[str, Callable[[str, int], list[dict]]],
                            chembl_search: Callable[[str, int], dict] | None = None,
                            checkpointer=None):
-    """llm_json(prompt) -> dict.
+    """llm_json(prompt) -> JSON object or list.
     text_searchers = {"pubmed": fn(query, limit), "europepmc": fn}.
     chembl_search(target_name, limit) -> {"summary": {...}, "papers": [...]}."""
 
@@ -156,8 +156,20 @@ def build_literature_graph(llm_json: Callable[[str], dict],
             except Exception as e:
                 errors.append({"node": "extract_claims", "paper": p["paper_id"], "message": str(e)})
                 continue
+            if isinstance(out, list):
+                extracted_claims = out
+            elif isinstance(out, dict):
+                extracted_claims = out.get("claims", [])
+            else:
+                errors.append({"node": "extract_claims", "paper": p["paper_id"],
+                               "message": "LLM response must be a JSON object or claims list"})
+                continue
+            if not isinstance(extracted_claims, list) or any(not isinstance(c, dict) for c in extracted_claims):
+                errors.append({"node": "extract_claims", "paper": p["paper_id"],
+                               "message": "LLM response claims must be a list of objects"})
+                continue
             paper_claims = []
-            for c in out.get("claims", []):
+            for c in extracted_claims:
                 quote = norm(c.get("quote", ""))
                 if not quote or quote not in norm(p["abstract"]):   # hallucination guard
                     dropped += 1
@@ -173,6 +185,8 @@ def build_literature_graph(llm_json: Callable[[str], dict],
                     claims=json.dumps([{"index": index, "text": claim["text"], "quote": claim["quote"]}
                                        for index, claim in enumerate(paper_claims)], ensure_ascii=False),
                 ))
+                if not isinstance(result, dict):
+                    raise ValueError("Verifier response must be a JSON object")
                 verdicts = result.get("verifications")
                 if not isinstance(verdicts, list):
                     raise ValueError("Verifier response is missing a verifications list")
