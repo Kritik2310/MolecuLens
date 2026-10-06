@@ -26,11 +26,15 @@ def build_queries(names: list[str], disease: str) -> list[str]:
 
 def gather_papers(http: HttpClient, names: list[str], disease: str, max_papers: int, warnings: list[str]) -> list[dict]:
     per_query = []
+    source_warnings = set()
     for q in build_queries(names, disease):
         try:
             per_query.append(europepmc.search(http, q, page_size=max_papers))
         except SourceError as exc:
-            warnings.append(f"Europe PMC: {exc}")
+            warning = f"Europe PMC: {exc}"
+            if warning not in source_warnings:
+                warnings.append(warning)
+                source_warnings.add(warning)
     papers, seen = [], set()
     for rank in range(max_papers):  # interleave queries so both are represented
         for results in per_query:

@@ -32,8 +32,10 @@ CHEMBL_MECH = {"mechanisms": [{"molecule_chembl_id": "CHEMBL111", "mechanism_of_
 CHEMBL_ACT = {"page_meta": {"total_count": 321}, "activities": [
     {"molecule_chembl_id": "CHEMBL222", "pchembl_value": "9.1", "standard_type": "IC50", "standard_value": "0.8", "standard_units": "nM"}]}
 CHEMBL_MOL = {"molecules": [
-    {"molecule_chembl_id": "CHEMBL111", "pref_name": "TESTINIB", "max_phase": "4.0", "molecule_structures": {"standard_inchi_key": "AAAAAAAAAAAAAA-BBBBBBBBBB-C"}},
-    {"molecule_chembl_id": "CHEMBL222", "pref_name": None, "max_phase": None, "molecule_structures": {"standard_inchi_key": "DDDDDDDDDDDDDD-EEEEEEEEEE-F"}}]}
+    {"molecule_chembl_id": "CHEMBL111", "pref_name": "TESTINIB", "max_phase": "4.0", "molecule_structures": {
+        "standard_inchi_key": "AAAAAAAAAAAAAA-BBBBBBBBBB-C", "canonical_smiles": "CCO"}},
+    {"molecule_chembl_id": "CHEMBL222", "pref_name": None, "max_phase": None, "molecule_structures": {
+        "standard_inchi_key": "DDDDDDDDDDDDDD-EEEEEEEEEE-F"}}]}
 
 OT_SEARCH = {"data": {"search": {"hits": [{"id": "EFO_0000001", "name": "fictional lung disease", "description": "x"}]}}}
 OT_DISEASE = {"data": {"disease": {"id": "EFO_0000001", "name": "fictional lung disease",
@@ -98,7 +100,10 @@ class FakeLLM:
                  "study_type": "clinical", "directness": "direct"},
             ]}
         if "evidence" in p:
-            lit = next(e["id"] for e in p["evidence"] if e["source"].startswith("PubMed"))
+            lit = next((e["id"] for e in p["evidence"] if e["source"].startswith("PubMed")), None)
+            if lit is None:
+                return {"mechanisms": [], "pathway_roles": [], "relationships": [],
+                        "uncertainties": [], "summary": "No literature evidence was available."}
             chem = next((e["id"] for e in p["evidence"] if e["source"].startswith("ChEMBL")), lit)
             react = next(e["id"] for e in p["evidence"] if e["source"].startswith("Reactome"))
             return {

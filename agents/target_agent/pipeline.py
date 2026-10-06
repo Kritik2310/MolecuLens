@@ -180,7 +180,8 @@ def run_target_agent(objective: Optional[str] = None, *, target: Optional[str] =
                             use("PubChem")
                     except SourceError:
                         pass
-                ligands_out.append({"name": name, "type": ltype, "chembl_id": cid, "pubchem_cid": pc, "evidence_ids": [eid]})
+                ligands_out.append({"name": name, "type": ltype, "chembl_id": cid, "pubchem_cid": pc,
+                                    "smiles": lg.get("smiles"), "evidence_ids": [eid]})
                 if lg["kind"] == "drug" and len(ligand_rels) < 5:
                     ligand_rels.append({"subject": name, "predicate": ACTION_PREDICATE.get(lg["action"], "modulates"),
                                         "object": gene_symbol, "evidence_ids": [eid]})
@@ -236,7 +237,7 @@ def run_target_agent(objective: Optional[str] = None, *, target: Optional[str] =
         if papers:
             use("Europe PMC (PubMed-indexed)")
             n_claims = literature.extract_claims(llm, store, papers, names, dname, warnings)
-        if n_claims == 0:
+        if papers and n_claims == 0:
             warnings.append("No verified literature claims were extracted.")
 
     # ---- 7. synthesis (LLM text, code-validated ids) -----------------------------

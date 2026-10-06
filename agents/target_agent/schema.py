@@ -44,6 +44,11 @@ def validate_report(r: dict) -> list[str]:
             for i in item.get("evidence_ids", []):
                 if i not in ev_ids:
                     p.append(f"{section}: unknown evidence id {i}")
+    for ligand in r["known_ligands_or_drugs"]:
+        if "smiles" not in ligand:
+            p.append("known_ligands_or_drugs: missing smiles")
+        elif ligand["smiles"] is not None and not isinstance(ligand["smiles"], str):
+            p.append("known_ligands_or_drugs: smiles must be a string or null")
     for m in r["mechanisms"]:
         if not _num01(m.get("confidence")):
             p.append("mechanism confidence out of range")

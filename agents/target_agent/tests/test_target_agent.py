@@ -83,6 +83,8 @@ class Pipeline(unittest.TestCase):
         drugs = {l["name"]: l for l in r["known_ligands_or_drugs"]}
         self.assertEqual(drugs["TESTINIB"]["chembl_id"], "CHEMBL111")
         self.assertEqual(drugs["TESTINIB"]["pubchem_cid"], "4242")
+        self.assertEqual(drugs["TESTINIB"]["smiles"], "CCO")
+        self.assertIsNone(drugs["CHEMBL222"]["smiles"])
         self.assertEqual(drugs["TESTINIB"]["type"], "inhibitor")
         self.assertIn("CHEMBL222", drugs["CHEMBL222"]["name"])  # unnamed compound falls back to its ID
         self.assertEqual(r["provenance"]["versions"]["chembl"], "ChEMBL_TEST")
@@ -129,6 +131,16 @@ class Pipeline(unittest.TestCase):
         self.assertEqual(validate_report(r), [])
         self.assertTrue(any("ChEMBL" in w for w in r["warnings"]))
         self.assertTrue(r["pathways"])  # everything else still delivered
+
+    def test_europe_pmc_outage_is_reported_once_without_claim_extraction_warning(self):
+        cfg, http, llm = make({"europepmc": (503, "unavailable")})
+        r = run_target_agent(target="PKZ", disease="fictional lung disease", run_id="run_test_006",
+                             cfg=cfg, http=http, llm=llm)
+
+        self.assertEqual(r["status"], "partial")
+        self.assertEqual(validate_report(r), [])
+        self.assertEqual(sum("Europe PMC:" in w for w in r["warnings"]), 1)
+        self.assertFalse(any("No verified literature claims" in w for w in r["warnings"]))
 
     def test_no_llm_degrades_gracefully(self):
         cfg, http, _ = make(llm=None)

@@ -30,7 +30,7 @@ For LangGraph later: `graph.add_node("target_agent", target_agent_node)` (from `
 1. **Spec**: use `--target/--gene/--disease`, or let the LLM parse `--objective`.
 2. **UniProt**: resolve the target (accession, gene, organism, function, PDB ids, Reactome/KEGG links).
 3. **Pathways**: Reactome (from UniProt) and KEGG.
-4. **ChEMBL**: drug mechanisms, approved/clinical drugs, most potent measured compounds; PubChem CIDs via InChIKey.
+4. **ChEMBL**: drug mechanisms, approved/clinical drugs, most potent measured compounds; canonical SMILES and PubChem CIDs via InChIKey when available.
 5. **Open Targets**: disease description and top associated targets.
 6. **Europe PMC**: search, then the LLM extracts claims from abstracts.
 7. **Synthesis**: the LLM writes mechanisms, pathway roles, relationships, uncertainties and summary.

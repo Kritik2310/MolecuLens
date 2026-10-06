@@ -65,8 +65,10 @@ def ligand_profile(http: HttpClient, uniprot_id: str, max_ligands: int = 8) -> d
 
     def mol_info(mid: str) -> dict:
         m = mols.get(mid) or {}
+        structures = m.get("molecule_structures") or {}
         return {"name": m.get("pref_name"), "phase": _phase(m.get("max_phase")),
-                "inchikey": (m.get("molecule_structures") or {}).get("standard_inchi_key")}
+                "inchikey": structures.get("standard_inchi_key"),
+                "smiles": structures.get("canonical_smiles")}
 
     drugs = []
     for mid in mech_ids:
