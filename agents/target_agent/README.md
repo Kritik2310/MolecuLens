@@ -56,3 +56,6 @@ when non-empty). `failed` = the target could not be resolved. An unavailable sou
 - Literature comes from Europe PMC (it indexes PubMed), so evidence ids look like `PubMed:<pmid>`. Semantic Scholar is not used.
 - `provenance` also lists `versions` (ChEMBL release, Groq model) for reproducibility. API responses and LLM replies are cached in `.cache/moleculens`.
 - Disease matching to Open Targets takes its top search hit; check `disease.description` if your disease name is unusual.
+
+## Tests
+`python -m unittest discover -s agents/target_agent/tests` (offline, uses fake APIs and a fake LLM).

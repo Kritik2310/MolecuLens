@@ -2,5 +2,6 @@ langgraph>=1.0
 httpx
 groq
 python-dotenv>=1.0
+pytest
 # optional, only for the live run with a real LLM:
 # langchain-anthropic

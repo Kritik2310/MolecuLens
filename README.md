@@ -16,6 +16,8 @@ MolecuLens/
 |   |   |-- tools.py                  # ChEMBL, PubMed, Europe PMC clients
 |   |   |-- .env.example
 |   |   |-- requirements.txt
+|   |   `-- tests/
+|   |       `-- test_literature_agent.py
 |   `-- target_agent/
 |       |-- __init__.py
 |       |-- __main__.py               # Biology/Target Agent CLI
@@ -41,6 +43,10 @@ MolecuLens/
 |       |   |-- opentargets.py
 |       |   |-- pubchem.py
 |       |   `-- uniprot.py
+|       `-- tests/
+|           |-- __init__.py
+|           |-- fakes.py
+|           `-- test_target_agent.py
 |-- outputs/                           # Generated reports (created on first run)
 |-- main.py
 |-- requirements.txt
@@ -200,3 +206,12 @@ outputs\run_2026_10_04_001_target_agent_egfr_non_small_cell_lung_cancer.json
 Each agent maintains its run counter independently. The Literature Agent can also
 be used as a LangGraph node via `build_literature_graph`; the Target Agent exposes
 `target_agent_node` from `agents.target_agent.langgraph_node`.
+
+## Tests
+
+The test suites use fake API/LLM responses and can be run offline:
+
+```powershell
+python -m pytest agents\literature_agent\tests
+python -m unittest discover -s agents\target_agent\tests
+```
