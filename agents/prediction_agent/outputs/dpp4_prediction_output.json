@@ -1,0 +1,152 @@
+{
+  "agent": "PredictionAgent",
+  "run_id": "run_2026_10_07_DPP4_demo_001",
+  "status": "success",
+  "input_summary": {
+    "disease": "Type 2 Diabetes",
+    "target": {
+      "name": "DPP4",
+      "gene_symbol": "DPP4",
+      "uniprot_id": "P27487"
+    },
+    "candidate_count": 5,
+    "valid_candidate_count": 5,
+    "rejected_candidate_count": 0
+  },
+  "model": {
+    "name": "RandomForestClassifier",
+    "version": "demo-0.1",
+    "task": "binary compound-target activity classification",
+    "features": [
+      "Morgan fingerprint (radius=2, 2048 bits)",
+      "Molecular Weight",
+      "LogP",
+      "TPSA",
+      "HBD",
+      "HBA",
+      "Rotatable Bonds"
+    ],
+    "training_metrics": {
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "roc_auc": 1.0
+    },
+    "training_data_note": "DEMO/TOY labels in this repository; replace with processed ChEMBL activity data for real evaluation."
+  },
+  "predictions": [
+    {
+      "rank": 1,
+      "name": "Demo Candidate C",
+      "chembl_id": null,
+      "pubchem_cid": null,
+      "smiles": "Oc1ccccc1",
+      "descriptors": {
+        "molecular_weight": 94.113,
+        "logp": 1.392,
+        "tpsa": 20.23,
+        "hbd": 1,
+        "hba": 1,
+        "rotatable_bonds": 0
+      },
+      "prediction": {
+        "label": "active",
+        "score": 0.98
+      },
+      "source": "demo"
+    },
+    {
+      "rank": 2,
+      "name": "Demo Candidate D",
+      "chembl_id": null,
+      "pubchem_cid": null,
+      "smiles": "CC(=O)c1ccccc1",
+      "descriptors": {
+        "molecular_weight": 120.151,
+        "logp": 1.889,
+        "tpsa": 17.07,
+        "hbd": 0,
+        "hba": 1,
+        "rotatable_bonds": 1
+      },
+      "prediction": {
+        "label": "active",
+        "score": 0.965
+      },
+      "source": "demo"
+    },
+    {
+      "rank": 3,
+      "name": "Demo Candidate E",
+      "chembl_id": null,
+      "pubchem_cid": null,
+      "smiles": "CC(C)C(=O)O",
+      "descriptors": {
+        "molecular_weight": 88.106,
+        "logp": 0.727,
+        "tpsa": 37.3,
+        "hbd": 1,
+        "hba": 1,
+        "rotatable_bonds": 1
+      },
+      "prediction": {
+        "label": "active",
+        "score": 0.92
+      },
+      "source": "demo"
+    },
+    {
+      "rank": 4,
+      "name": "Demo Candidate A",
+      "chembl_id": null,
+      "pubchem_cid": null,
+      "smiles": "CCOc1ccccc1",
+      "descriptors": {
+        "molecular_weight": 122.167,
+        "logp": 2.085,
+        "tpsa": 9.23,
+        "hbd": 0,
+        "hba": 1,
+        "rotatable_bonds": 2
+      },
+      "prediction": {
+        "label": "active",
+        "score": 0.86
+      },
+      "source": "demo"
+    },
+    {
+      "rank": 5,
+      "name": "Demo Candidate B",
+      "chembl_id": null,
+      "pubchem_cid": null,
+      "smiles": "CCN(CC)CC",
+      "descriptors": {
+        "molecular_weight": 101.193,
+        "logp": 1.348,
+        "tpsa": 3.24,
+        "hbd": 0,
+        "hba": 1,
+        "rotatable_bonds": 3
+      },
+      "prediction": {
+        "label": "active",
+        "score": 0.775
+      },
+      "source": "demo"
+    }
+  ],
+  "rejected_candidates": [],
+  "summary": "Computational candidate prioritization completed for Type 2 Diabetes -> DPP4.",
+  "limitations": [
+    "These predictions are computational prioritization results, not proof of drug efficacy.",
+    "The included training labels are synthetic demonstration labels and must not be used for scientific conclusions.",
+    "Experimental validation is required.",
+    "For the research version, train on consistently processed target-specific ChEMBL activity data."
+  ],
+  "provenance": {
+    "candidate_source": "demo_input",
+    "prediction_generated_at": "2026-10-07T00:38:17.039678+00:00"
+  }
+}
