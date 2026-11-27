@@ -327,14 +327,23 @@ if __name__ == "__main__":
         print("\nMolecule Agent Result:")
         print(json.dumps(result, indent=4))
 
-        output_path = (
-            OUTPUT_DIR /
-            f"{selected_target.lower()}_molecule_output.json"
+        # Save a permanent copy of this experiment
+        history_path = (
+            OUTPUT_DIR
+            / "history"
+            / f"{selected_target.lower()}_{result['run_id']}.json"
         )
 
-        save_json(result, output_path)
+        save_json(result, history_path)
+
+        # Also maintain the latest output for easy agent integration
+        latest_path = (
+            OUTPUT_DIR
+            / f"{selected_target.lower()}_molecule_output.json"
+        )
+
+        save_json(result, latest_path)
 
     except (requests.RequestException, ValueError, KeyError) as error:
-
         print("\nMolecule Agent failed:")
         print(error)
