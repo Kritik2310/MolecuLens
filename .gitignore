@@ -1,0 +1,13 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+
+# Editor history
+.history/
+
+# Generated Molecule Agent outputs
+agents/molecule_agent/outputs/
+
+# Environment variables
+.env
