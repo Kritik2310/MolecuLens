@@ -1,0 +1,5 @@
+requests
+rdkit
+pandas
+numpy
+scikit-learn

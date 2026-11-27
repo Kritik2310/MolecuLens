@@ -1,0 +1,93 @@
+{
+    "agent": "MoleculeAgent",
+    "run_id": "run_20261127_081642_40ce6d",
+    "status": "success",
+    "objective": "Find candidate small molecules that may interact with the identified disease-associated target.",
+    "disease": {
+        "name": "Alzheimer's Disease"
+    },
+    "target": {
+        "name": "BACE1",
+        "gene_symbol": "BACE1",
+        "uniprot_id": "P56817",
+        "target_type": "protein"
+    },
+    "candidate_molecules": [
+        {
+            "name": "(4S)-5-[[(2S)-1-[2-(carboxymethyl)-2-[(2S,3S)-3-ethoxycarbonyloxirane-2-carbonyl]hydrazinyl]-3-methyl-1-oxobutan-2-yl]amino]-4-[[(2S)-3-carboxy-2-(phenylmethoxycarbonylamino)propanoyl]amino]-5-oxopentanoic acid",
+            "chembl_id": "CHEMBL39451",
+            "pubchem_cid": 10930554,
+            "smiles": "CCOC(=O)[C@H]1O[C@@H]1C(=O)N(CC(=O)O)NC(=O)[C@@H](NC(=O)[C@H](CCC(=O)O)NC(=O)[C@H](CC(=O)O)NC(=O)OCc1ccccc1)C(C)C",
+            "source": "ChEMBL"
+        },
+        {
+            "name": "5-[[(2S,3R)-1-[2-(carboxymethyl)-2-[(2S,3S)-3-ethoxycarbonyloxirane-2-carbonyl]hydrazinyl]-3-hydroxy-1-oxobutan-2-yl]amino]-4-[[(2S)-4-methyl-2-(phenylmethoxycarbonylamino)pentanoyl]amino]-5-oxopentanoic acid",
+            "chembl_id": "CHEMBL41319",
+            "pubchem_cid": 44286679,
+            "smiles": "CCOC(=O)[C@H]1O[C@@H]1C(=O)N(CC(=O)O)NC(=O)[C@@H](NC(=O)C(CCC(=O)O)NC(=O)[C@H](CC(C)C)NC(=O)OCc1ccccc1)[C@@H](C)O",
+            "source": "ChEMBL"
+        },
+        {
+            "name": "(4S)-5-[[(2S,3R)-1-[2-(carboxymethyl)-2-[(2S,3S)-3-ethoxycarbonyloxirane-2-carbonyl]hydrazinyl]-3-hydroxy-1-oxobutan-2-yl]amino]-4-[[(2S,3S)-3-methyl-2-(phenylmethoxycarbonylamino)pentanoyl]amino]-5-oxopentanoic acid",
+            "chembl_id": "CHEMBL39246",
+            "pubchem_cid": 11251086,
+            "smiles": "CCOC(=O)[C@H]1O[C@@H]1C(=O)N(CC(=O)O)NC(=O)[C@@H](NC(=O)[C@H](CCC(=O)O)NC(=O)[C@@H](NC(=O)OCc1ccccc1)[C@@H](C)CC)[C@@H](C)O",
+            "source": "ChEMBL"
+        },
+        {
+            "name": "(4S)-5-[[(2S)-1-[2-(carboxymethyl)-2-[(2S,3S)-3-ethoxycarbonyloxirane-2-carbonyl]hydrazinyl]-3-methyl-1-oxobutan-2-yl]amino]-5-oxo-4-(phenylmethoxycarbonylamino)pentanoic acid",
+            "chembl_id": "CHEMBL41203",
+            "pubchem_cid": 11376822,
+            "smiles": "CCOC(=O)[C@H]1O[C@@H]1C(=O)N(CC(=O)O)NC(=O)[C@@H](NC(=O)[C@H](CCC(=O)O)NC(=O)OCc1ccccc1)C(C)C",
+            "source": "ChEMBL"
+        },
+        {
+            "name": "5-[[(2S)-1-[2-(carboxymethyl)-2-[(2R,3R)-3-ethoxycarbonyloxirane-2-carbonyl]hydrazinyl]-3-methyl-1-oxobutan-2-yl]amino]-4-[[(2S)-3-carboxy-2-(phenylmethoxycarbonylamino)propanoyl]amino]-5-oxopentanoic acid",
+            "chembl_id": "CHEMBL38598",
+            "pubchem_cid": 44286916,
+            "smiles": "CCOC(=O)[C@@H]1O[C@H]1C(=O)N(CC(=O)O)NC(=O)[C@@H](NC(=O)C(CCC(=O)O)NC(=O)[C@H](CC(=O)O)NC(=O)OCc1ccccc1)C(C)C",
+            "source": "ChEMBL"
+        },
+        {
+            "name": "2-[[[(2S)-2-[[(2S)-3-methyl-2-(3-phenylpropanoylamino)butanoyl]amino]propanoyl]amino]-[(2S,3R)-3-(2-phenylethyl)oxirane-2-carbonyl]amino]acetic acid",
+            "chembl_id": "CHEMBL431714",
+            "pubchem_cid": 44286669,
+            "smiles": "CC(C)[C@H](NC(=O)CCc1ccccc1)C(=O)N[C@@H](C)C(=O)NN(CC(=O)O)C(=O)[C@H]1O[C@@H]1CCc1ccccc1",
+            "source": "ChEMBL"
+        },
+        {
+            "name": "5-[[(2S,3R)-1-[2-(carboxymethyl)-2-[(2R,3R)-3-ethoxycarbonyloxirane-2-carbonyl]hydrazinyl]-3-hydroxy-1-oxobutan-2-yl]amino]-4-[[(2S)-4-methyl-2-(phenylmethoxycarbonylamino)pentanoyl]amino]-5-oxopentanoic acid",
+            "chembl_id": "CHEMBL43583",
+            "pubchem_cid": 44286678,
+            "smiles": "CCOC(=O)[C@@H]1O[C@H]1C(=O)N(CC(=O)O)NC(=O)[C@@H](NC(=O)C(CCC(=O)O)NC(=O)[C@H](CC(C)C)NC(=O)OCc1ccccc1)[C@@H](C)O",
+            "source": "ChEMBL"
+        },
+        {
+            "name": "2-[[(2S,3S)-3-ethoxycarbonyloxirane-2-carbonyl]-[[(2S)-2-[[(2S)-3-methyl-2-(3-phenylpropanoylamino)butanoyl]amino]propanoyl]amino]amino]acetic acid",
+            "chembl_id": "CHEMBL38029",
+            "pubchem_cid": 44286727,
+            "smiles": "CCOC(=O)[C@H]1O[C@@H]1C(=O)N(CC(=O)O)NC(=O)[C@H](C)NC(=O)[C@@H](NC(=O)CCc1ccccc1)C(C)C",
+            "source": "ChEMBL"
+        },
+        {
+            "name": "2-[[[(2S)-2-[[(2S)-3-methyl-2-(3-phenylpropanoylamino)butanoyl]amino]propanoyl]amino]-[(2S,3S)-3-phenylmethoxycarbonyloxirane-2-carbonyl]amino]acetic acid",
+            "chembl_id": "CHEMBL40135",
+            "pubchem_cid": 44286316,
+            "smiles": "CC(C)[C@H](NC(=O)CCc1ccccc1)C(=O)N[C@@H](C)C(=O)NN(CC(=O)O)C(=O)[C@H]1O[C@@H]1C(=O)OCc1ccccc1",
+            "source": "ChEMBL"
+        },
+        {
+            "name": "H-Glu-Val-Leu-bAla(2R-OH,3R-Bn)-Glu-Ala-Glu-Phe-OH",
+            "chembl_id": "CHEMBL415825",
+            "pubchem_cid": 44356781,
+            "smiles": "CC(C)C[C@H](NC(=O)[C@@H](NC(=O)[C@@H](N)CCC(=O)O)C(C)C)C(=O)N[C@H](Cc1ccccc1)[C@@H](O)C(=O)N[C@@H](CCC(=O)O)C(=O)N[C@@H](C)C(=O)N[C@@H](CCC(=O)O)C(=O)N[C@@H](Cc1ccccc1)C(=O)O",
+            "source": "ChEMBL"
+        }
+    ],
+    "provenance": {
+        "source": "ChEMBL",
+        "enrichment_source": "PubChem",
+        "chembl_target_id": "CHEMBL4822",
+        "retrieved_at": "2026-11-27T08:16:42.381095+00:00"
+    }
+}
