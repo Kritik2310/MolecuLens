@@ -10,8 +10,20 @@ macOS, and Linux.
 ```text
 MolecuLens/
 |-- agents/
+|   |-- __init__.py
 |   |-- molecule_agent/               # ChEMBL small-molecule retrieval
+|   |   |-- molecule_agent.py
+|   |   |-- integrated_pipeline.py
+|   |   `-- README.md
 |   |-- prediction_agent/             # Candidate activity prioritization
+|   |   |-- README.md
+|   |   `-- agents/
+|   |       `-- prediction_agent/
+|   |           |-- __init__.py
+|   |           |-- agent.py
+|   |           |-- config.py
+|   |           |-- featurizer.py
+|   |           `-- predictor.py
 |   |-- literature_agent/
 |   |   |-- __init__.py
 |   |   |-- literature_agent.py       # Literature LangGraph workflow
@@ -50,14 +62,32 @@ MolecuLens/
 |           |-- __init__.py
 |           |-- fakes.py
 |           `-- test_target_agent.py
-|-- outputs/                           # Generated reports (created on first run)
+|-- data/
+|   `-- sample/
+|       |-- bace1_demo_training.csv
+|       `-- dpp4_demo_training.csv
+|-- examples/
+|   `-- requests/
+|       |-- all_agents.json
+|       |-- both.json
+|       |-- braf_melanoma.json
+|       |-- dpp4_diabetes.json
+|       |-- egfr_lung_cancer.json
+|       |-- integrated.json
+|       |-- literature.json
+|       `-- target.json
+|-- outputs/                           # Generated reports (git-ignored)
+|-- tests/
+|   `-- test_json_input.py
 |-- main.py
+|-- request.json
 |-- requirements.txt
 `-- README.md
 ```
 
-Local `.env` files, virtual environments, caches, and generated reports are not
-part of the source tree and are ignored by Git.
+Local `.env` files, virtual environments, and caches are ignored by Git.
+Generated output reports are also ignored by default; only the request examples
+under `examples/requests/` are tracked as source files.
 
 ## Setup
 
@@ -258,6 +288,38 @@ In the terminal it shows a short running message and a completion status with th
 report path; detailed warnings and report data remain in the saved JSON. Use
 `--print` only when you want the full JSON echoed to the terminal.
 
+## Molecule Agent
+
+The Molecule Agent uses the Target Agent's resolved target to find associated
+compounds in ChEMBL, then enriches compound names and PubChem CIDs using
+PubChem. It does not rank compounds by potency; candidate prioritization is
+handled separately by the Prediction Agent.
+
+The normal way to run it is as part of the integrated workflow:
+
+```bash
+python main.py examples/requests/all_agents.json
+```
+
+In an integrated run, the Target and Literature Agents start in parallel.
+After target resolution, Molecule retrieves up to 10 candidate compounds, then
+Prediction runs if the target is supported and candidates are available. The
+Molecule result is saved as `molecule_agent.json` in that run's timestamped
+`outputs/integrated/` directory.
+
+To run its standalone demo from the repository root:
+
+```bash
+python -m agents.molecule_agent.molecule_agent
+```
+
+The standalone script defaults to BACE1; change `selected_target` in
+`agents/molecule_agent/molecule_agent.py` to `DPP4` to run the other built-in
+example. Molecule resolves its ChEMBL target using the supplied UniProt ID and
+requires network access to ChEMBL and PubChem. No API key is required for these
+public endpoints. See [the Molecule Agent README](agents/molecule_agent/README.md)
+for its input format, output details, and limitations.
+
 ## Run both agents
 
 Run the agents one after the other from the repository root. Each loads its own
@@ -329,14 +391,16 @@ result is printed to stdout; unless `options.output_file` is provided, each
 agent also saves its usual report under `outputs/` (or `options.output_dir`).
 With `output_file`, the JSON result is saved at that path instead. The
 `output_file` option must name a file; `output_dir` must name a directory.
-Set `"fast": true` to limit literature searching to one query and at most three
-papers, reduce Target Agent source limits, and use shorter network timeouts with
-fewer retries. This can produce less complete reports; omit it for the full
-search. Existing agent-specific CLI commands continue to work unchanged.
+Set `"fast": true` to limit literature searching to one query, reduce Target
+Agent source limits, and use shorter network timeouts with fewer retries. Fast
+mode defaults to three literature papers, but an explicit `max_papers` value
+overrides that limit. For example, `"fast": true` with `"max_papers": 8` requests
+up to eight papers. This can produce less complete reports; omit fast mode for
+the full search. Existing agent-specific CLI commands continue to work unchanged.
 
-Use `"agent": "integrated"` to run the Target Agent, pass its resolved target to
-the Molecule Agent, rank available molecules with the Prediction Agent, and run
-the Literature Agent for the same target and disease:
+Use `"agent": "integrated"` to run the Target and Literature Agents in parallel.
+Once the Target Agent resolves the target, the Molecule Agent retrieves
+candidates and the Prediction Agent ranks them when supported:
 
 ```json
 {
@@ -344,7 +408,8 @@ the Literature Agent for the same target and disease:
   "gene": "BACE1",
   "disease": "Alzheimer's Disease",
   "options": {
-    "fast": true
+    "fast": true,
+    "max_papers": 8
   }
 }
 ```
@@ -359,12 +424,13 @@ labels; other targets still receive target, molecule, and literature results,
 but prediction is marked as skipped. Treat predictions as demo prioritization
 only, not scientific evidence.
 
-The integrated workflow passes the Target Agent's resolved target and disease to
-the Molecule Agent, then passes its candidate list to the Prediction Agent. The
-Literature Agent searches the same resolved target and disease. A failed target
-profile fails the combined run; any partial agent result or skipped prediction
-marks it partial. Literature source warnings remain in its `errors` list and
-also mark the combined run partial.
+The integrated workflow passes the Target Agent's resolved target and disease
+to the Molecule Agent, then passes its candidate list to the Prediction Agent.
+The Literature Agent starts concurrently using the target and disease from the
+request. A failed target profile fails the combined run and skips Molecule and
+Prediction; Literature still completes. Any partial agent result or skipped
+prediction marks the combined run partial. Literature source warnings remain
+in its `errors` list and also mark the combined run partial.
 
 ## Tests
 
