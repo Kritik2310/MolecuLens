@@ -21,11 +21,6 @@ MolecuLens/
 |   |-- prediction_agent/             # Candidate activity prioritization
 |   |   |-- README.md
 |   |   |-- requirements.txt
-|   |   |-- data/sample/
-|   |   |   |-- bace1_demo_training.csv
-|   |   |   |-- dpp4_demo_training.csv
-|   |   |   |-- molecule_agent_bace1_input.json
-|   |   |   `-- molecule_agent_dpp4_input.json
 |   |   |-- outputs/
 |   |   |   |-- bace1_prediction_cli.json
 |   |   |   `-- bace1_prediction_output.json
@@ -77,6 +72,9 @@ MolecuLens/
 |           |-- __init__.py
 |           |-- fakes.py
 |           `-- test_target_agent.py
+|-- data/sample/                       # Shared Prediction Agent training data
+|   |-- bace1_demo_training.csv
+|   `-- dpp4_demo_training.csv
 |-- data/
 |   `-- sample/
 |       |-- bace1_demo_training.csv
