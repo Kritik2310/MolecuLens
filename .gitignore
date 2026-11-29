@@ -1,10 +1,16 @@
+# Python
 __pycache__/
 *.py[cod]
-outputs/
-**/.env
+.venv/
 **/.venv/
+
+# Editor history
+.history/
+
+# Generated reports and caches
+outputs/
 **/.cache/
 **/live_output.json
-agents/literature_agent/.env
-agents/target_agent/.env
-agents/target_agent/.cache/
+
+# Environment variables
+**/.env

@@ -11,18 +11,33 @@ macOS, and Linux.
 MolecuLens/
 |-- agents/
 |   |-- __init__.py
-|   |-- molecule_agent/               # ChEMBL small-molecule retrieval
+|   |-- molecule_agent/               # ChEMBL retrieval and feedback
 |   |   |-- molecule_agent.py
+|   |   |-- feedback_evaluator.py
 |   |   |-- integrated_pipeline.py
+|   |   |-- requirements.txt
+|   |   |-- outputs/bace1_molecule_output.json
 |   |   `-- README.md
 |   |-- prediction_agent/             # Candidate activity prioritization
 |   |   |-- README.md
+|   |   |-- requirements.txt
+|   |   |-- data/sample/
+|   |   |   |-- bace1_demo_training.csv
+|   |   |   |-- dpp4_demo_training.csv
+|   |   |   |-- molecule_agent_bace1_input.json
+|   |   |   `-- molecule_agent_dpp4_input.json
+|   |   |-- outputs/
+|   |   |   |-- bace1_prediction_cli.json
+|   |   |   `-- bace1_prediction_output.json
 |   |   `-- agents/
 |   |       `-- prediction_agent/
 |   |           |-- __init__.py
 |   |           |-- agent.py
 |   |           |-- config.py
 |   |           |-- featurizer.py
+|   |           |-- postprocessing.py
+|   |           |-- prediction_engine.py
+|   |           |-- preprocessing.py
 |   |           `-- predictor.py
 |   |-- literature_agent/
 |   |   |-- __init__.py
@@ -80,6 +95,9 @@ MolecuLens/
 |-- tests/
 |   `-- test_json_input.py
 |-- main.py
+|-- run_molecule.py                    # Molecule Agent CLI
+|-- run_pipeline.py                    # Molecule + Prediction CLI
+|-- test_input.json                    # Molecule Agent sample input
 |-- request.json
 |-- requirements.txt
 `-- README.md
