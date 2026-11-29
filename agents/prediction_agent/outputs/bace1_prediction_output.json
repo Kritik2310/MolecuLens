@@ -1,6 +1,6 @@
 {
   "agent": "PredictionAgent",
-  "run_id": "run_2026_10_07_BACE1_demo_001",
+  "run_id": "run_20261127_081642_40ce6d",
   "status": "success",
   "input_summary": {
     "disease": "Alzheimer's Disease",
@@ -9,8 +9,8 @@
       "gene_symbol": "BACE1",
       "uniprot_id": "P56817"
     },
-    "candidate_count": 5,
-    "valid_candidate_count": 5,
+    "candidate_count": 10,
+    "valid_candidate_count": 10,
     "rejected_candidate_count": 0
   },
   "model": {
@@ -33,120 +33,1016 @@
       "f1": 0.0,
       "roc_auc": 1.0
     },
-    "training_data_note": "DEMO/TOY labels in this repository; replace with processed ChEMBL activity data for real evaluation."
+    "training_data_note": "Synthetic demonstration labels in this repository; not experimental BACE1 bioactivity data and not suitable for scientific conclusions.",
+    "training_data_is_synthetic": true
   },
   "predictions": [
     {
       "rank": 1,
-      "name": "Demo Candidate D",
-      "chembl_id": null,
-      "pubchem_cid": null,
-      "smiles": "CC(=O)c1ccccc1",
+      "candidate_id": "CHEMBL39246",
+      "name": "(4S)-5-[[(2S,3R)-1-[2-(carboxymethyl)-2-[(2S,3S)-3-ethoxycarbonyloxirane-2-carbonyl]hydrazinyl]-3-hydroxy-1-oxobutan-2-yl]amino]-4-[[(2S,3S)-3-methyl-2-(phenylmethoxycarbonylamino)pentanoyl]amino]-5-oxopentanoic acid",
+      "chembl_id": "CHEMBL39246",
+      "pubchem_cid": 11251086,
+      "smiles": "CCOC(=O)[C@H]1O[C@@H]1C(=O)N(CC(=O)O)NC(=O)[C@@H](NC(=O)[C@H](CCC(=O)O)NC(=O)[C@@H](NC(=O)OCc1ccccc1)[C@@H](C)CC)[C@@H](C)O",
       "descriptors": {
-        "molecular_weight": 120.151,
-        "logp": 1.889,
-        "tpsa": 17.07,
-        "hbd": 0,
-        "hba": 1,
-        "rotatable_bonds": 1
+        "molecular_weight": 709.706,
+        "logp": -1.182,
+        "tpsa": 279.6,
+        "hbd": 7,
+        "hba": 12,
+        "rotatable_bonds": 19
+      },
+      "fingerprint": {
+        "type": "Morgan",
+        "radius": 2,
+        "n_bits": 2048,
+        "on_bits": 73
       },
       "prediction": {
         "label": "active",
-        "score": 0.835
+        "score": 0.745
       },
-      "source": "demo"
+      "endpoint_predictions": {
+        "bioactivity": {
+          "status": "completed",
+          "endpoint": "binary compound-target activity classification",
+          "value": 0.745,
+          "value_type": "class_1_probability",
+          "label": "active",
+          "unit": null,
+          "model": "RandomForestClassifier"
+        },
+        "toxicity": {
+          "status": "unavailable",
+          "value": null,
+          "reason": "No TOXICITY prediction model is configured in this repository. No value has been inferred or fabricated."
+        },
+        "admet": {
+          "status": "unavailable",
+          "value": null,
+          "reason": "No ADMET prediction model is configured in this repository. No value has been inferred or fabricated."
+        }
+      },
+      "reliability": {
+        "assessment_status": "descriptive_only",
+        "prediction_probability_calibrated": false,
+        "nearest_dataset_compound_similarity": 0.1392,
+        "similarity_method": "Morgan fingerprint Tanimoto similarity",
+        "applicability_domain": {
+          "status": "not_calibrated",
+          "threshold": null,
+          "interpretation": "A similarity value is provided for context only; no validated inside/outside applicability-domain threshold is available."
+        },
+        "model_validation_metrics": {
+          "accuracy": 0.6667,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "roc_auc": 1.0
+        },
+        "validation_protocol": "Single stratified holdout: 75% training / 25% test, random_state=42; metrics are unstable with the small synthetic demo dataset.",
+        "training_data": {
+          "file": "bace1_demo_training.csv",
+          "rows_for_target": 24,
+          "valid_dataset_smiles_compared": 24,
+          "is_synthetic_demo_data": true,
+          "note": "Synthetic demonstration labels in this repository; not experimental BACE1 bioactivity data and not suitable for scientific conclusions."
+        },
+        "warnings": [
+          "The repository training labels are synthetic demonstration labels; model metrics and predictions are not scientifically valid evidence.",
+          "No calibrated probability or validated applicability-domain threshold is configured; the nearest-training similarity is descriptive only."
+        ]
+      },
+      "source": "ChEMBL"
     },
     {
       "rank": 2,
-      "name": "Demo Candidate A",
-      "chembl_id": null,
-      "pubchem_cid": null,
-      "smiles": "CCOc1ccccc1",
+      "candidate_id": "CHEMBL39451",
+      "name": "(4S)-5-[[(2S)-1-[2-(carboxymethyl)-2-[(2S,3S)-3-ethoxycarbonyloxirane-2-carbonyl]hydrazinyl]-3-methyl-1-oxobutan-2-yl]amino]-4-[[(2S)-3-carboxy-2-(phenylmethoxycarbonylamino)propanoyl]amino]-5-oxopentanoic acid",
+      "chembl_id": "CHEMBL39451",
+      "pubchem_cid": 10930554,
+      "smiles": "CCOC(=O)[C@H]1O[C@@H]1C(=O)N(CC(=O)O)NC(=O)[C@@H](NC(=O)[C@H](CCC(=O)O)NC(=O)[C@H](CC(=O)O)NC(=O)OCc1ccccc1)C(C)C",
       "descriptors": {
-        "molecular_weight": 122.167,
-        "logp": 2.085,
-        "tpsa": 9.23,
-        "hbd": 0,
-        "hba": 1,
-        "rotatable_bonds": 2
+        "molecular_weight": 709.662,
+        "logp": -1.479,
+        "tpsa": 296.67,
+        "hbd": 7,
+        "hba": 12,
+        "rotatable_bonds": 19
+      },
+      "fingerprint": {
+        "type": "Morgan",
+        "radius": 2,
+        "n_bits": 2048,
+        "on_bits": 69
       },
       "prediction": {
         "label": "active",
-        "score": 0.795
+        "score": 0.735
       },
-      "source": "demo"
+      "endpoint_predictions": {
+        "bioactivity": {
+          "status": "completed",
+          "endpoint": "binary compound-target activity classification",
+          "value": 0.735,
+          "value_type": "class_1_probability",
+          "label": "active",
+          "unit": null,
+          "model": "RandomForestClassifier"
+        },
+        "toxicity": {
+          "status": "unavailable",
+          "value": null,
+          "reason": "No TOXICITY prediction model is configured in this repository. No value has been inferred or fabricated."
+        },
+        "admet": {
+          "status": "unavailable",
+          "value": null,
+          "reason": "No ADMET prediction model is configured in this repository. No value has been inferred or fabricated."
+        }
+      },
+      "reliability": {
+        "assessment_status": "descriptive_only",
+        "prediction_probability_calibrated": false,
+        "nearest_dataset_compound_similarity": 0.1467,
+        "similarity_method": "Morgan fingerprint Tanimoto similarity",
+        "applicability_domain": {
+          "status": "not_calibrated",
+          "threshold": null,
+          "interpretation": "A similarity value is provided for context only; no validated inside/outside applicability-domain threshold is available."
+        },
+        "model_validation_metrics": {
+          "accuracy": 0.6667,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "roc_auc": 1.0
+        },
+        "validation_protocol": "Single stratified holdout: 75% training / 25% test, random_state=42; metrics are unstable with the small synthetic demo dataset.",
+        "training_data": {
+          "file": "bace1_demo_training.csv",
+          "rows_for_target": 24,
+          "valid_dataset_smiles_compared": 24,
+          "is_synthetic_demo_data": true,
+          "note": "Synthetic demonstration labels in this repository; not experimental BACE1 bioactivity data and not suitable for scientific conclusions."
+        },
+        "warnings": [
+          "The repository training labels are synthetic demonstration labels; model metrics and predictions are not scientifically valid evidence.",
+          "No calibrated probability or validated applicability-domain threshold is configured; the nearest-training similarity is descriptive only."
+        ]
+      },
+      "source": "ChEMBL"
     },
     {
       "rank": 3,
-      "name": "Demo Candidate E",
-      "chembl_id": null,
-      "pubchem_cid": null,
-      "smiles": "CC(C)C(=O)O",
+      "candidate_id": "CHEMBL41203",
+      "name": "(4S)-5-[[(2S)-1-[2-(carboxymethyl)-2-[(2S,3S)-3-ethoxycarbonyloxirane-2-carbonyl]hydrazinyl]-3-methyl-1-oxobutan-2-yl]amino]-5-oxo-4-(phenylmethoxycarbonylamino)pentanoic acid",
+      "chembl_id": "CHEMBL41203",
+      "pubchem_cid": 11376822,
+      "smiles": "CCOC(=O)[C@H]1O[C@@H]1C(=O)N(CC(=O)O)NC(=O)[C@@H](NC(=O)[C@H](CCC(=O)O)NC(=O)OCc1ccccc1)C(C)C",
       "descriptors": {
-        "molecular_weight": 88.106,
-        "logp": 0.727,
-        "tpsa": 37.3,
-        "hbd": 1,
-        "hba": 1,
-        "rotatable_bonds": 1
+        "molecular_weight": 594.574,
+        "logp": -0.438,
+        "tpsa": 230.27,
+        "hbd": 5,
+        "hba": 10,
+        "rotatable_bonds": 15
+      },
+      "fingerprint": {
+        "type": "Morgan",
+        "radius": 2,
+        "n_bits": 2048,
+        "on_bits": 65
       },
       "prediction": {
         "label": "active",
-        "score": 0.65
+        "score": 0.735
       },
-      "source": "demo"
+      "endpoint_predictions": {
+        "bioactivity": {
+          "status": "completed",
+          "endpoint": "binary compound-target activity classification",
+          "value": 0.735,
+          "value_type": "class_1_probability",
+          "label": "active",
+          "unit": null,
+          "model": "RandomForestClassifier"
+        },
+        "toxicity": {
+          "status": "unavailable",
+          "value": null,
+          "reason": "No TOXICITY prediction model is configured in this repository. No value has been inferred or fabricated."
+        },
+        "admet": {
+          "status": "unavailable",
+          "value": null,
+          "reason": "No ADMET prediction model is configured in this repository. No value has been inferred or fabricated."
+        }
+      },
+      "reliability": {
+        "assessment_status": "descriptive_only",
+        "prediction_probability_calibrated": false,
+        "nearest_dataset_compound_similarity": 0.1549,
+        "similarity_method": "Morgan fingerprint Tanimoto similarity",
+        "applicability_domain": {
+          "status": "not_calibrated",
+          "threshold": null,
+          "interpretation": "A similarity value is provided for context only; no validated inside/outside applicability-domain threshold is available."
+        },
+        "model_validation_metrics": {
+          "accuracy": 0.6667,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "roc_auc": 1.0
+        },
+        "validation_protocol": "Single stratified holdout: 75% training / 25% test, random_state=42; metrics are unstable with the small synthetic demo dataset.",
+        "training_data": {
+          "file": "bace1_demo_training.csv",
+          "rows_for_target": 24,
+          "valid_dataset_smiles_compared": 24,
+          "is_synthetic_demo_data": true,
+          "note": "Synthetic demonstration labels in this repository; not experimental BACE1 bioactivity data and not suitable for scientific conclusions."
+        },
+        "warnings": [
+          "The repository training labels are synthetic demonstration labels; model metrics and predictions are not scientifically valid evidence.",
+          "No calibrated probability or validated applicability-domain threshold is configured; the nearest-training similarity is descriptive only."
+        ]
+      },
+      "source": "ChEMBL"
     },
     {
       "rank": 4,
-      "name": "Demo Candidate C",
-      "chembl_id": null,
-      "pubchem_cid": null,
-      "smiles": "Oc1ccccc1",
+      "candidate_id": "CHEMBL38598",
+      "name": "5-[[(2S)-1-[2-(carboxymethyl)-2-[(2R,3R)-3-ethoxycarbonyloxirane-2-carbonyl]hydrazinyl]-3-methyl-1-oxobutan-2-yl]amino]-4-[[(2S)-3-carboxy-2-(phenylmethoxycarbonylamino)propanoyl]amino]-5-oxopentanoic acid",
+      "chembl_id": "CHEMBL38598",
+      "pubchem_cid": 44286916,
+      "smiles": "CCOC(=O)[C@@H]1O[C@H]1C(=O)N(CC(=O)O)NC(=O)[C@@H](NC(=O)C(CCC(=O)O)NC(=O)[C@H](CC(=O)O)NC(=O)OCc1ccccc1)C(C)C",
       "descriptors": {
-        "molecular_weight": 94.113,
-        "logp": 1.392,
-        "tpsa": 20.23,
-        "hbd": 1,
-        "hba": 1,
-        "rotatable_bonds": 0
+        "molecular_weight": 709.662,
+        "logp": -1.479,
+        "tpsa": 296.67,
+        "hbd": 7,
+        "hba": 12,
+        "rotatable_bonds": 19
+      },
+      "fingerprint": {
+        "type": "Morgan",
+        "radius": 2,
+        "n_bits": 2048,
+        "on_bits": 69
       },
       "prediction": {
-        "label": "inactive",
-        "score": 0.495
+        "label": "active",
+        "score": 0.735
       },
-      "source": "demo"
+      "endpoint_predictions": {
+        "bioactivity": {
+          "status": "completed",
+          "endpoint": "binary compound-target activity classification",
+          "value": 0.735,
+          "value_type": "class_1_probability",
+          "label": "active",
+          "unit": null,
+          "model": "RandomForestClassifier"
+        },
+        "toxicity": {
+          "status": "unavailable",
+          "value": null,
+          "reason": "No TOXICITY prediction model is configured in this repository. No value has been inferred or fabricated."
+        },
+        "admet": {
+          "status": "unavailable",
+          "value": null,
+          "reason": "No ADMET prediction model is configured in this repository. No value has been inferred or fabricated."
+        }
+      },
+      "reliability": {
+        "assessment_status": "descriptive_only",
+        "prediction_probability_calibrated": false,
+        "nearest_dataset_compound_similarity": 0.1467,
+        "similarity_method": "Morgan fingerprint Tanimoto similarity",
+        "applicability_domain": {
+          "status": "not_calibrated",
+          "threshold": null,
+          "interpretation": "A similarity value is provided for context only; no validated inside/outside applicability-domain threshold is available."
+        },
+        "model_validation_metrics": {
+          "accuracy": 0.6667,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "roc_auc": 1.0
+        },
+        "validation_protocol": "Single stratified holdout: 75% training / 25% test, random_state=42; metrics are unstable with the small synthetic demo dataset.",
+        "training_data": {
+          "file": "bace1_demo_training.csv",
+          "rows_for_target": 24,
+          "valid_dataset_smiles_compared": 24,
+          "is_synthetic_demo_data": true,
+          "note": "Synthetic demonstration labels in this repository; not experimental BACE1 bioactivity data and not suitable for scientific conclusions."
+        },
+        "warnings": [
+          "The repository training labels are synthetic demonstration labels; model metrics and predictions are not scientifically valid evidence.",
+          "No calibrated probability or validated applicability-domain threshold is configured; the nearest-training similarity is descriptive only."
+        ]
+      },
+      "source": "ChEMBL"
     },
     {
       "rank": 5,
-      "name": "Demo Candidate B",
-      "chembl_id": null,
-      "pubchem_cid": null,
-      "smiles": "CCN(CC)CC",
+      "candidate_id": "CHEMBL38029",
+      "name": "2-[[(2S,3S)-3-ethoxycarbonyloxirane-2-carbonyl]-[[(2S)-2-[[(2S)-3-methyl-2-(3-phenylpropanoylamino)butanoyl]amino]propanoyl]amino]amino]acetic acid",
+      "chembl_id": "CHEMBL38029",
+      "pubchem_cid": 44286727,
+      "smiles": "CCOC(=O)[C@H]1O[C@@H]1C(=O)N(CC(=O)O)NC(=O)[C@H](C)NC(=O)[C@@H](NC(=O)CCc1ccccc1)C(C)C",
       "descriptors": {
-        "molecular_weight": 101.193,
-        "logp": 1.348,
-        "tpsa": 3.24,
-        "hbd": 0,
-        "hba": 1,
-        "rotatable_bonds": 3
+        "molecular_weight": 534.566,
+        "logp": -0.46,
+        "tpsa": 183.74,
+        "hbd": 4,
+        "hba": 8,
+        "rotatable_bonds": 13
+      },
+      "fingerprint": {
+        "type": "Morgan",
+        "radius": 2,
+        "n_bits": 2048,
+        "on_bits": 61
       },
       "prediction": {
-        "label": "inactive",
-        "score": 0.17
+        "label": "active",
+        "score": 0.735
       },
-      "source": "demo"
+      "endpoint_predictions": {
+        "bioactivity": {
+          "status": "completed",
+          "endpoint": "binary compound-target activity classification",
+          "value": 0.735,
+          "value_type": "class_1_probability",
+          "label": "active",
+          "unit": null,
+          "model": "RandomForestClassifier"
+        },
+        "toxicity": {
+          "status": "unavailable",
+          "value": null,
+          "reason": "No TOXICITY prediction model is configured in this repository. No value has been inferred or fabricated."
+        },
+        "admet": {
+          "status": "unavailable",
+          "value": null,
+          "reason": "No ADMET prediction model is configured in this repository. No value has been inferred or fabricated."
+        }
+      },
+      "reliability": {
+        "assessment_status": "descriptive_only",
+        "prediction_probability_calibrated": false,
+        "nearest_dataset_compound_similarity": 0.1642,
+        "similarity_method": "Morgan fingerprint Tanimoto similarity",
+        "applicability_domain": {
+          "status": "not_calibrated",
+          "threshold": null,
+          "interpretation": "A similarity value is provided for context only; no validated inside/outside applicability-domain threshold is available."
+        },
+        "model_validation_metrics": {
+          "accuracy": 0.6667,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "roc_auc": 1.0
+        },
+        "validation_protocol": "Single stratified holdout: 75% training / 25% test, random_state=42; metrics are unstable with the small synthetic demo dataset.",
+        "training_data": {
+          "file": "bace1_demo_training.csv",
+          "rows_for_target": 24,
+          "valid_dataset_smiles_compared": 24,
+          "is_synthetic_demo_data": true,
+          "note": "Synthetic demonstration labels in this repository; not experimental BACE1 bioactivity data and not suitable for scientific conclusions."
+        },
+        "warnings": [
+          "The repository training labels are synthetic demonstration labels; model metrics and predictions are not scientifically valid evidence.",
+          "No calibrated probability or validated applicability-domain threshold is configured; the nearest-training similarity is descriptive only."
+        ]
+      },
+      "source": "ChEMBL"
+    },
+    {
+      "rank": 6,
+      "candidate_id": "CHEMBL41319",
+      "name": "5-[[(2S,3R)-1-[2-(carboxymethyl)-2-[(2S,3S)-3-ethoxycarbonyloxirane-2-carbonyl]hydrazinyl]-3-hydroxy-1-oxobutan-2-yl]amino]-4-[[(2S)-4-methyl-2-(phenylmethoxycarbonylamino)pentanoyl]amino]-5-oxopentanoic acid",
+      "chembl_id": "CHEMBL41319",
+      "pubchem_cid": 44286679,
+      "smiles": "CCOC(=O)[C@H]1O[C@@H]1C(=O)N(CC(=O)O)NC(=O)[C@@H](NC(=O)C(CCC(=O)O)NC(=O)[C@H](CC(C)C)NC(=O)OCc1ccccc1)[C@@H](C)O",
+      "descriptors": {
+        "molecular_weight": 709.706,
+        "logp": -1.182,
+        "tpsa": 279.6,
+        "hbd": 7,
+        "hba": 12,
+        "rotatable_bonds": 19
+      },
+      "fingerprint": {
+        "type": "Morgan",
+        "radius": 2,
+        "n_bits": 2048,
+        "on_bits": 72
+      },
+      "prediction": {
+        "label": "active",
+        "score": 0.705
+      },
+      "endpoint_predictions": {
+        "bioactivity": {
+          "status": "completed",
+          "endpoint": "binary compound-target activity classification",
+          "value": 0.705,
+          "value_type": "class_1_probability",
+          "label": "active",
+          "unit": null,
+          "model": "RandomForestClassifier"
+        },
+        "toxicity": {
+          "status": "unavailable",
+          "value": null,
+          "reason": "No TOXICITY prediction model is configured in this repository. No value has been inferred or fabricated."
+        },
+        "admet": {
+          "status": "unavailable",
+          "value": null,
+          "reason": "No ADMET prediction model is configured in this repository. No value has been inferred or fabricated."
+        }
+      },
+      "reliability": {
+        "assessment_status": "descriptive_only",
+        "prediction_probability_calibrated": false,
+        "nearest_dataset_compound_similarity": 0.141,
+        "similarity_method": "Morgan fingerprint Tanimoto similarity",
+        "applicability_domain": {
+          "status": "not_calibrated",
+          "threshold": null,
+          "interpretation": "A similarity value is provided for context only; no validated inside/outside applicability-domain threshold is available."
+        },
+        "model_validation_metrics": {
+          "accuracy": 0.6667,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "roc_auc": 1.0
+        },
+        "validation_protocol": "Single stratified holdout: 75% training / 25% test, random_state=42; metrics are unstable with the small synthetic demo dataset.",
+        "training_data": {
+          "file": "bace1_demo_training.csv",
+          "rows_for_target": 24,
+          "valid_dataset_smiles_compared": 24,
+          "is_synthetic_demo_data": true,
+          "note": "Synthetic demonstration labels in this repository; not experimental BACE1 bioactivity data and not suitable for scientific conclusions."
+        },
+        "warnings": [
+          "The repository training labels are synthetic demonstration labels; model metrics and predictions are not scientifically valid evidence.",
+          "No calibrated probability or validated applicability-domain threshold is configured; the nearest-training similarity is descriptive only."
+        ]
+      },
+      "source": "ChEMBL"
+    },
+    {
+      "rank": 7,
+      "candidate_id": "CHEMBL43583",
+      "name": "5-[[(2S,3R)-1-[2-(carboxymethyl)-2-[(2R,3R)-3-ethoxycarbonyloxirane-2-carbonyl]hydrazinyl]-3-hydroxy-1-oxobutan-2-yl]amino]-4-[[(2S)-4-methyl-2-(phenylmethoxycarbonylamino)pentanoyl]amino]-5-oxopentanoic acid",
+      "chembl_id": "CHEMBL43583",
+      "pubchem_cid": 44286678,
+      "smiles": "CCOC(=O)[C@@H]1O[C@H]1C(=O)N(CC(=O)O)NC(=O)[C@@H](NC(=O)C(CCC(=O)O)NC(=O)[C@H](CC(C)C)NC(=O)OCc1ccccc1)[C@@H](C)O",
+      "descriptors": {
+        "molecular_weight": 709.706,
+        "logp": -1.182,
+        "tpsa": 279.6,
+        "hbd": 7,
+        "hba": 12,
+        "rotatable_bonds": 19
+      },
+      "fingerprint": {
+        "type": "Morgan",
+        "radius": 2,
+        "n_bits": 2048,
+        "on_bits": 72
+      },
+      "prediction": {
+        "label": "active",
+        "score": 0.705
+      },
+      "endpoint_predictions": {
+        "bioactivity": {
+          "status": "completed",
+          "endpoint": "binary compound-target activity classification",
+          "value": 0.705,
+          "value_type": "class_1_probability",
+          "label": "active",
+          "unit": null,
+          "model": "RandomForestClassifier"
+        },
+        "toxicity": {
+          "status": "unavailable",
+          "value": null,
+          "reason": "No TOXICITY prediction model is configured in this repository. No value has been inferred or fabricated."
+        },
+        "admet": {
+          "status": "unavailable",
+          "value": null,
+          "reason": "No ADMET prediction model is configured in this repository. No value has been inferred or fabricated."
+        }
+      },
+      "reliability": {
+        "assessment_status": "descriptive_only",
+        "prediction_probability_calibrated": false,
+        "nearest_dataset_compound_similarity": 0.141,
+        "similarity_method": "Morgan fingerprint Tanimoto similarity",
+        "applicability_domain": {
+          "status": "not_calibrated",
+          "threshold": null,
+          "interpretation": "A similarity value is provided for context only; no validated inside/outside applicability-domain threshold is available."
+        },
+        "model_validation_metrics": {
+          "accuracy": 0.6667,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "roc_auc": 1.0
+        },
+        "validation_protocol": "Single stratified holdout: 75% training / 25% test, random_state=42; metrics are unstable with the small synthetic demo dataset.",
+        "training_data": {
+          "file": "bace1_demo_training.csv",
+          "rows_for_target": 24,
+          "valid_dataset_smiles_compared": 24,
+          "is_synthetic_demo_data": true,
+          "note": "Synthetic demonstration labels in this repository; not experimental BACE1 bioactivity data and not suitable for scientific conclusions."
+        },
+        "warnings": [
+          "The repository training labels are synthetic demonstration labels; model metrics and predictions are not scientifically valid evidence.",
+          "No calibrated probability or validated applicability-domain threshold is configured; the nearest-training similarity is descriptive only."
+        ]
+      },
+      "source": "ChEMBL"
+    },
+    {
+      "rank": 8,
+      "candidate_id": "CHEMBL40135",
+      "name": "2-[[[(2S)-2-[[(2S)-3-methyl-2-(3-phenylpropanoylamino)butanoyl]amino]propanoyl]amino]-[(2S,3S)-3-phenylmethoxycarbonyloxirane-2-carbonyl]amino]acetic acid",
+      "chembl_id": "CHEMBL40135",
+      "pubchem_cid": 44286316,
+      "smiles": "CC(C)[C@H](NC(=O)CCc1ccccc1)C(=O)N[C@@H](C)C(=O)NN(CC(=O)O)C(=O)[C@H]1O[C@@H]1C(=O)OCc1ccccc1",
+      "descriptors": {
+        "molecular_weight": 596.637,
+        "logp": 0.72,
+        "tpsa": 183.74,
+        "hbd": 4,
+        "hba": 8,
+        "rotatable_bonds": 14
+      },
+      "fingerprint": {
+        "type": "Morgan",
+        "radius": 2,
+        "n_bits": 2048,
+        "on_bits": 61
+      },
+      "prediction": {
+        "label": "active",
+        "score": 0.66
+      },
+      "endpoint_predictions": {
+        "bioactivity": {
+          "status": "completed",
+          "endpoint": "binary compound-target activity classification",
+          "value": 0.66,
+          "value_type": "class_1_probability",
+          "label": "active",
+          "unit": null,
+          "model": "RandomForestClassifier"
+        },
+        "toxicity": {
+          "status": "unavailable",
+          "value": null,
+          "reason": "No TOXICITY prediction model is configured in this repository. No value has been inferred or fabricated."
+        },
+        "admet": {
+          "status": "unavailable",
+          "value": null,
+          "reason": "No ADMET prediction model is configured in this repository. No value has been inferred or fabricated."
+        }
+      },
+      "reliability": {
+        "assessment_status": "descriptive_only",
+        "prediction_probability_calibrated": false,
+        "nearest_dataset_compound_similarity": 0.1493,
+        "similarity_method": "Morgan fingerprint Tanimoto similarity",
+        "applicability_domain": {
+          "status": "not_calibrated",
+          "threshold": null,
+          "interpretation": "A similarity value is provided for context only; no validated inside/outside applicability-domain threshold is available."
+        },
+        "model_validation_metrics": {
+          "accuracy": 0.6667,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "roc_auc": 1.0
+        },
+        "validation_protocol": "Single stratified holdout: 75% training / 25% test, random_state=42; metrics are unstable with the small synthetic demo dataset.",
+        "training_data": {
+          "file": "bace1_demo_training.csv",
+          "rows_for_target": 24,
+          "valid_dataset_smiles_compared": 24,
+          "is_synthetic_demo_data": true,
+          "note": "Synthetic demonstration labels in this repository; not experimental BACE1 bioactivity data and not suitable for scientific conclusions."
+        },
+        "warnings": [
+          "The repository training labels are synthetic demonstration labels; model metrics and predictions are not scientifically valid evidence.",
+          "No calibrated probability or validated applicability-domain threshold is configured; the nearest-training similarity is descriptive only."
+        ]
+      },
+      "source": "ChEMBL"
+    },
+    {
+      "rank": 9,
+      "candidate_id": "CHEMBL431714",
+      "name": "2-[[[(2S)-2-[[(2S)-3-methyl-2-(3-phenylpropanoylamino)butanoyl]amino]propanoyl]amino]-[(2S,3R)-3-(2-phenylethyl)oxirane-2-carbonyl]amino]acetic acid",
+      "chembl_id": "CHEMBL431714",
+      "pubchem_cid": 44286669,
+      "smiles": "CC(C)[C@H](NC(=O)CCc1ccccc1)C(=O)N[C@@H](C)C(=O)NN(CC(=O)O)C(=O)[C@H]1O[C@@H]1CCc1ccccc1",
+      "descriptors": {
+        "molecular_weight": 566.655,
+        "logp": 1.609,
+        "tpsa": 157.44,
+        "hbd": 4,
+        "hba": 6,
+        "rotatable_bonds": 14
+      },
+      "fingerprint": {
+        "type": "Morgan",
+        "radius": 2,
+        "n_bits": 2048,
+        "on_bits": 57
+      },
+      "prediction": {
+        "label": "active",
+        "score": 0.62
+      },
+      "endpoint_predictions": {
+        "bioactivity": {
+          "status": "completed",
+          "endpoint": "binary compound-target activity classification",
+          "value": 0.62,
+          "value_type": "class_1_probability",
+          "label": "active",
+          "unit": null,
+          "model": "RandomForestClassifier"
+        },
+        "toxicity": {
+          "status": "unavailable",
+          "value": null,
+          "reason": "No TOXICITY prediction model is configured in this repository. No value has been inferred or fabricated."
+        },
+        "admet": {
+          "status": "unavailable",
+          "value": null,
+          "reason": "No ADMET prediction model is configured in this repository. No value has been inferred or fabricated."
+        }
+      },
+      "reliability": {
+        "assessment_status": "descriptive_only",
+        "prediction_probability_calibrated": false,
+        "nearest_dataset_compound_similarity": 0.1587,
+        "similarity_method": "Morgan fingerprint Tanimoto similarity",
+        "applicability_domain": {
+          "status": "not_calibrated",
+          "threshold": null,
+          "interpretation": "A similarity value is provided for context only; no validated inside/outside applicability-domain threshold is available."
+        },
+        "model_validation_metrics": {
+          "accuracy": 0.6667,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "roc_auc": 1.0
+        },
+        "validation_protocol": "Single stratified holdout: 75% training / 25% test, random_state=42; metrics are unstable with the small synthetic demo dataset.",
+        "training_data": {
+          "file": "bace1_demo_training.csv",
+          "rows_for_target": 24,
+          "valid_dataset_smiles_compared": 24,
+          "is_synthetic_demo_data": true,
+          "note": "Synthetic demonstration labels in this repository; not experimental BACE1 bioactivity data and not suitable for scientific conclusions."
+        },
+        "warnings": [
+          "The repository training labels are synthetic demonstration labels; model metrics and predictions are not scientifically valid evidence.",
+          "No calibrated probability or validated applicability-domain threshold is configured; the nearest-training similarity is descriptive only."
+        ]
+      },
+      "source": "ChEMBL"
+    },
+    {
+      "rank": 10,
+      "candidate_id": "CHEMBL415825",
+      "name": "H-Glu-Val-Leu-bAla(2R-OH,3R-Bn)-Glu-Ala-Glu-Phe-OH",
+      "chembl_id": "CHEMBL415825",
+      "pubchem_cid": 44356781,
+      "smiles": "CC(C)C[C@H](NC(=O)[C@@H](NC(=O)[C@@H](N)CCC(=O)O)C(C)C)C(=O)N[C@H](Cc1ccccc1)[C@@H](O)C(=O)N[C@@H](CCC(=O)O)C(=O)N[C@@H](C)C(=O)N[C@@H](CCC(=O)O)C(=O)N[C@@H](Cc1ccccc1)C(=O)O",
+      "descriptors": {
+        "molecular_weight": 1013.112,
+        "logp": -1.045,
+        "tpsa": 399.15,
+        "hbd": 13,
+        "hba": 13,
+        "rotatable_bonds": 32
+      },
+      "fingerprint": {
+        "type": "Morgan",
+        "radius": 2,
+        "n_bits": 2048,
+        "on_bits": 63
+      },
+      "prediction": {
+        "label": "active",
+        "score": 0.575
+      },
+      "endpoint_predictions": {
+        "bioactivity": {
+          "status": "completed",
+          "endpoint": "binary compound-target activity classification",
+          "value": 0.575,
+          "value_type": "class_1_probability",
+          "label": "active",
+          "unit": null,
+          "model": "RandomForestClassifier"
+        },
+        "toxicity": {
+          "status": "unavailable",
+          "value": null,
+          "reason": "No TOXICITY prediction model is configured in this repository. No value has been inferred or fabricated."
+        },
+        "admet": {
+          "status": "unavailable",
+          "value": null,
+          "reason": "No ADMET prediction model is configured in this repository. No value has been inferred or fabricated."
+        }
+      },
+      "reliability": {
+        "assessment_status": "descriptive_only",
+        "prediction_probability_calibrated": false,
+        "nearest_dataset_compound_similarity": 0.1449,
+        "similarity_method": "Morgan fingerprint Tanimoto similarity",
+        "applicability_domain": {
+          "status": "not_calibrated",
+          "threshold": null,
+          "interpretation": "A similarity value is provided for context only; no validated inside/outside applicability-domain threshold is available."
+        },
+        "model_validation_metrics": {
+          "accuracy": 0.6667,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "roc_auc": 1.0
+        },
+        "validation_protocol": "Single stratified holdout: 75% training / 25% test, random_state=42; metrics are unstable with the small synthetic demo dataset.",
+        "training_data": {
+          "file": "bace1_demo_training.csv",
+          "rows_for_target": 24,
+          "valid_dataset_smiles_compared": 24,
+          "is_synthetic_demo_data": true,
+          "note": "Synthetic demonstration labels in this repository; not experimental BACE1 bioactivity data and not suitable for scientific conclusions."
+        },
+        "warnings": [
+          "The repository training labels are synthetic demonstration labels; model metrics and predictions are not scientifically valid evidence.",
+          "No calibrated probability or validated applicability-domain threshold is configured; the nearest-training similarity is descriptive only."
+        ]
+      },
+      "source": "ChEMBL"
     }
   ],
   "rejected_candidates": [],
+  "candidate_comparison": {
+    "ranking_method": "descending Random Forest class-1 probability",
+    "ranking_basis": "The existing binary classifier's predicted probability for the active class. This is not pIC50, binding affinity, or a calibrated probability.",
+    "candidate_count": 10,
+    "ranked_candidates": [
+      {
+        "rank": 1,
+        "candidate_id": "CHEMBL39246",
+        "name": "(4S)-5-[[(2S,3R)-1-[2-(carboxymethyl)-2-[(2S,3S)-3-ethoxycarbonyloxirane-2-carbonyl]hydrazinyl]-3-hydroxy-1-oxobutan-2-yl]amino]-4-[[(2S,3S)-3-methyl-2-(phenylmethoxycarbonylamino)pentanoyl]amino]-5-oxopentanoic acid",
+        "chembl_id": "CHEMBL39246",
+        "bioactivity_label": "active",
+        "bioactivity_score": 0.745,
+        "descriptors": {
+          "molecular_weight": 709.706,
+          "logp": -1.182,
+          "tpsa": 279.6,
+          "hbd": 7,
+          "hba": 12,
+          "rotatable_bonds": 19
+        },
+        "nearest_dataset_compound_similarity": 0.1392
+      },
+      {
+        "rank": 2,
+        "candidate_id": "CHEMBL39451",
+        "name": "(4S)-5-[[(2S)-1-[2-(carboxymethyl)-2-[(2S,3S)-3-ethoxycarbonyloxirane-2-carbonyl]hydrazinyl]-3-methyl-1-oxobutan-2-yl]amino]-4-[[(2S)-3-carboxy-2-(phenylmethoxycarbonylamino)propanoyl]amino]-5-oxopentanoic acid",
+        "chembl_id": "CHEMBL39451",
+        "bioactivity_label": "active",
+        "bioactivity_score": 0.735,
+        "descriptors": {
+          "molecular_weight": 709.662,
+          "logp": -1.479,
+          "tpsa": 296.67,
+          "hbd": 7,
+          "hba": 12,
+          "rotatable_bonds": 19
+        },
+        "nearest_dataset_compound_similarity": 0.1467
+      },
+      {
+        "rank": 3,
+        "candidate_id": "CHEMBL41203",
+        "name": "(4S)-5-[[(2S)-1-[2-(carboxymethyl)-2-[(2S,3S)-3-ethoxycarbonyloxirane-2-carbonyl]hydrazinyl]-3-methyl-1-oxobutan-2-yl]amino]-5-oxo-4-(phenylmethoxycarbonylamino)pentanoic acid",
+        "chembl_id": "CHEMBL41203",
+        "bioactivity_label": "active",
+        "bioactivity_score": 0.735,
+        "descriptors": {
+          "molecular_weight": 594.574,
+          "logp": -0.438,
+          "tpsa": 230.27,
+          "hbd": 5,
+          "hba": 10,
+          "rotatable_bonds": 15
+        },
+        "nearest_dataset_compound_similarity": 0.1549
+      },
+      {
+        "rank": 4,
+        "candidate_id": "CHEMBL38598",
+        "name": "5-[[(2S)-1-[2-(carboxymethyl)-2-[(2R,3R)-3-ethoxycarbonyloxirane-2-carbonyl]hydrazinyl]-3-methyl-1-oxobutan-2-yl]amino]-4-[[(2S)-3-carboxy-2-(phenylmethoxycarbonylamino)propanoyl]amino]-5-oxopentanoic acid",
+        "chembl_id": "CHEMBL38598",
+        "bioactivity_label": "active",
+        "bioactivity_score": 0.735,
+        "descriptors": {
+          "molecular_weight": 709.662,
+          "logp": -1.479,
+          "tpsa": 296.67,
+          "hbd": 7,
+          "hba": 12,
+          "rotatable_bonds": 19
+        },
+        "nearest_dataset_compound_similarity": 0.1467
+      },
+      {
+        "rank": 5,
+        "candidate_id": "CHEMBL38029",
+        "name": "2-[[(2S,3S)-3-ethoxycarbonyloxirane-2-carbonyl]-[[(2S)-2-[[(2S)-3-methyl-2-(3-phenylpropanoylamino)butanoyl]amino]propanoyl]amino]amino]acetic acid",
+        "chembl_id": "CHEMBL38029",
+        "bioactivity_label": "active",
+        "bioactivity_score": 0.735,
+        "descriptors": {
+          "molecular_weight": 534.566,
+          "logp": -0.46,
+          "tpsa": 183.74,
+          "hbd": 4,
+          "hba": 8,
+          "rotatable_bonds": 13
+        },
+        "nearest_dataset_compound_similarity": 0.1642
+      },
+      {
+        "rank": 6,
+        "candidate_id": "CHEMBL41319",
+        "name": "5-[[(2S,3R)-1-[2-(carboxymethyl)-2-[(2S,3S)-3-ethoxycarbonyloxirane-2-carbonyl]hydrazinyl]-3-hydroxy-1-oxobutan-2-yl]amino]-4-[[(2S)-4-methyl-2-(phenylmethoxycarbonylamino)pentanoyl]amino]-5-oxopentanoic acid",
+        "chembl_id": "CHEMBL41319",
+        "bioactivity_label": "active",
+        "bioactivity_score": 0.705,
+        "descriptors": {
+          "molecular_weight": 709.706,
+          "logp": -1.182,
+          "tpsa": 279.6,
+          "hbd": 7,
+          "hba": 12,
+          "rotatable_bonds": 19
+        },
+        "nearest_dataset_compound_similarity": 0.141
+      },
+      {
+        "rank": 7,
+        "candidate_id": "CHEMBL43583",
+        "name": "5-[[(2S,3R)-1-[2-(carboxymethyl)-2-[(2R,3R)-3-ethoxycarbonyloxirane-2-carbonyl]hydrazinyl]-3-hydroxy-1-oxobutan-2-yl]amino]-4-[[(2S)-4-methyl-2-(phenylmethoxycarbonylamino)pentanoyl]amino]-5-oxopentanoic acid",
+        "chembl_id": "CHEMBL43583",
+        "bioactivity_label": "active",
+        "bioactivity_score": 0.705,
+        "descriptors": {
+          "molecular_weight": 709.706,
+          "logp": -1.182,
+          "tpsa": 279.6,
+          "hbd": 7,
+          "hba": 12,
+          "rotatable_bonds": 19
+        },
+        "nearest_dataset_compound_similarity": 0.141
+      },
+      {
+        "rank": 8,
+        "candidate_id": "CHEMBL40135",
+        "name": "2-[[[(2S)-2-[[(2S)-3-methyl-2-(3-phenylpropanoylamino)butanoyl]amino]propanoyl]amino]-[(2S,3S)-3-phenylmethoxycarbonyloxirane-2-carbonyl]amino]acetic acid",
+        "chembl_id": "CHEMBL40135",
+        "bioactivity_label": "active",
+        "bioactivity_score": 0.66,
+        "descriptors": {
+          "molecular_weight": 596.637,
+          "logp": 0.72,
+          "tpsa": 183.74,
+          "hbd": 4,
+          "hba": 8,
+          "rotatable_bonds": 14
+        },
+        "nearest_dataset_compound_similarity": 0.1493
+      },
+      {
+        "rank": 9,
+        "candidate_id": "CHEMBL431714",
+        "name": "2-[[[(2S)-2-[[(2S)-3-methyl-2-(3-phenylpropanoylamino)butanoyl]amino]propanoyl]amino]-[(2S,3R)-3-(2-phenylethyl)oxirane-2-carbonyl]amino]acetic acid",
+        "chembl_id": "CHEMBL431714",
+        "bioactivity_label": "active",
+        "bioactivity_score": 0.62,
+        "descriptors": {
+          "molecular_weight": 566.655,
+          "logp": 1.609,
+          "tpsa": 157.44,
+          "hbd": 4,
+          "hba": 6,
+          "rotatable_bonds": 14
+        },
+        "nearest_dataset_compound_similarity": 0.1587
+      },
+      {
+        "rank": 10,
+        "candidate_id": "CHEMBL415825",
+        "name": "H-Glu-Val-Leu-bAla(2R-OH,3R-Bn)-Glu-Ala-Glu-Phe-OH",
+        "chembl_id": "CHEMBL415825",
+        "bioactivity_label": "active",
+        "bioactivity_score": 0.575,
+        "descriptors": {
+          "molecular_weight": 1013.112,
+          "logp": -1.045,
+          "tpsa": 399.15,
+          "hbd": 13,
+          "hba": 13,
+          "rotatable_bonds": 32
+        },
+        "nearest_dataset_compound_similarity": 0.1449
+      }
+    ],
+    "interpretation": "Ranking reflects only the available demo bioactivity model. Toxicity and ADMET were not included because endpoint-specific models are not present."
+  },
+  "feedback_evaluation": {
+    "evaluator": "prediction_feedback_evaluator",
+    "status": "passed_with_warnings",
+    "checks": {
+      "all_preprocessed_candidates_predicted": true,
+      "bioactivity_model_metadata_present": true,
+      "toxicity_endpoint_available": false,
+      "admet_endpoint_available": false,
+      "rejected_candidates_present": false
+    },
+    "counts": {
+      "preprocessed_candidates": 10,
+      "predicted_candidates": 10,
+      "rejected_candidates": 0
+    },
+    "issues": [
+      "TOXICITY predictions are unavailable because no TOXICITY model is configured.",
+      "ADMET predictions are unavailable because no ADMET model is configured.",
+      "The configured bioactivity model uses synthetic demonstration labels and is not suitable for scientific conclusions."
+    ],
+    "recommendations": [
+      "Integrate and validate a toxicity model before interpreting toxicity.",
+      "Integrate endpoint-specific ADMET models and document their training data.",
+      "Replace demo labels with curated target-specific experimental activity data and re-evaluate the model."
+    ],
+    "scientific_validation_note": "A successful execution check confirms pipeline completeness only; it does not validate biological activity, toxicity, ADMET properties or clinical efficacy."
+  },
+  "capabilities": {
+    "bioactivity": "available",
+    "toxicity": "unavailable_without_configured_model",
+    "admet": "unavailable_without_configured_model",
+    "reliability_assessment": "descriptive_only",
+    "candidate_comparison": "available",
+    "feedback_evaluation": "available"
+  },
   "summary": "Computational candidate prioritization completed for Alzheimer's Disease -> BACE1.",
   "limitations": [
     "These predictions are computational prioritization results, not proof of drug efficacy.",
-    "The included training labels are synthetic demonstration labels and must not be used for scientific conclusions.",
+    "Synthetic demonstration labels in this repository; not experimental BACE1 bioactivity data and not suitable for scientific conclusions.",
     "Experimental validation is required.",
-    "For the research version, train on consistently processed target-specific ChEMBL activity data."
+    "For the research version, train on consistently processed target-specific experimental activity data.",
+    "Toxicity and ADMET values are not generated unless endpoint-specific models are configured.",
+    "The bioactivity classifier's class-1 score is not pIC50, binding affinity or calibrated confidence."
   ],
   "provenance": {
-    "candidate_source": "demo_input",
-    "prediction_generated_at": "2026-10-07T00:38:15.088306+00:00"
+    "candidate_source": "ChEMBL",
+    "prediction_generated_at": "2026-11-29T09:36:16.107957+00:00"
   }
 }
