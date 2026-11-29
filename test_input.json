@@ -1,0 +1,11 @@
+{
+    "disease": {
+        "name": "Non-small cell lung cancer"
+    },
+    "target": {
+        "name": "Epidermal growth factor receptor",
+        "gene_symbol": "EGFR",
+        "uniprot_id": "P00533",
+        "target_type": "SINGLE PROTEIN"
+    }
+}

@@ -1,4 +1,3 @@
-
 import requests
 import json
 import uuid
@@ -15,6 +14,9 @@ OUTPUT_DIR = BASE_DIR / "outputs"
 
 MAX_CANDIDATES = 10
 REQUEST_TIMEOUT = 30
+
+ACTIVITY_PAGE_SIZE = 100
+MAX_ACTIVITY_PAGES = 10
 
 
 # Supported test targets
@@ -55,7 +57,6 @@ def save_json(data, output_path):
 # FIND TARGET IN CHEMBL
 # --------------------------------------------------
 
-
 def find_chembl_target(uniprot_id, target_name):
 
     url = "https://www.ebi.ac.uk/chembl/api/data/target.json"
@@ -77,7 +78,6 @@ def find_chembl_target(uniprot_id, target_name):
 
     targets = data.get("targets", [])
 
-    # Prefer an individual protein over a protein family.
     for target in targets:
 
         if target.get("target_type") == "SINGLE PROTEIN":
@@ -94,7 +94,6 @@ def find_chembl_target(uniprot_id, target_name):
         f"No single-protein ChEMBL target found for "
         f"{target_name} (UniProt: {uniprot_id})"
     )
-
 
 
 # --------------------------------------------------
@@ -134,70 +133,142 @@ def get_pubchem_details(smiles):
 # GET CANDIDATE MOLECULES
 # --------------------------------------------------
 
-def get_candidate_molecules(chembl_target_id):
+def get_candidate_molecules(
+    chembl_target_id,
+    excluded_ids=None,
+    retained_candidates=None
+):
+
+    excluded_ids = set(excluded_ids or [])
+    retained_candidates = retained_candidates or []
 
     url = "https://www.ebi.ac.uk/chembl/api/data/activity.json"
 
-    params = {
-        "target_chembl_id": chembl_target_id,
-        "limit": 100
-    }
+    molecules = {}
 
-    response = requests.get(
-        url,
-        params=params,
-        timeout=REQUEST_TIMEOUT
-    )
+    # Retain previously accepted molecules
+    for candidate in retained_candidates:
 
-    response.raise_for_status()
+        chembl_id = candidate.get("chembl_id")
 
-    data = response.json()
-
-    molecules = []
-    seen = set()
-
-    for activity in data.get("activities", []):
-
-        chembl_id = activity.get("molecule_chembl_id")
-        smiles = activity.get("canonical_smiles")
-
-        if not chembl_id or not smiles:
+        if not chembl_id or chembl_id in excluded_ids:
             continue
-
-        if chembl_id in seen:
-            continue
-
-        seen.add(chembl_id)
-
-        try:
-
-            pubchem_details = get_pubchem_details(smiles)
-
-            molecule = {
-                "name": pubchem_details.get("name") or chembl_id,
-                "chembl_id": chembl_id,
-                "pubchem_cid": pubchem_details.get("pubchem_cid"),
-                "smiles": smiles,
-                "source": "ChEMBL"
-            }
-
-            molecules.append(molecule)
-
-            print(f"Retrieved molecule: {chembl_id}")
-
-        except requests.RequestException as error:
-
-            print(
-                f"PubChem request failed for {chembl_id}: {error}"
-            )
-
-        except (KeyError, IndexError, ValueError) as error:
-
-            print(
-                f"Could not enrich {chembl_id} using PubChem: {error}"
-            )
 
         if len(molecules) >= MAX_CANDIDATES:
+            break
+
+        molecules[chembl_id] = candidate
+
+        print(f"Retained molecule: {chembl_id}")
+
+    retained_ids = set(molecules.keys())
+
+    if excluded_ids:
+        print("Excluded molecules:", sorted(excluded_ids))
+
+    if len(molecules) >= MAX_CANDIDATES:
+        return list(molecules.values())
+
+    # Retrieve additional pages when necessary
+    for page in range(MAX_ACTIVITY_PAGES):
+
+        params = {
+            "target_chembl_id": chembl_target_id,
+            "limit": ACTIVITY_PAGE_SIZE,
+            "offset": page * ACTIVITY_PAGE_SIZE,
+            "order_by": "activity_id"
+        }
+
+        print(f"\nSearching ChEMBL activity page {page + 1}...")
+
+        response = requests.get(
+            url,
+            params=params,
+            timeout=REQUEST_TIMEOUT
+        )
+
+        response.raise_for_status()
+
+        data = response.json()
+
+        activities = data.get("activities", [])
+
+        if not activities:
+            break
+
+        for activity in activities:
+
+            chembl_id = activity.get("molecule_chembl_id")
+            smiles = activity.get("canonical_smiles")
+
+            if not chembl_id or not smiles:
+                continue
+
+            # Do not retrieve rejected molecules again
+            if chembl_id in excluded_ids:
+                continue
+
+            # Retained molecules already have their evidence
+            if chembl_id in retained_ids:
+                continue
+
+            # Add new unique candidates
+            if chembl_id not in molecules:
+
+                if len(molecules) >= MAX_CANDIDATES:
+                    continue
+
+                try:
+                    pubchem_details = get_pubchem_details(smiles)
+
+                except requests.RequestException as error:
+                    print(
+                        f"PubChem request failed for {chembl_id}: {error}"
+                    )
+                    pubchem_details = {}
+
+                except (KeyError, IndexError, ValueError) as error:
+                    print(
+                        f"Could not enrich {chembl_id} using PubChem: {error}"
+                    )
+                    pubchem_details = {}
+
+                molecules[chembl_id] = {
+                    "name": pubchem_details.get("name") or chembl_id,
+                    "chembl_id": chembl_id,
+                    "pubchem_cid": pubchem_details.get("pubchem_cid"),
+                    "smiles": smiles,
+                    "source": "ChEMBL",
+                    "activity_records": []
+                }
+
+                print(f"Retrieved molecule: {chembl_id}")
+
+            # Preserve experimental evidence
+            activity_record = {
+                "activity_id": activity.get("activity_id"),
+                "target_chembl_id": activity.get("target_chembl_id"),
+                "standard_type": activity.get("standard_type"),
+                "standard_relation": activity.get("standard_relation"),
+                "standard_value": activity.get("standard_value"),
+                "standard_units": activity.get("standard_units"),
+                "pchembl_value": activity.get("pchembl_value"),
+                "assay_chembl_id": activity.get("assay_chembl_id"),
+                "assay_type": activity.get("assay_type"),
+                "confidence_score": activity.get("confidence_score"),
+                "document_chembl_id": activity.get("document_chembl_id")
+            }
+
+            molecules[chembl_id]["activity_records"].append(
+                activity_record
+            )
+
+        # Stop once enough candidates have been collected
+        if len(molecules) >= MAX_CANDIDATES:
+            break
+
+        # Stop if ChEMBL has no additional pages
+        if not data.get("page_meta", {}).get("next"):
             break
 
     if not molecules:
@@ -205,20 +276,39 @@ def get_candidate_molecules(chembl_target_id):
             "No usable candidate molecules were retrieved."
         )
 
-    return molecules
+    if len(molecules) < MAX_CANDIDATES:
+        print(
+            f"Warning: Only {len(molecules)} out of "
+            f"{MAX_CANDIDATES} candidates were retrieved."
+        )
+
+    return list(molecules.values())
 
 
 # --------------------------------------------------
 # MOLECULE AGENT
 # --------------------------------------------------
 
-def molecule_agent(target_data):
+def molecule_agent(
+    target_data,
+    excluded_ids=None,
+    retained_candidates=None
+):
 
     if not isinstance(target_data, dict):
         raise ValueError("Target input must be a JSON object.")
 
     target = target_data.get("target", {})
     disease = target_data.get("disease", {})
+
+    if not isinstance(target, dict):
+        raise ValueError("Target must be a JSON object.")
+
+    if not isinstance(disease, dict):
+        raise ValueError("Disease must be a JSON object.")
+
+    excluded_ids = set(excluded_ids or [])
+    retained_candidates = retained_candidates or []
 
     required_fields = [
         "name",
@@ -248,9 +338,24 @@ def molecule_agent(target_data):
 
     print("ChEMBL Target ID:", chembl_id)
 
-    candidate_molecules = get_candidate_molecules(chembl_id)
+    candidate_molecules = get_candidate_molecules(
+        chembl_target_id=chembl_id,
+        excluded_ids=excluded_ids,
+        retained_candidates=retained_candidates
+    )
 
     print("Candidate molecules:", len(candidate_molecules))
+
+    retained_ids = {
+        candidate.get("chembl_id")
+        for candidate in retained_candidates
+        if candidate.get("chembl_id")
+    }
+
+    retained_count = sum(
+        candidate["chembl_id"] in retained_ids
+        for candidate in candidate_molecules
+    )
 
     return {
         "agent": "MoleculeAgent",
@@ -264,7 +369,7 @@ def molecule_agent(target_data):
         "status": "success",
 
         "objective": (
-            "Find candidate small molecules that may interact "
+            "Find candidate molecules that may interact "
             "with the identified disease-associated target."
         ),
 
@@ -276,10 +381,23 @@ def molecule_agent(target_data):
             "name": target["name"],
             "gene_symbol": target["gene_symbol"],
             "uniprot_id": target["uniprot_id"],
-            "target_type": target["target_type"]
+            "target_type": target["target_type"],
+            "chembl_target_id": chembl_id
         },
 
+        "candidate_count": len(candidate_molecules),
+
         "candidate_molecules": candidate_molecules,
+
+        "retrieval_summary": {
+            "requested_candidates": MAX_CANDIDATES,
+            "retrieved_candidates": len(candidate_molecules),
+            "excluded_ids": sorted(excluded_ids),
+            "retained_candidates": retained_count,
+            "new_candidates": (
+                len(candidate_molecules) - retained_count
+            )
+        },
 
         "provenance": {
             "source": "ChEMBL",
@@ -336,7 +454,7 @@ if __name__ == "__main__":
 
         save_json(result, history_path)
 
-        # Also maintain the latest output for easy agent integration
+        # Maintain the latest output for integration
         latest_path = (
             OUTPUT_DIR
             / f"{selected_target.lower()}_molecule_output.json"
