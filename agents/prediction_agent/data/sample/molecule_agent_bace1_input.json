@@ -1,0 +1,56 @@
+{
+  "agent": "MoleculeAgent",
+  "run_id": "run_2026_10_07_BACE1_demo_001",
+  "status": "success",
+  "objective": "Find candidate small molecules that may interact with BACE1 for Alzheimer's disease.",
+  "disease": {
+    "name": "Alzheimer's Disease"
+  },
+  "target": {
+    "name": "BACE1",
+    "gene_symbol": "BACE1",
+    "uniprot_id": "P56817",
+    "target_type": "protein"
+  },
+  "candidate_molecules": [
+    {
+      "name": "Demo Candidate A",
+      "chembl_id": null,
+      "pubchem_cid": null,
+      "smiles": "CCOc1ccccc1",
+      "source": "demo"
+    },
+    {
+      "name": "Demo Candidate B",
+      "chembl_id": null,
+      "pubchem_cid": null,
+      "smiles": "CCN(CC)CC",
+      "source": "demo"
+    },
+    {
+      "name": "Demo Candidate C",
+      "chembl_id": null,
+      "pubchem_cid": null,
+      "smiles": "Oc1ccccc1",
+      "source": "demo"
+    },
+    {
+      "name": "Demo Candidate D",
+      "chembl_id": null,
+      "pubchem_cid": null,
+      "smiles": "CC(=O)c1ccccc1",
+      "source": "demo"
+    },
+    {
+      "name": "Demo Candidate E",
+      "chembl_id": null,
+      "pubchem_cid": null,
+      "smiles": "CC(C)C(=O)O",
+      "source": "demo"
+    }
+  ],
+  "provenance": {
+    "source": "demo_input",
+    "retrieved_at": "2026-10-07T00:00:00Z"
+  }
+}
