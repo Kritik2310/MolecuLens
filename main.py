@@ -2,7 +2,6 @@
 from __future__ import annotations
 
 import argparse
-from concurrent.futures import ThreadPoolExecutor
 import json
 import sys
 from datetime import datetime
@@ -160,6 +159,8 @@ def _run_literature(request: dict) -> dict:
     queries = [f'"{target}" "{disease}"'] if fast else None
     sources = options.get("sources", ["europepmc"] if fast else ["chembl", "pubmed", "europepmc"])
     max_papers = options.get("max_papers", 3 if fast else 8)
+    if fast:
+        max_papers = min(max_papers, 3)
     graph = build_literature_graph(
         make_llm(),
         text_searchers={
@@ -226,29 +227,8 @@ def _run_integrated(request: dict) -> dict:
             "output_file": str(target_path),
         },
     }
-    literature_request = {
-        **request,
-        "options": {
-            **options,
-            "max_papers": options.get("max_papers", 8),
-            "output_dir": str(run_dir),
-            "output_file": str(run_dir / "literature_agent.json"),
-        },
-    }
-
-    with ThreadPoolExecutor(max_workers=2, thread_name_prefix="moleculens-agent") as executor:
-        target_future = executor.submit(_run_target, target_request)
-        literature_future = executor.submit(_run_literature, literature_request)
-        target_report = target_future.result()
-        literature_data = literature_future.result()
-
+    target_report = _run_target(target_request)
     _save_json(target_report, target_path)
-    literature_errors = literature_data.get("errors", [])
-    literature_result = {
-        **literature_data,
-        "status": "partial" if literature_errors else "success",
-    }
-    _save_json(literature_result, run_dir / "literature_agent.json")
     if target_report.get("status") == "failed":
         result = {
             "agent": "MolecuLensIntegratedPipeline",
@@ -257,12 +237,11 @@ def _run_integrated(request: dict) -> dict:
             "target_agent": target_report,
             "molecule_agent": {"status": "skipped", "reason": "Target Agent failed."},
             "prediction_agent": {"status": "skipped", "reason": "Target Agent failed."},
-            "literature_agent": literature_result,
+            "literature_agent": {"status": "skipped", "reason": "Target Agent failed."},
             "output_directory": str(run_dir),
         }
         for name in ("molecule_agent", "prediction_agent", "literature_agent"):
-            if name != "literature_agent":
-                _save_json(result[name], run_dir / f"{name}.json")
+            _save_json(result[name], run_dir / f"{name}.json")
         _save_json(result, run_dir / "integrated_pipeline.json")
         return result
 
@@ -311,6 +290,25 @@ def _run_integrated(request: dict) -> dict:
         training_dir = Path(__file__).resolve().parent / "data" / "sample"
         prediction_result = PredictionAgent(str(training_dir)).run(molecule_result)
     _save_json(prediction_result, run_dir / "prediction_agent.json")
+
+    literature_request = {
+        **request,
+        "target": target["name"],
+        "gene": target.get("gene_symbol"),
+        "disease": disease["name"],
+        "options": {
+            **options,
+            "output_dir": str(run_dir),
+            "output_file": str(run_dir / "literature_agent.json"),
+        },
+    }
+    literature_data = _run_literature(literature_request)
+    literature_errors = literature_data.get("errors", [])
+    literature_result = {
+        **literature_data,
+        "status": "partial" if literature_errors else "success",
+    }
+    _save_json(literature_result, run_dir / "literature_agent.json")
 
     statuses = {
         target_report.get("status"),

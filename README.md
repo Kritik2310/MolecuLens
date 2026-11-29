@@ -329,16 +329,14 @@ result is printed to stdout; unless `options.output_file` is provided, each
 agent also saves its usual report under `outputs/` (or `options.output_dir`).
 With `output_file`, the JSON result is saved at that path instead. The
 `output_file` option must name a file; `output_dir` must name a directory.
-Set `"fast": true` to limit literature searching to one query, reduce Target
-Agent source limits, and use shorter network timeouts with fewer retries. Fast
-mode defaults to three literature papers, but an explicit `max_papers` value
-overrides that limit. For example, `"fast": true` with `"max_papers": 8` requests
-up to eight papers. This can produce less complete reports; omit fast mode for
-the full search. Existing agent-specific CLI commands continue to work unchanged.
+Set `"fast": true` to limit literature searching to one query and at most three
+papers, reduce Target Agent source limits, and use shorter network timeouts with
+fewer retries. This can produce less complete reports; omit it for the full
+search. Existing agent-specific CLI commands continue to work unchanged.
 
-Use `"agent": "integrated"` to run the Target and Literature Agents in parallel.
-Once the Target Agent resolves the target, the Molecule Agent retrieves
-candidates and the Prediction Agent ranks them when supported:
+Use `"agent": "integrated"` to run the Target Agent, pass its resolved target to
+the Molecule Agent, rank available molecules with the Prediction Agent, and run
+the Literature Agent for the same target and disease:
 
 ```json
 {
@@ -346,8 +344,7 @@ candidates and the Prediction Agent ranks them when supported:
   "gene": "BACE1",
   "disease": "Alzheimer's Disease",
   "options": {
-    "fast": true,
-    "max_papers": 8
+    "fast": true
   }
 }
 ```
@@ -362,13 +359,12 @@ labels; other targets still receive target, molecule, and literature results,
 but prediction is marked as skipped. Treat predictions as demo prioritization
 only, not scientific evidence.
 
-The integrated workflow passes the Target Agent's resolved target and disease
-to the Molecule Agent, then passes its candidate list to the Prediction Agent.
-The Literature Agent starts concurrently using the target and disease from the
-request. A failed target profile fails the combined run and skips Molecule and
-Prediction; Literature still completes. Any partial agent result or skipped
-prediction marks the combined run partial. Literature source warnings remain
-in its `errors` list and also mark the combined run partial.
+The integrated workflow passes the Target Agent's resolved target and disease to
+the Molecule Agent, then passes its candidate list to the Prediction Agent. The
+Literature Agent searches the same resolved target and disease. A failed target
+profile fails the combined run; any partial agent result or skipped prediction
+marks it partial. Literature source warnings remain in its `errors` list and
+also mark the combined run partial.
 
 ## Tests
 

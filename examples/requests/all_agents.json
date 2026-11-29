@@ -4,7 +4,6 @@
   "gene": "BACE1",
   "disease": "Alzheimer's Disease",
   "options": {
-    "fast": true,
-    "max_papers": 8
+    "fast": true
   }
 }

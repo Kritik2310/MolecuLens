@@ -1,7 +1,6 @@
 import json
 import sys
 import tempfile
-import threading
 import types
 import unittest
 from pathlib import Path
@@ -54,14 +53,7 @@ class JsonRequestTests(unittest.TestCase):
     def test_integrated_pipeline_skips_downstream_agents_when_target_fails(self):
         target_report = {"status": "failed", "run_id": "run-failed"}
         with tempfile.TemporaryDirectory() as output_dir:
-            with (
-                patch.object(main, "_run_target", return_value=target_report),
-                patch.object(main, "_run_literature", return_value={
-                    "papers": [],
-                    "claims": [],
-                    "errors": [],
-                }),
-            ):
+            with patch.object(main, "_run_target", return_value=target_report):
                 result = main._run_integrated({
                     "agent": "integrated",
                     "gene": "EGFR",
@@ -76,7 +68,7 @@ class JsonRequestTests(unittest.TestCase):
         self.assertEqual(result["target_agent"], target_report)
         self.assertEqual(result["molecule_agent"]["status"], "skipped")
         self.assertEqual(result["prediction_agent"]["status"], "skipped")
-        self.assertEqual(result["literature_agent"]["status"], "success")
+        self.assertEqual(result["literature_agent"]["status"], "skipped")
         self.assertEqual(saved_files, {
                 "target_agent.json",
                 "molecule_agent.json",
@@ -126,24 +118,18 @@ class JsonRequestTests(unittest.TestCase):
 
         prediction_module.PredictionAgent = FakePredictionAgent
         literature_reports = []
-        both_started = threading.Barrier(2)
-
-        def target_runner(request):
-            both_started.wait(timeout=5)
-            return target_report
-
-        def literature_runner(request):
-            literature_reports.append(request)
-            both_started.wait(timeout=5)
-            return {"papers": [], "claims": [], "errors": []}
 
         with tempfile.TemporaryDirectory() as output_dir:
             with (
-                patch.object(main, "_run_target", side_effect=target_runner),
+                patch.object(main, "_run_target", return_value=target_report),
                 patch.object(
                     main,
                     "_run_literature",
-                    side_effect=literature_runner,
+                    side_effect=lambda request: literature_reports.append(request) or {
+                        "papers": [],
+                        "claims": [],
+                        "errors": [],
+                    },
                 ),
                 patch.dict(
                     sys.modules,
@@ -174,7 +160,6 @@ class JsonRequestTests(unittest.TestCase):
         self.assertIs(prediction_inputs[0], molecule_result)
         self.assertEqual(literature_reports[0]["gene"], "BACE1")
         self.assertEqual(literature_reports[0]["disease"], "Alzheimer's Disease")
-        self.assertEqual(literature_reports[0]["options"]["max_papers"], 8)
         self.assertEqual(
             literature_reports[0]["options"]["output_file"],
             str(Path(result["output_directory"]) / "literature_agent.json"),
