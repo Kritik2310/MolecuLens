@@ -4,6 +4,6 @@
   "gene": "BRAF",
   "disease": "melanoma",
   "options": {
-    "fast": true
+    "fast": false
   }
 }
