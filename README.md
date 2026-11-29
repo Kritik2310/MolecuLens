@@ -207,11 +207,66 @@ Each agent maintains its run counter independently. The Literature Agent can als
 be used as a LangGraph node via `build_literature_graph`; the Target Agent exposes
 `target_agent_node` from `agents.target_agent.langgraph_node`.
 
+## Run agents with JSON input
+
+The root `main.py` accepts a JSON request file (or `-` to read JSON from standard
+input). Choose `"target"`, `"literature"`, or `"both"` in the `agent` field.
+
+Target Agent request:
+
+```json
+{
+  "agent": "target",
+  "target": "EGFR",
+  "gene": "EGFR",
+  "disease": "non-small cell lung cancer",
+  "options": {
+    "run_id": "egfr-lung-01",
+    "output_dir": "outputs",
+    "no_cache": false
+  }
+}
+```
+
+Literature Agent request:
+
+```json
+{
+  "agent": "literature",
+  "target": "EGFR",
+  "disease": "non-small cell lung cancer",
+  "objective": "inhibitors",
+  "options": {
+    "sources": ["chembl", "pubmed", "europepmc"],
+    "max_papers": 8,
+    "fast": true
+  }
+}
+```
+
+Run a request file or pipe a request to stdin:
+
+```powershell
+python main.py request.json
+Get-Content request.json | python main.py -
+```
+
+Use `"agent": "both"` to run both against the same target and disease. The JSON
+result is printed to stdout; unless `options.output_file` is provided, each
+agent also saves its usual report under `outputs/` (or `options.output_dir`).
+With `output_file`, the JSON result is saved at that path instead. The
+`output_file` option must name a file; `output_dir` must name a directory.
+Set `"fast": true` to limit literature searching to one query and at most three
+papers, reduce Target Agent source limits, and use shorter network timeouts with
+fewer retries. This can produce less complete reports; omit it for the full
+search. Existing agent-specific CLI commands continue to work unchanged.
+
 ## Tests
 
 The test suites use fake API/LLM responses and can be run offline:
 
 ```powershell
+python -m unittest discover -s tests
 python -m pytest agents\literature_agent\tests
 python -m unittest discover -s agents\target_agent\tests
 ```
