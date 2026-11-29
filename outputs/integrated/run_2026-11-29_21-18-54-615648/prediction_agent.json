@@ -1,0 +1,4 @@
+{
+  "status": "skipped",
+  "reason": "Prediction Agent does not support EGFR. Supported targets: BACE1, DPP4."
+}

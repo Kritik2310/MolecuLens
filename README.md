@@ -1,14 +1,17 @@
 # MolecuLens
 
-MolecuLens includes two command-line agents for profiling drug targets and
-literature. Run all commands below from the repository root (the folder containing
-`agents/`) in Windows PowerShell.
+MolecuLens includes agents for target profiling, literature search, molecule
+retrieval, and candidate prioritization. Run commands from the repository root
+(the folder containing `agents/`). Setup instructions are provided for Windows,
+macOS, and Linux.
 
 ## Project structure
 
 ```text
 MolecuLens/
 |-- agents/
+|   |-- molecule_agent/               # ChEMBL small-molecule retrieval
+|   |-- prediction_agent/             # Candidate activity prioritization
 |   |-- literature_agent/
 |   |   |-- __init__.py
 |   |   |-- literature_agent.py       # Literature LangGraph workflow
@@ -58,27 +61,96 @@ part of the source tree and are ignored by Git.
 
 ## Setup
 
-Install the dependencies for both agents into the active Python environment. You
-can use a shared virtual environment or install the requirements into separate
-environments:
+Clone the repository and enter its root folder:
+
+```bash
+git clone https://github.com/Kritik2310/MolecuLens.git
+cd MolecuLens
+```
+
+These commands also work in Windows PowerShell.
+
+Use Python 3.11 or 3.12 for the broadest compatibility with the scientific
+Python dependencies.
+
+Create and activate a virtual environment:
+
+```bash
+# macOS/Linux
+python3.11 -m venv .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip
+```
 
 ```powershell
+# Windows PowerShell
+py -3.11 -m venv .venv
+.venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
+```
+
+Install the shared Molecule/Prediction dependencies and both other agents'
+dependencies into that same environment:
+
+```powershell
+# Windows PowerShell
+python -m pip install -r requirements.txt
 python -m pip install -r agents\literature_agent\requirements.txt
 python -m pip install -r agents\target_agent\requirements.txt
 ```
 
-Create each agent's environment file from its example:
+The same install commands work in macOS/Linux shells with forward slashes:
+
+```bash
+python -m pip install -r requirements.txt
+python -m pip install -r agents/literature_agent/requirements.txt
+python -m pip install -r agents/target_agent/requirements.txt
+```
+
+Create each agent's environment file from its example. In macOS/Linux:
+
+```bash
+cp agents/literature_agent/.env.example agents/literature_agent/.env
+cp agents/target_agent/.env.example agents/target_agent/.env
+```
+
+In Windows PowerShell:
 
 ```powershell
 Copy-Item agents\literature_agent\.env.example agents\literature_agent\.env
 Copy-Item agents\target_agent\.env.example agents\target_agent\.env
-notepad agents\literature_agent\.env
-notepad agents\target_agent\.env
 ```
 
 Each agent reads its own `.env`, so they can use different API keys. Add your
-credentials to the corresponding local `.env` file. Do not put real credentials
-in `.env.example` or commit them to GitHub.
+Groq API key to both local `.env` files for the complete integrated workflow.
+The Literature Agent requires a working key; without one, LLM-based literature
+extraction cannot run. Optional NCBI contact details can improve responsible
+NCBI access. Never put real credentials in `.env.example` or commit local `.env`
+files.
+
+For the full integrated workflow, run this from the repository root:
+
+```bash
+python main.py examples/requests/all_agents.json
+```
+
+On Windows PowerShell, use the same command:
+
+```powershell
+python main.py examples/requests/all_agents.json
+```
+
+The run creates a timestamped directory under `outputs/integrated/` with
+separate Target, Molecule, Prediction, Literature, and combined JSON reports.
+The Prediction Agent has demo models only for BACE1 and DPP4; other targets skip
+that stage. Its included training CSVs are synthetic demonstration data, not
+biological activity measurements.
+
+The agents call external services (including Groq, ChEMBL, PubChem, Europe PMC,
+UniProt, KEGG, and Open Targets). A successful setup does not guarantee every
+run will complete: network access, service availability/rate limits, valid API
+credentials, and currently available LLM models can affect results. Check the
+run's status and warnings in its JSON output.
 
 ### Literature Agent environment
 
@@ -210,7 +282,8 @@ be used as a LangGraph node via `build_literature_graph`; the Target Agent expos
 ## Run agents with JSON input
 
 The root `main.py` accepts a JSON request file (or `-` to read JSON from standard
-input). Choose `"target"`, `"literature"`, or `"both"` in the `agent` field.
+input). Choose `"target"`, `"literature"`, `"both"`, or `"integrated"` in the
+`agent` field.
 
 Target Agent request:
 
@@ -260,6 +333,38 @@ Set `"fast": true` to limit literature searching to one query and at most three
 papers, reduce Target Agent source limits, and use shorter network timeouts with
 fewer retries. This can produce less complete reports; omit it for the full
 search. Existing agent-specific CLI commands continue to work unchanged.
+
+Use `"agent": "integrated"` to run the Target Agent, pass its resolved target to
+the Molecule Agent, rank available molecules with the Prediction Agent, and run
+the Literature Agent for the same target and disease:
+
+```json
+{
+  "agent": "integrated",
+  "gene": "BACE1",
+  "disease": "Alzheimer's Disease",
+  "options": {
+    "fast": true
+  }
+}
+```
+
+Each integrated run saves separate JSON files in a timestamped folder under
+`outputs/integrated/` (or under `options.output_dir/integrated/` when configured):
+`target_agent.json`, `molecule_agent.json`, `prediction_agent.json`,
+`literature_agent.json`, and `integrated_pipeline.json`. If `options.output_file`
+is provided, an additional copy of the combined result is written to that path.
+The included Prediction Agent only supports BACE1 and DPP4 and uses demo training
+labels; other targets still receive target, molecule, and literature results,
+but prediction is marked as skipped. Treat predictions as demo prioritization
+only, not scientific evidence.
+
+The integrated workflow passes the Target Agent's resolved target and disease to
+the Molecule Agent, then passes its candidate list to the Prediction Agent. The
+Literature Agent searches the same resolved target and disease. A failed target
+profile fails the combined run; any partial agent result or skipped prediction
+marks it partial. Literature source warnings remain in its `errors` list and
+also mark the combined run partial.
 
 ## Tests
 

@@ -1,0 +1,862 @@
+{
+  "agent": "MolecuLensIntegratedPipeline",
+  "run_id": "run_2026_11_29_001",
+  "status": "partial",
+  "target_agent": {
+    "agent": "Biology/TargetAgent",
+    "run_id": "run_2026_11_29_001",
+    "objective": "Profile EGFR for non-small cell lung cancer",
+    "status": "partial",
+    "target": {
+      "name": "Epidermal growth factor receptor",
+      "gene_symbol": "EGFR",
+      "uniprot_id": "P00533",
+      "pdb_ids": [
+        "8A27",
+        "8A2D",
+        "5UG9",
+        "5HG8",
+        "8A2A"
+      ],
+      "organism": "Homo sapiens",
+      "target_type": "protein",
+      "description": "Receptor tyrosine kinase binding ligands of the EGF family and activating several signaling cascades to convert extracellular cues into appropriate cellular responses (PubMed:10805725, PubMed:12297050, PubMed:12620237, PubMed:12873986, PubMed:15374980, PubMed:15590694, PubMed:17115032, PubMed:19560417, PubMed:21258366, PubMed:27153536, PubMed:2790960, PubMed:35538033, PubMed:9488479)."
+    },
+    "disease": {
+      "name": "non-small cell lung cancer",
+      "description": "A group of at least three distinct histological types of lung cancer, including non-small cell squamous cell carcinoma, adenocarcinoma, and large cell carcinoma. Non-small cell lung carcinomas have a poor response to conventional chemotherapy.",
+      "associated_targets": [
+        "EGFR",
+        "KRAS",
+        "ALK",
+        "ERBB2",
+        "ROS1",
+        "MET",
+        "DICER1",
+        "RET",
+        "TP53",
+        "BRAF"
+      ],
+      "prevalence": null
+    },
+    "pathways": [
+      {
+        "name": "Signaling by ERBB2",
+        "id": "R-HSA-1227986",
+        "role": "EGFR functions as a receptor tyrosine kinase that initiates the ERBB2 signaling cascade",
+        "evidence_ids": [
+          "ev_002"
+        ]
+      },
+      {
+        "name": "Constitutive Signaling by Ligand-Responsive EGFR Cancer Variants",
+        "id": "R-HSA-1236382",
+        "role": "Mutant or ligand‑responsive EGFR drives constitutive signaling that contributes to cancer phenotypes",
+        "evidence_ids": [
+          "ev_003"
+        ]
+      },
+      {
+        "name": "Signaling by ERBB4",
+        "id": "R-HSA-1236394",
+        "role": "EGFR participates in ERBB4‑mediated signaling events",
+        "evidence_ids": [
+          "ev_004"
+        ]
+      },
+      {
+        "name": "SHC1 events in ERBB2 signaling",
+        "id": "R-HSA-1250196",
+        "role": "EGFR engages SHC1 adaptor proteins within ERBB2 signaling networks",
+        "evidence_ids": [
+          "ev_005"
+        ]
+      }
+    ],
+    "mechanisms": [
+      {
+        "mechanism": "EGFR variants are reported in lung cancer, indicating a driver role in tumorigenesis",
+        "confidence": 0.9,
+        "evidence_ids": [
+          "ev_022"
+        ]
+      },
+      {
+        "mechanism": "EGFR is the top‑ranked target associated with non‑small cell lung carcinoma in Open Targets",
+        "confidence": 0.89,
+        "evidence_ids": [
+          "ev_021"
+        ]
+      },
+      {
+        "mechanism": "Pharmacologic inhibition of EGFR (e.g., erlotinib, cetuximab, panitumumab) is a therapeutic strategy for EGFR‑driven cancers",
+        "confidence": 0.95,
+        "evidence_ids": [
+          "ev_016",
+          "ev_017",
+          "ev_018"
+        ]
+      },
+      {
+        "mechanism": "EGFR activates MAPK and ErbB signaling cascades that promote cell proliferation and survival",
+        "confidence": 0.95,
+        "evidence_ids": [
+          "ev_010",
+          "ev_011"
+        ]
+      },
+      {
+        "mechanism": "EGFR involvement in the KEGG ‘EGFR tyrosine kinase inhibitor resistance’ pathway suggests a role in therapy resistance",
+        "confidence": 0.9,
+        "evidence_ids": [
+          "ev_007"
+        ]
+      }
+    ],
+    "known_ligands_or_drugs": [
+      {
+        "name": "PANITUMUMAB",
+        "type": "inhibitor",
+        "chembl_id": "CHEMBL1201827",
+        "pubchem_cid": null,
+        "smiles": null,
+        "evidence_ids": [
+          "ev_016"
+        ]
+      },
+      {
+        "name": "CETUXIMAB",
+        "type": "inhibitor",
+        "chembl_id": "CHEMBL1201577",
+        "pubchem_cid": null,
+        "smiles": null,
+        "evidence_ids": [
+          "ev_017"
+        ]
+      },
+      {
+        "name": "ERLOTINIB HYDROCHLORIDE",
+        "type": "inhibitor",
+        "chembl_id": "CHEMBL1079742",
+        "pubchem_cid": "176871",
+        "smiles": "C#Cc1cccc(Nc2ncnc3cc(OCCOC)c(OCCOC)cc23)c1.Cl",
+        "evidence_ids": [
+          "ev_018"
+        ]
+      },
+      {
+        "name": "MOBOCERTINIB",
+        "type": "bioactive_compound",
+        "chembl_id": "CHEMBL4650319",
+        "pubchem_cid": "118607832",
+        "smiles": "C=CC(=O)Nc1cc(Nc2ncc(C(=O)OC(C)C)c(-c3cn(C)c4ccccc34)n2)c(OC)cc1N(C)CCN(C)C",
+        "evidence_ids": [
+          "ev_019"
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "subject": "non-small cell lung cancer",
+        "predicate": "associated_with",
+        "object": "EGFR",
+        "source": "OpenTargets:MONDO_0005233",
+        "confidence": 0.89
+      },
+      {
+        "subject": "PANITUMUMAB",
+        "predicate": "inhibits",
+        "object": "EGFR",
+        "source": "ChEMBL:CHEMBL1201827",
+        "confidence": 0.9
+      },
+      {
+        "subject": "CETUXIMAB",
+        "predicate": "inhibits",
+        "object": "EGFR",
+        "source": "ChEMBL:CHEMBL1201577",
+        "confidence": 0.9
+      },
+      {
+        "subject": "ERLOTINIB HYDROCHLORIDE",
+        "predicate": "inhibits",
+        "object": "EGFR",
+        "source": "ChEMBL:CHEMBL1079742",
+        "confidence": 0.9
+      },
+      {
+        "subject": "EGFR",
+        "predicate": "participates_in",
+        "object": "Signaling by ERBB2",
+        "source": "Reactome:R-HSA-1227986",
+        "confidence": 0.9
+      },
+      {
+        "subject": "EGFR",
+        "predicate": "participates_in",
+        "object": "Constitutive Signaling by Ligand-Responsive EGFR Cancer Variants",
+        "source": "Reactome:R-HSA-1236382",
+        "confidence": 0.9
+      },
+      {
+        "subject": "EGFR",
+        "predicate": "participates_in",
+        "object": "Signaling by ERBB4",
+        "source": "Reactome:R-HSA-1236394",
+        "confidence": 0.9
+      },
+      {
+        "subject": "EGFR",
+        "predicate": "associated_with",
+        "object": "non-small cell lung cancer",
+        "source": "OpenTargets:MONDO_0005233",
+        "confidence": 0.89
+      },
+      {
+        "subject": "EGFR",
+        "predicate": "associated_with",
+        "object": "lung cancer",
+        "source": "UniProt:P00533",
+        "confidence": 0.9
+      },
+      {
+        "subject": "EGFR",
+        "predicate": "participates_in",
+        "object": "MAPK signaling pathway",
+        "source": "KEGG:hsa04010",
+        "confidence": 0.9
+      },
+      {
+        "subject": "EGFR",
+        "predicate": "participates_in",
+        "object": "ErbB signaling pathway",
+        "source": "KEGG:hsa04012",
+        "confidence": 0.9
+      },
+      {
+        "subject": "EGFR",
+        "predicate": "participates_in",
+        "object": "EGFR tyrosine kinase inhibitor resistance",
+        "source": "KEGG:hsa01521",
+        "confidence": 0.9
+      },
+      {
+        "subject": "EGFR",
+        "predicate": "binds",
+        "object": "erlotinib",
+        "source": "ChEMBL:CHEMBL1079742",
+        "confidence": 0.9
+      },
+      {
+        "subject": "EGFR",
+        "predicate": "inhibits",
+        "object": "erlotinib",
+        "source": "ChEMBL:CHEMBL1079742",
+        "confidence": 0.9
+      },
+      {
+        "subject": "EGFR",
+        "predicate": "inhibits",
+        "object": "cetuximab",
+        "source": "ChEMBL:CHEMBL1201577",
+        "confidence": 0.9
+      }
+    ],
+    "evidence": [
+      {
+        "id": "ev_001",
+        "claim": "UniProt function annotation for EGFR",
+        "source": "UniProt:P00533",
+        "url": "https://www.uniprot.org/uniprotkb/P00533",
+        "quote": "Receptor tyrosine kinase binding ligands of the EGF family and activating several signaling cascades to convert extracellular cues into appropriate cellular responses (PubMed:10805725, PubMed:12297050, PubMed:12620237, PubMed:12873986, PubMed:15374980, PubMed:15590694...",
+        "confidence": 0.9
+      },
+      {
+        "id": "ev_002",
+        "claim": "EGFR is annotated in the Reactome pathway 'Signaling by ERBB2'",
+        "source": "Reactome:R-HSA-1227986",
+        "url": "https://reactome.org/content/detail/R-HSA-1227986",
+        "quote": "UniProt cross-reference to Reactome R-HSA-1227986: Signaling by ERBB2",
+        "confidence": 0.9
+      },
+      {
+        "id": "ev_003",
+        "claim": "EGFR is annotated in the Reactome pathway 'Constitutive Signaling by Ligand-Responsive EGFR Cancer Variants'",
+        "source": "Reactome:R-HSA-1236382",
+        "url": "https://reactome.org/content/detail/R-HSA-1236382",
+        "quote": "UniProt cross-reference to Reactome R-HSA-1236382: Constitutive Signaling by Ligand-Responsive EGFR Cancer Variants",
+        "confidence": 0.9
+      },
+      {
+        "id": "ev_004",
+        "claim": "EGFR is annotated in the Reactome pathway 'Signaling by ERBB4'",
+        "source": "Reactome:R-HSA-1236394",
+        "url": "https://reactome.org/content/detail/R-HSA-1236394",
+        "quote": "UniProt cross-reference to Reactome R-HSA-1236394: Signaling by ERBB4",
+        "confidence": 0.9
+      },
+      {
+        "id": "ev_005",
+        "claim": "EGFR is annotated in the Reactome pathway 'SHC1 events in ERBB2 signaling'",
+        "source": "Reactome:R-HSA-1250196",
+        "url": "https://reactome.org/content/detail/R-HSA-1250196",
+        "quote": "UniProt cross-reference to Reactome R-HSA-1250196: SHC1 events in ERBB2 signaling",
+        "confidence": 0.9
+      },
+      {
+        "id": "ev_007",
+        "claim": "EGFR is annotated in the KEGG pathway 'EGFR tyrosine kinase inhibitor resistance'",
+        "source": "KEGG:hsa01521",
+        "url": "https://www.kegg.jp/entry/hsa01521",
+        "quote": "KEGG pathway hsa01521: EGFR tyrosine kinase inhibitor resistance",
+        "confidence": 0.9
+      },
+      {
+        "id": "ev_010",
+        "claim": "EGFR is annotated in the KEGG pathway 'MAPK signaling pathway'",
+        "source": "KEGG:hsa04010",
+        "url": "https://www.kegg.jp/entry/hsa04010",
+        "quote": "KEGG pathway hsa04010: MAPK signaling pathway",
+        "confidence": 0.9
+      },
+      {
+        "id": "ev_011",
+        "claim": "EGFR is annotated in the KEGG pathway 'ErbB signaling pathway'",
+        "source": "KEGG:hsa04012",
+        "url": "https://www.kegg.jp/entry/hsa04012",
+        "quote": "KEGG pathway hsa04012: ErbB signaling pathway",
+        "confidence": 0.9
+      },
+      {
+        "id": "ev_016",
+        "claim": "PANITUMUMAB (CHEMBL1201827) is annotated in ChEMBL as inhibitor of EGFR (max clinical phase 4)",
+        "source": "ChEMBL:CHEMBL1201827",
+        "url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL1201827/",
+        "quote": "Epidermal growth factor receptor erbB1 inhibitor",
+        "confidence": 0.9
+      },
+      {
+        "id": "ev_017",
+        "claim": "CETUXIMAB (CHEMBL1201577) is annotated in ChEMBL as inhibitor of EGFR (max clinical phase 4)",
+        "source": "ChEMBL:CHEMBL1201577",
+        "url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL1201577/",
+        "quote": "Epidermal growth factor receptor erbB1 inhibitor",
+        "confidence": 0.9
+      },
+      {
+        "id": "ev_018",
+        "claim": "ERLOTINIB HYDROCHLORIDE (CHEMBL1079742) is annotated in ChEMBL as inhibitor of EGFR (max clinical phase 4)",
+        "source": "ChEMBL:CHEMBL1079742",
+        "url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL1079742/",
+        "quote": "Epidermal growth factor receptor erbB1 inhibitor",
+        "confidence": 0.9
+      },
+      {
+        "id": "ev_019",
+        "claim": "MOBOCERTINIB (CHEMBL4650319) has measured potency against EGFR in ChEMBL (pChEMBL 11.00)",
+        "source": "ChEMBL:CHEMBL4650319",
+        "url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL4650319/",
+        "quote": "IC50 0.01 nM; pChEMBL 11.00",
+        "confidence": 0.9
+      },
+      {
+        "id": "ev_020",
+        "claim": "Open Targets disease description for 'non-small cell lung carcinoma' (MONDO_0005233)",
+        "source": "OpenTargets:MONDO_0005233",
+        "url": "https://platform.opentargets.org/disease/MONDO_0005233",
+        "quote": "A group of at least three distinct histological types of lung cancer, including non-small cell squamous cell carcinoma, adenocarcinoma, and large cell carcinoma. Non-small cell lung carcinomas have a poor response to conventional chemotherapy.",
+        "confidence": 0.9
+      },
+      {
+        "id": "ev_021",
+        "claim": "Open Targets ranks EGFR #1 among targets associated with 'non-small cell lung carcinoma' (score 0.89)",
+        "source": "OpenTargets:MONDO_0005233",
+        "url": "https://platform.opentargets.org/disease/MONDO_0005233",
+        "quote": "associationScore=0.888",
+        "confidence": 0.89
+      },
+      {
+        "id": "ev_022",
+        "claim": "UniProt annotates EGFR variants in the disease 'Lung cancer'",
+        "source": "UniProt:P00533",
+        "url": "https://www.uniprot.org/uniprotkb/P00533",
+        "quote": "A common malignancy affecting tissues of the lung. The most common form of lung cancer is non-small cell lung cancer (NSCLC) that can be divided into 3 major histologic subtypes: squamous cell carcinoma, adenocarcinoma, and large cell lung cancer.",
+        "confidence": 0.9
+      }
+    ],
+    "uncertainties": [
+      "No direct human clinical evidence was found in the retrieved sources.",
+      "Only 0 relevant paper(s) were retrieved, so literature coverage is thin.",
+      "No experimental data on how EGFR activation quantitatively drives NSCLC growth are provided",
+      "Variant frequency and expression levels in patient tumors are not detailed",
+      "Pathway annotations do not specify activation status of EGFR in the disease context",
+      "Drug efficacy in clinical settings is not demonstrated by the annotation records"
+    ],
+    "summary": "EGFR is a top‑ranked target linked to non‑small cell lung cancer, with disease‑associated variants reported in lung cancer. It acts as a receptor tyrosine kinase that feeds into MAPK, ErbB and ERBB2‑related signaling pathways, and its involvement in resistance pathways highlights therapeutic relevance. Multiple approved agents (erlotinib, cetuximab, panitumumab) are annotated as EGFR inhibitors, supporting drug‑target validation. However, the evidence consists mainly of database annotations and lacks direct functional or clinical efficacy data.",
+    "provenance": {
+      "sources_used": [
+        "UniProt",
+        "PDB (via UniProt cross-references)",
+        "KEGG",
+        "Reactome (via UniProt)",
+        "ChEMBL",
+        "PubChem",
+        "Open Targets"
+      ],
+      "retrieved_at": "2026-11-29T15:49:30Z",
+      "versions": {
+        "llm": "openai/gpt-oss-120b",
+        "chembl": "ChEMBL_37"
+      }
+    },
+    "warnings": [
+      "Europe PMC: GET https://www.ebi.ac.uk/europepmc/webservices/rest/search failed after retries (HTTP 503)"
+    ]
+  },
+  "molecule_agent": {
+    "agent": "MoleculeAgent",
+    "run_id": "run_20261129_154953_9c0c55",
+    "status": "success",
+    "objective": "Find candidate small molecules that may interact with the identified disease-associated target.",
+    "disease": {
+      "name": "non-small cell lung cancer"
+    },
+    "target": {
+      "name": "Epidermal growth factor receptor",
+      "gene_symbol": "EGFR",
+      "uniprot_id": "P00533",
+      "target_type": "protein"
+    },
+    "candidate_molecules": [
+      {
+        "name": "Pyrrolo[2,3-d]pyrimidin-6-one deriv. 26d",
+        "chembl_id": "CHEMBL68920",
+        "pubchem_cid": 5329232,
+        "smiles": "Cc1cc(C)c(/C=C2\\C(=O)Nc3ncnc(Nc4ccc(F)c(Cl)c4)c32)[nH]1",
+        "source": "ChEMBL"
+      },
+      {
+        "name": "Pyrrolo[2,3-d]pyrimidin-6-one deriv. 26k",
+        "chembl_id": "CHEMBL69960",
+        "pubchem_cid": 5329239,
+        "smiles": "Cc1cc(C(=O)N2CCOCC2)[nH]c1/C=C1\\C(=O)Nc2ncnc(Nc3ccc(F)c(Cl)c3)c21",
+        "source": "ChEMBL"
+      },
+      {
+        "name": "4-N-methyl-4-N-phenyl-6-N-(pyridin-2-ylmethyldiazenyl)quinazoline-4,6-diamine",
+        "chembl_id": "CHEMBL137635",
+        "pubchem_cid": 10926736,
+        "smiles": "CN(c1ccccc1)c1ncnc2ccc(N/N=N/Cc3ccccn3)cc12",
+        "source": "ChEMBL"
+      },
+      {
+        "name": "benzylidenemalononitrile (BMN) deriv. 41",
+        "chembl_id": "CHEMBL306988",
+        "pubchem_cid": 5328798,
+        "smiles": "CC(=C(C#N)C#N)c1ccc(NC(=O)CCC(=O)O)cc1",
+        "source": "ChEMBL"
+      },
+      {
+        "name": "P-Coumaric Acid",
+        "chembl_id": "CHEMBL66879",
+        "pubchem_cid": 637542,
+        "smiles": "O=C(O)/C=C/c1ccc(O)cc1",
+        "source": "ChEMBL"
+      },
+      {
+        "name": "2-[(5-Hydroxy-2-nitrophenyl)methylidene]propanedinitrile",
+        "chembl_id": "CHEMBL77085",
+        "pubchem_cid": 5328786,
+        "smiles": "N#CC(C#N)=Cc1cc(O)ccc1[N+](=O)[O-]",
+        "source": "ChEMBL"
+      },
+      {
+        "name": "Pyrrolo[2,3-d]pyrimidin-6-one deriv. 26j",
+        "chembl_id": "CHEMBL443268",
+        "pubchem_cid": 5329238,
+        "smiles": "Cc1cc(C(=O)NCCN2CCOCC2)[nH]c1/C=C1\\C(=O)N(C)c2ncnc(Nc3ccc(F)c(Cl)c3)c21",
+        "source": "ChEMBL"
+      },
+      {
+        "name": "(2E)-2-cyano-3-(4-hydroxy-3,5-dimethoxyphenyl)prop-2-enoic acid",
+        "chembl_id": "CHEMBL76979",
+        "pubchem_cid": 5328790,
+        "smiles": "COc1cc(/C=C(\\C#N)C(=O)O)cc(OC)c1O",
+        "source": "ChEMBL"
+      },
+      {
+        "name": "AG 112",
+        "chembl_id": "CHEMBL76589",
+        "pubchem_cid": 5328804,
+        "smiles": "N#CC(C#N)=C(N)/C(C#N)=C/c1ccc(O)cc1",
+        "source": "ChEMBL"
+      },
+      {
+        "name": "(3,5-Dimethoxybenzylidene)propanedinitrile",
+        "chembl_id": "CHEMBL77724",
+        "pubchem_cid": 282723,
+        "smiles": "COc1cc(C=C(C#N)C#N)cc(OC)c1",
+        "source": "ChEMBL"
+      }
+    ],
+    "provenance": {
+      "source": "ChEMBL",
+      "enrichment_source": "PubChem",
+      "chembl_target_id": "CHEMBL203",
+      "retrieved_at": "2026-11-29T15:49:53.172146+00:00"
+    }
+  },
+  "prediction_agent": {
+    "status": "skipped",
+    "reason": "Prediction Agent does not support EGFR. Supported targets: BACE1, DPP4."
+  },
+  "literature_agent": {
+    "chembl": {
+      "skipped": true
+    },
+    "papers": [
+      {
+        "paper_id": "PMID:43057128",
+        "pmid": "43057128",
+        "doi": "10.4143/crt.2026.0847",
+        "title": "Real-World Clinical Characteristics and Treatment Patterns of Epidermal Growth Factor Receptor-Mutant Non-Small Cell Lung Cancer: A Nationwide Korean EGFR Registry.",
+        "abstract": "Purpose Despite advances in epidermal growth factor receptor (EGFR)-targeted therapy for non-small cell lung cancer (NSCLC), real-world data on diagnostic and treatment patterns across all disease stages remain limited. This study used the nationwide Korean EGFR Registry to characterize contemporary clinical practice in EGFR-mutant NSCLC. Materials and methods A total of 1,522 patients with pathologically confirmed EGFR-mutant NSCLC were prospectively enrolled from 40 Korean institutions (June 2022-June 2024). Data on baseline clinical and molecular characteristics, biomarker testing patterns, and treatment for all lines of therapy were collected using standardized electronic case report forms. Results The median age of the study population was 68 years, 59.7% were female, and 64.5% were never-smokers. Stage IV disease accounted for 57.8% of cases. The predominant EGFR mutations were exon 19 deletion (48.6%) and L858R (47.1%). NGS was performed for ~23% of patients. In patients with stage IV disease, third-generation TKI use increased markedly (14.3% in 2022 vs. 91.1% in 2024). Stage III management was notably heterogeneous; definitive concurrent chemoradiotherapy was used in only 15.3% of stage III patients overall, with surgery-based treatment predominating in stage IIIA and systemic therapy accounting for all treatment in stage IIIC. The 3-year overall survival rates were 97.2%, 90.9%, 78.3%, and 58.4% for stages I-IV, respectively. Conclusion This nationwide registry analysis reveals rapid adoption of third-generation TKIs in metastatic EGFR-mutant NSCLC and substantial heterogeneity in stage III disease management. These findings provide clinically meaningful insights into the evolving treatment paradigm of EGFR-mutant NSCLC across disease stages in routine practice.",
+        "year": 2026,
+        "source": "europepmc",
+        "sources": [
+          "europepmc"
+        ]
+      },
+      {
+        "paper_id": "PMID:42891869",
+        "pmid": "42891869",
+        "doi": "10.1007/s10585-026-10437-7",
+        "title": "Effectiveness of local ablative therapy combined with first-line tyrosine kinase inhibitors in epidermal growth factor receptor-mutated oligometastatic non-small cell lung cancer: a systematic review and meta-analysis.",
+        "abstract": "Epidermal Growth Factor Receptor (EGFR) mutations are a significant driver of NSCLC. Although EGFR-Tyrosine Kinase Inhibitors (TKIs) improve outcomes, the development of resistance limits the survival advantages. Local Ablative Therapy (LAT), particularly radiotherapy, may further enhance outcomes in oligometastatic NSCLC, but its benefit remains uncertain. This meta-analysis evaluates the efficacy of LAT with TKI vs. TKI alone. We systematically searched PubMed, Embase, Web of Science, and Cochrane from inception to May 2025 for studies comparing TKI + LAT versus TKI alone, in patients with EGFR-mutated oligometastatic NSCLC. PRISMA guidelines were followed. Outcomes included overall survival (OS), progression-free survival (PFS), and treatment related adverse effects. We pooled hazard ratios (HR) and risk ratios (RR) with a 95% confidence interval (CI) using a random effects model. Statistical Analysis was performed using R software (version 4.4.2). We included 9 studies with 1077 patients, of whom 525 (48.7%) belonged to the TKI + LAT group. Mean follow-up duration was 29.3 months. Patients receiving TKI + LAT had a significantly longer OS (HR 0.50; 95% CI 0.42-0.59; p < 0.001) and PFS (HR 0.44; 95% CI 0.34-0.58; p < 0.001) versus TKI alone. The toxicity risk was not statistically different between the arms, suggesting that LAT did not significantly increase adverse effects. LAT combined with TKI is associated with improved survival in selected patients with EGFR-mutated oligometastatic NSCLC, particularly when delivered as consolidation therapy, with an acceptable safety profile.",
+        "year": 2026,
+        "source": "europepmc",
+        "sources": [
+          "europepmc"
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "paper_id": "PMID:43057128",
+        "sources": [
+          "europepmc"
+        ],
+        "type": "limitation",
+        "text": "real-world data on diagnostic and treatment patterns across all disease stages remain limited",
+        "entities": [
+          "real-world data",
+          "diagnostic patterns",
+          "treatment patterns",
+          "disease stages"
+        ],
+        "quote": "Purpose Despite advances in epidermal growth factor receptor (EGFR)-targeted therapy for non-small cell lung cancer (NSCLC), real-world data on diagnostic and treatment patterns across all disease stages remain limited.",
+        "claim_id": "c-001",
+        "verification_status": "supported",
+        "verification_reason": "Abstract explicitly states real-world data on diagnostic and treatment patterns across all disease stages remain limited."
+      },
+      {
+        "paper_id": "PMID:43057128",
+        "sources": [
+          "europepmc"
+        ],
+        "type": "method",
+        "text": "used the nationwide Korean EGFR Registry to characterize contemporary clinical practice in EGFR-mutant NSCLC",
+        "entities": [
+          "Korean EGFR Registry",
+          "EGFR-mutant NSCLC"
+        ],
+        "quote": "This study used the nationwide Korean EGFR Registry to characterize contemporary clinical practice in EGFR-mutant NSCLC.",
+        "claim_id": "c-002",
+        "verification_status": "supported",
+        "verification_reason": "Abstract confirms the study used the nationwide Korean EGFR Registry to characterize contemporary clinical practice in EGFR‑mutant NSCLC."
+      },
+      {
+        "paper_id": "PMID:43057128",
+        "sources": [
+          "europepmc"
+        ],
+        "type": "method",
+        "text": "1,522 patients with pathologically confirmed EGFR-mutant NSCLC were prospectively enrolled from 40 Korean institutions (June 2022-June 2024)",
+        "entities": [
+          "1,522 patients",
+          "EGFR-mutant NSCLC",
+          "40 Korean institutions"
+        ],
+        "quote": "A total of 1,522 patients with pathologically confirmed EGFR-mutant NSCLC were prospectively enrolled from 40 Korean institutions (June 2022-June 2024).",
+        "claim_id": "c-003",
+        "verification_status": "supported",
+        "verification_reason": "Abstract provides the exact enrollment numbers, pathology confirmation, institutions, and dates."
+      },
+      {
+        "paper_id": "PMID:43057128",
+        "sources": [
+          "europepmc"
+        ],
+        "type": "method",
+        "text": "Data were collected using standardized electronic case report forms",
+        "entities": [
+          "baseline clinical characteristics",
+          "molecular characteristics",
+          "biomarker testing patterns",
+          "treatment lines",
+          "electronic case report forms"
+        ],
+        "quote": "Data on baseline clinical and molecular characteristics, biomarker testing patterns, and treatment for all lines of therapy were collected using standardized electronic case report forms.",
+        "claim_id": "c-004",
+        "verification_status": "supported",
+        "verification_reason": "Abstract notes data were collected using standardized electronic case report forms."
+      },
+      {
+        "paper_id": "PMID:43057128",
+        "sources": [
+          "europepmc"
+        ],
+        "type": "target_disease_link",
+        "text": "EGFR-targeted therapy is used for non-small cell lung cancer (NSCLC)",
+        "entities": [
+          "EGFR-targeted therapy",
+          "non-small cell lung cancer",
+          "NSCLC"
+        ],
+        "quote": "Purpose Despite advances in epidermal growth factor receptor (EGFR)-targeted therapy for non-small cell lung cancer (NSCLC), real-world data on diagnostic and treatment patterns across all disease stages remain limited.",
+        "claim_id": "c-005",
+        "verification_status": "supported",
+        "verification_reason": "Abstract mentions advances in EGFR‑targeted therapy for NSCLC, implying its use in this disease."
+      },
+      {
+        "paper_id": "PMID:43057128",
+        "sources": [
+          "europepmc"
+        ],
+        "type": "target_disease_link",
+        "text": "Stage IV disease accounted for 57.8% of cases",
+        "entities": [
+          "Stage IV disease"
+        ],
+        "quote": "Stage IV disease accounted for 57.8% of cases.",
+        "claim_id": "c-006",
+        "verification_status": "supported",
+        "verification_reason": "Abstract states Stage IV disease accounted for 57.8% of cases."
+      },
+      {
+        "paper_id": "PMID:43057128",
+        "sources": [
+          "europepmc"
+        ],
+        "type": "target_disease_link",
+        "text": "The predominant EGFR mutations were exon 19 deletion (48.6%) and L858R (47.1%)",
+        "entities": [
+          "exon 19 deletion",
+          "L858R",
+          "EGFR mutations"
+        ],
+        "quote": "The predominant EGFR mutations were exon 19 deletion (48.6%) and L858R (47.1%).",
+        "claim_id": "c-007",
+        "verification_status": "supported",
+        "verification_reason": "Abstract lists exon 19 deletion (48.6%) and L858R (47.1%) as the predominant EGFR mutations."
+      },
+      {
+        "paper_id": "PMID:43057128",
+        "sources": [
+          "europepmc"
+        ],
+        "type": "method",
+        "text": "NGS was performed for ~23% of patients",
+        "entities": [
+          "NGS",
+          "~23% of patients"
+        ],
+        "quote": "NGS was performed for ~23% of patients.",
+        "claim_id": "c-008",
+        "verification_status": "supported",
+        "verification_reason": "Abstract reports NGS was performed for ~23% of patients."
+      },
+      {
+        "paper_id": "PMID:43057128",
+        "sources": [
+          "europepmc"
+        ],
+        "type": "target_disease_link",
+        "text": "Third-generation TKI use increased from 14.3% in 2022 to 91.1% in 2024 among stage IV patients",
+        "entities": [
+          "third-generation TKI",
+          "stage IV disease",
+          "2022",
+          "2024"
+        ],
+        "quote": "In patients with stage IV disease, third-generation TKI use increased markedly (14.3% in 2022 vs. 91.1% in 2024).",
+        "claim_id": "c-009",
+        "verification_status": "supported",
+        "verification_reason": "Abstract gives the increase in third‑generation TKI use from 14.3% in 2022 to 91.1% in 2024 among stage IV patients."
+      },
+      {
+        "paper_id": "PMID:43057128",
+        "sources": [
+          "europepmc"
+        ],
+        "type": "method",
+        "text": "Definitive concurrent chemoradiotherapy was used in only 15.3% of stage III patients overall",
+        "entities": [
+          "definitive concurrent chemoradiotherapy",
+          "stage III patients",
+          "15.3%"
+        ],
+        "quote": "definitive concurrent chemoradiotherapy was used in only 15.3% of stage III patients overall",
+        "claim_id": "c-010",
+        "verification_status": "supported",
+        "verification_reason": "Abstract specifies definitive concurrent chemoradiotherapy was used in only 15.3% of stage III patients overall."
+      },
+      {
+        "paper_id": "PMID:43057128",
+        "sources": [
+          "europepmc"
+        ],
+        "type": "method",
+        "text": "Surgery-based treatment predominated in stage IIIA and systemic therapy accounted for all treatment in stage IIIC",
+        "entities": [
+          "surgery-based treatment",
+          "stage IIIA",
+          "systemic therapy",
+          "stage IIIC"
+        ],
+        "quote": "with surgery-based treatment predominating in stage IIIA and systemic therapy accounting for all treatment in stage IIIC.",
+        "claim_id": "c-011",
+        "verification_status": "supported",
+        "verification_reason": "Abstract indicates surgery‑based treatment predominated in stage IIIA and systemic therapy accounted for all treatment in stage IIIC."
+      },
+      {
+        "paper_id": "PMID:43057128",
+        "sources": [
+          "europepmc"
+        ],
+        "type": "target_disease_link",
+        "text": "3-year overall survival rates were 97.2%, 90.9%, 78.3%, and 58.4% for stages I-IV respectively",
+        "entities": [
+          "3-year overall survival",
+          "stage I",
+          "stage II",
+          "stage III",
+          "stage IV"
+        ],
+        "quote": "The 3-year overall survival rates were 97.2%, 90.9%, 78.3%, and 58.4% for stages I-IV, respectively.",
+        "claim_id": "c-012",
+        "verification_status": "supported",
+        "verification_reason": "Abstract provides the 3‑year overall survival rates for stages I‑IV as 97.2%, 90.9%, 78.3%, and 58.4%."
+      },
+      {
+        "paper_id": "PMID:43057128",
+        "sources": [
+          "europepmc"
+        ],
+        "type": "target_disease_link",
+        "text": "Rapid adoption of third-generation TKIs in metastatic EGFR-mutant NSCLC",
+        "entities": [
+          "third-generation TKIs",
+          "metastatic EGFR-mutant NSCLC"
+        ],
+        "quote": "Conclusion This nationwide registry analysis reveals rapid adoption of third-generation TKIs in metastatic EGFR-mutant NSCLC and substantial heterogeneity in stage III disease management.",
+        "claim_id": "c-013",
+        "verification_status": "supported",
+        "verification_reason": "Conclusion of abstract mentions rapid adoption of third‑generation TKIs in metastatic EGFR‑mutant NSCLC."
+      },
+      {
+        "paper_id": "PMID:42891869",
+        "sources": [
+          "europepmc"
+        ],
+        "type": "molecule_activity",
+        "text": "EGFR-TKIs improve outcomes in NSCLC.",
+        "entities": [
+          "EGFR-TKIs",
+          "NSCLC"
+        ],
+        "quote": "EGFR-Tyrosine Kinase Inhibitors (TKIs) improve outcomes",
+        "claim_id": "c-014",
+        "verification_status": "supported",
+        "verification_reason": "Abstract explicitly states EGFR-TKIs improve outcomes in NSCLC."
+      },
+      {
+        "paper_id": "PMID:42891869",
+        "sources": [
+          "europepmc"
+        ],
+        "type": "limitation",
+        "text": "Development of resistance limits the survival advantages of EGFR-TKIs.",
+        "entities": [
+          "resistance",
+          "EGFR-TKIs",
+          "survival"
+        ],
+        "quote": "the development of resistance limits the survival advantages",
+        "claim_id": "c-015",
+        "verification_status": "supported",
+        "verification_reason": "Abstract directly mentions that resistance development limits survival advantages of EGFR-TKIs."
+      },
+      {
+        "paper_id": "PMID:42891869",
+        "sources": [
+          "europepmc"
+        ],
+        "type": "method",
+        "text": "The meta-analysis included 9 studies with 1077 patients, of whom 525 (48.7%) belonged to the TKI + LAT group.",
+        "entities": [
+          "9 studies",
+          "1077 patients",
+          "525 patients",
+          "TKI + LAT"
+        ],
+        "quote": "We included 9 studies with 1077 patients, of whom 525 (48.7%) belonged to the TKI + LAT group.",
+        "claim_id": "c-016",
+        "verification_status": "supported",
+        "verification_reason": "Abstract provides the exact numbers of studies, patients, and group distribution."
+      },
+      {
+        "paper_id": "PMID:42891869",
+        "sources": [
+          "europepmc"
+        ],
+        "type": "method",
+        "text": "Mean follow-up duration was 29.3 months.",
+        "entities": [
+          "mean follow-up",
+          "29.3 months"
+        ],
+        "quote": "Mean follow-up duration was 29.3 months.",
+        "claim_id": "c-017",
+        "verification_status": "supported",
+        "verification_reason": "Abstract specifies mean follow‑up duration as 29.3 months."
+      },
+      {
+        "paper_id": "PMID:42891869",
+        "sources": [
+          "europepmc"
+        ],
+        "type": "limitation",
+        "text": "LAT did not significantly increase adverse effects compared with TKI alone.",
+        "entities": [
+          "LAT",
+          "adverse effects",
+          "TKI alone"
+        ],
+        "quote": "The toxicity risk was not statistically different between the arms, suggesting that LAT did not significantly increase adverse effects.",
+        "claim_id": "c-018",
+        "verification_status": "supported",
+        "verification_reason": "Abstract notes toxicity risk was not statistically different, indicating LAT did not significantly increase adverse effects."
+      }
+    ],
+    "errors": [],
+    "status": "success"
+  },
+  "summary": {
+    "candidate_count": 10,
+    "prediction_count": 0,
+    "literature_paper_count": 2,
+    "literature_claim_count": 18
+  },
+  "output_directory": "outputs/integrated/run_2026-11-29_21-18-54-615648"
+}

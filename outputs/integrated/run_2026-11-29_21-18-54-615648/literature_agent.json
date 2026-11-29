@@ -1,0 +1,342 @@
+{
+  "chembl": {
+    "skipped": true
+  },
+  "papers": [
+    {
+      "paper_id": "PMID:43057128",
+      "pmid": "43057128",
+      "doi": "10.4143/crt.2026.0847",
+      "title": "Real-World Clinical Characteristics and Treatment Patterns of Epidermal Growth Factor Receptor-Mutant Non-Small Cell Lung Cancer: A Nationwide Korean EGFR Registry.",
+      "abstract": "Purpose Despite advances in epidermal growth factor receptor (EGFR)-targeted therapy for non-small cell lung cancer (NSCLC), real-world data on diagnostic and treatment patterns across all disease stages remain limited. This study used the nationwide Korean EGFR Registry to characterize contemporary clinical practice in EGFR-mutant NSCLC. Materials and methods A total of 1,522 patients with pathologically confirmed EGFR-mutant NSCLC were prospectively enrolled from 40 Korean institutions (June 2022-June 2024). Data on baseline clinical and molecular characteristics, biomarker testing patterns, and treatment for all lines of therapy were collected using standardized electronic case report forms. Results The median age of the study population was 68 years, 59.7% were female, and 64.5% were never-smokers. Stage IV disease accounted for 57.8% of cases. The predominant EGFR mutations were exon 19 deletion (48.6%) and L858R (47.1%). NGS was performed for ~23% of patients. In patients with stage IV disease, third-generation TKI use increased markedly (14.3% in 2022 vs. 91.1% in 2024). Stage III management was notably heterogeneous; definitive concurrent chemoradiotherapy was used in only 15.3% of stage III patients overall, with surgery-based treatment predominating in stage IIIA and systemic therapy accounting for all treatment in stage IIIC. The 3-year overall survival rates were 97.2%, 90.9%, 78.3%, and 58.4% for stages I-IV, respectively. Conclusion This nationwide registry analysis reveals rapid adoption of third-generation TKIs in metastatic EGFR-mutant NSCLC and substantial heterogeneity in stage III disease management. These findings provide clinically meaningful insights into the evolving treatment paradigm of EGFR-mutant NSCLC across disease stages in routine practice.",
+      "year": 2026,
+      "source": "europepmc",
+      "sources": [
+        "europepmc"
+      ]
+    },
+    {
+      "paper_id": "PMID:42891869",
+      "pmid": "42891869",
+      "doi": "10.1007/s10585-026-10437-7",
+      "title": "Effectiveness of local ablative therapy combined with first-line tyrosine kinase inhibitors in epidermal growth factor receptor-mutated oligometastatic non-small cell lung cancer: a systematic review and meta-analysis.",
+      "abstract": "Epidermal Growth Factor Receptor (EGFR) mutations are a significant driver of NSCLC. Although EGFR-Tyrosine Kinase Inhibitors (TKIs) improve outcomes, the development of resistance limits the survival advantages. Local Ablative Therapy (LAT), particularly radiotherapy, may further enhance outcomes in oligometastatic NSCLC, but its benefit remains uncertain. This meta-analysis evaluates the efficacy of LAT with TKI vs. TKI alone. We systematically searched PubMed, Embase, Web of Science, and Cochrane from inception to May 2025 for studies comparing TKI + LAT versus TKI alone, in patients with EGFR-mutated oligometastatic NSCLC. PRISMA guidelines were followed. Outcomes included overall survival (OS), progression-free survival (PFS), and treatment related adverse effects. We pooled hazard ratios (HR) and risk ratios (RR) with a 95% confidence interval (CI) using a random effects model. Statistical Analysis was performed using R software (version 4.4.2). We included 9 studies with 1077 patients, of whom 525 (48.7%) belonged to the TKI + LAT group. Mean follow-up duration was 29.3 months. Patients receiving TKI + LAT had a significantly longer OS (HR 0.50; 95% CI 0.42-0.59; p < 0.001) and PFS (HR 0.44; 95% CI 0.34-0.58; p < 0.001) versus TKI alone. The toxicity risk was not statistically different between the arms, suggesting that LAT did not significantly increase adverse effects. LAT combined with TKI is associated with improved survival in selected patients with EGFR-mutated oligometastatic NSCLC, particularly when delivered as consolidation therapy, with an acceptable safety profile.",
+      "year": 2026,
+      "source": "europepmc",
+      "sources": [
+        "europepmc"
+      ]
+    }
+  ],
+  "claims": [
+    {
+      "paper_id": "PMID:43057128",
+      "sources": [
+        "europepmc"
+      ],
+      "type": "limitation",
+      "text": "real-world data on diagnostic and treatment patterns across all disease stages remain limited",
+      "entities": [
+        "real-world data",
+        "diagnostic patterns",
+        "treatment patterns",
+        "disease stages"
+      ],
+      "quote": "Purpose Despite advances in epidermal growth factor receptor (EGFR)-targeted therapy for non-small cell lung cancer (NSCLC), real-world data on diagnostic and treatment patterns across all disease stages remain limited.",
+      "claim_id": "c-001",
+      "verification_status": "supported",
+      "verification_reason": "Abstract explicitly states real-world data on diagnostic and treatment patterns across all disease stages remain limited."
+    },
+    {
+      "paper_id": "PMID:43057128",
+      "sources": [
+        "europepmc"
+      ],
+      "type": "method",
+      "text": "used the nationwide Korean EGFR Registry to characterize contemporary clinical practice in EGFR-mutant NSCLC",
+      "entities": [
+        "Korean EGFR Registry",
+        "EGFR-mutant NSCLC"
+      ],
+      "quote": "This study used the nationwide Korean EGFR Registry to characterize contemporary clinical practice in EGFR-mutant NSCLC.",
+      "claim_id": "c-002",
+      "verification_status": "supported",
+      "verification_reason": "Abstract confirms the study used the nationwide Korean EGFR Registry to characterize contemporary clinical practice in EGFR‑mutant NSCLC."
+    },
+    {
+      "paper_id": "PMID:43057128",
+      "sources": [
+        "europepmc"
+      ],
+      "type": "method",
+      "text": "1,522 patients with pathologically confirmed EGFR-mutant NSCLC were prospectively enrolled from 40 Korean institutions (June 2022-June 2024)",
+      "entities": [
+        "1,522 patients",
+        "EGFR-mutant NSCLC",
+        "40 Korean institutions"
+      ],
+      "quote": "A total of 1,522 patients with pathologically confirmed EGFR-mutant NSCLC were prospectively enrolled from 40 Korean institutions (June 2022-June 2024).",
+      "claim_id": "c-003",
+      "verification_status": "supported",
+      "verification_reason": "Abstract provides the exact enrollment numbers, pathology confirmation, institutions, and dates."
+    },
+    {
+      "paper_id": "PMID:43057128",
+      "sources": [
+        "europepmc"
+      ],
+      "type": "method",
+      "text": "Data were collected using standardized electronic case report forms",
+      "entities": [
+        "baseline clinical characteristics",
+        "molecular characteristics",
+        "biomarker testing patterns",
+        "treatment lines",
+        "electronic case report forms"
+      ],
+      "quote": "Data on baseline clinical and molecular characteristics, biomarker testing patterns, and treatment for all lines of therapy were collected using standardized electronic case report forms.",
+      "claim_id": "c-004",
+      "verification_status": "supported",
+      "verification_reason": "Abstract notes data were collected using standardized electronic case report forms."
+    },
+    {
+      "paper_id": "PMID:43057128",
+      "sources": [
+        "europepmc"
+      ],
+      "type": "target_disease_link",
+      "text": "EGFR-targeted therapy is used for non-small cell lung cancer (NSCLC)",
+      "entities": [
+        "EGFR-targeted therapy",
+        "non-small cell lung cancer",
+        "NSCLC"
+      ],
+      "quote": "Purpose Despite advances in epidermal growth factor receptor (EGFR)-targeted therapy for non-small cell lung cancer (NSCLC), real-world data on diagnostic and treatment patterns across all disease stages remain limited.",
+      "claim_id": "c-005",
+      "verification_status": "supported",
+      "verification_reason": "Abstract mentions advances in EGFR‑targeted therapy for NSCLC, implying its use in this disease."
+    },
+    {
+      "paper_id": "PMID:43057128",
+      "sources": [
+        "europepmc"
+      ],
+      "type": "target_disease_link",
+      "text": "Stage IV disease accounted for 57.8% of cases",
+      "entities": [
+        "Stage IV disease"
+      ],
+      "quote": "Stage IV disease accounted for 57.8% of cases.",
+      "claim_id": "c-006",
+      "verification_status": "supported",
+      "verification_reason": "Abstract states Stage IV disease accounted for 57.8% of cases."
+    },
+    {
+      "paper_id": "PMID:43057128",
+      "sources": [
+        "europepmc"
+      ],
+      "type": "target_disease_link",
+      "text": "The predominant EGFR mutations were exon 19 deletion (48.6%) and L858R (47.1%)",
+      "entities": [
+        "exon 19 deletion",
+        "L858R",
+        "EGFR mutations"
+      ],
+      "quote": "The predominant EGFR mutations were exon 19 deletion (48.6%) and L858R (47.1%).",
+      "claim_id": "c-007",
+      "verification_status": "supported",
+      "verification_reason": "Abstract lists exon 19 deletion (48.6%) and L858R (47.1%) as the predominant EGFR mutations."
+    },
+    {
+      "paper_id": "PMID:43057128",
+      "sources": [
+        "europepmc"
+      ],
+      "type": "method",
+      "text": "NGS was performed for ~23% of patients",
+      "entities": [
+        "NGS",
+        "~23% of patients"
+      ],
+      "quote": "NGS was performed for ~23% of patients.",
+      "claim_id": "c-008",
+      "verification_status": "supported",
+      "verification_reason": "Abstract reports NGS was performed for ~23% of patients."
+    },
+    {
+      "paper_id": "PMID:43057128",
+      "sources": [
+        "europepmc"
+      ],
+      "type": "target_disease_link",
+      "text": "Third-generation TKI use increased from 14.3% in 2022 to 91.1% in 2024 among stage IV patients",
+      "entities": [
+        "third-generation TKI",
+        "stage IV disease",
+        "2022",
+        "2024"
+      ],
+      "quote": "In patients with stage IV disease, third-generation TKI use increased markedly (14.3% in 2022 vs. 91.1% in 2024).",
+      "claim_id": "c-009",
+      "verification_status": "supported",
+      "verification_reason": "Abstract gives the increase in third‑generation TKI use from 14.3% in 2022 to 91.1% in 2024 among stage IV patients."
+    },
+    {
+      "paper_id": "PMID:43057128",
+      "sources": [
+        "europepmc"
+      ],
+      "type": "method",
+      "text": "Definitive concurrent chemoradiotherapy was used in only 15.3% of stage III patients overall",
+      "entities": [
+        "definitive concurrent chemoradiotherapy",
+        "stage III patients",
+        "15.3%"
+      ],
+      "quote": "definitive concurrent chemoradiotherapy was used in only 15.3% of stage III patients overall",
+      "claim_id": "c-010",
+      "verification_status": "supported",
+      "verification_reason": "Abstract specifies definitive concurrent chemoradiotherapy was used in only 15.3% of stage III patients overall."
+    },
+    {
+      "paper_id": "PMID:43057128",
+      "sources": [
+        "europepmc"
+      ],
+      "type": "method",
+      "text": "Surgery-based treatment predominated in stage IIIA and systemic therapy accounted for all treatment in stage IIIC",
+      "entities": [
+        "surgery-based treatment",
+        "stage IIIA",
+        "systemic therapy",
+        "stage IIIC"
+      ],
+      "quote": "with surgery-based treatment predominating in stage IIIA and systemic therapy accounting for all treatment in stage IIIC.",
+      "claim_id": "c-011",
+      "verification_status": "supported",
+      "verification_reason": "Abstract indicates surgery‑based treatment predominated in stage IIIA and systemic therapy accounted for all treatment in stage IIIC."
+    },
+    {
+      "paper_id": "PMID:43057128",
+      "sources": [
+        "europepmc"
+      ],
+      "type": "target_disease_link",
+      "text": "3-year overall survival rates were 97.2%, 90.9%, 78.3%, and 58.4% for stages I-IV respectively",
+      "entities": [
+        "3-year overall survival",
+        "stage I",
+        "stage II",
+        "stage III",
+        "stage IV"
+      ],
+      "quote": "The 3-year overall survival rates were 97.2%, 90.9%, 78.3%, and 58.4% for stages I-IV, respectively.",
+      "claim_id": "c-012",
+      "verification_status": "supported",
+      "verification_reason": "Abstract provides the 3‑year overall survival rates for stages I‑IV as 97.2%, 90.9%, 78.3%, and 58.4%."
+    },
+    {
+      "paper_id": "PMID:43057128",
+      "sources": [
+        "europepmc"
+      ],
+      "type": "target_disease_link",
+      "text": "Rapid adoption of third-generation TKIs in metastatic EGFR-mutant NSCLC",
+      "entities": [
+        "third-generation TKIs",
+        "metastatic EGFR-mutant NSCLC"
+      ],
+      "quote": "Conclusion This nationwide registry analysis reveals rapid adoption of third-generation TKIs in metastatic EGFR-mutant NSCLC and substantial heterogeneity in stage III disease management.",
+      "claim_id": "c-013",
+      "verification_status": "supported",
+      "verification_reason": "Conclusion of abstract mentions rapid adoption of third‑generation TKIs in metastatic EGFR‑mutant NSCLC."
+    },
+    {
+      "paper_id": "PMID:42891869",
+      "sources": [
+        "europepmc"
+      ],
+      "type": "molecule_activity",
+      "text": "EGFR-TKIs improve outcomes in NSCLC.",
+      "entities": [
+        "EGFR-TKIs",
+        "NSCLC"
+      ],
+      "quote": "EGFR-Tyrosine Kinase Inhibitors (TKIs) improve outcomes",
+      "claim_id": "c-014",
+      "verification_status": "supported",
+      "verification_reason": "Abstract explicitly states EGFR-TKIs improve outcomes in NSCLC."
+    },
+    {
+      "paper_id": "PMID:42891869",
+      "sources": [
+        "europepmc"
+      ],
+      "type": "limitation",
+      "text": "Development of resistance limits the survival advantages of EGFR-TKIs.",
+      "entities": [
+        "resistance",
+        "EGFR-TKIs",
+        "survival"
+      ],
+      "quote": "the development of resistance limits the survival advantages",
+      "claim_id": "c-015",
+      "verification_status": "supported",
+      "verification_reason": "Abstract directly mentions that resistance development limits survival advantages of EGFR-TKIs."
+    },
+    {
+      "paper_id": "PMID:42891869",
+      "sources": [
+        "europepmc"
+      ],
+      "type": "method",
+      "text": "The meta-analysis included 9 studies with 1077 patients, of whom 525 (48.7%) belonged to the TKI + LAT group.",
+      "entities": [
+        "9 studies",
+        "1077 patients",
+        "525 patients",
+        "TKI + LAT"
+      ],
+      "quote": "We included 9 studies with 1077 patients, of whom 525 (48.7%) belonged to the TKI + LAT group.",
+      "claim_id": "c-016",
+      "verification_status": "supported",
+      "verification_reason": "Abstract provides the exact numbers of studies, patients, and group distribution."
+    },
+    {
+      "paper_id": "PMID:42891869",
+      "sources": [
+        "europepmc"
+      ],
+      "type": "method",
+      "text": "Mean follow-up duration was 29.3 months.",
+      "entities": [
+        "mean follow-up",
+        "29.3 months"
+      ],
+      "quote": "Mean follow-up duration was 29.3 months.",
+      "claim_id": "c-017",
+      "verification_status": "supported",
+      "verification_reason": "Abstract specifies mean follow‑up duration as 29.3 months."
+    },
+    {
+      "paper_id": "PMID:42891869",
+      "sources": [
+        "europepmc"
+      ],
+      "type": "limitation",
+      "text": "LAT did not significantly increase adverse effects compared with TKI alone.",
+      "entities": [
+        "LAT",
+        "adverse effects",
+        "TKI alone"
+      ],
+      "quote": "The toxicity risk was not statistically different between the arms, suggesting that LAT did not significantly increase adverse effects.",
+      "claim_id": "c-018",
+      "verification_status": "supported",
+      "verification_reason": "Abstract notes toxicity risk was not statistically different, indicating LAT did not significantly increase adverse effects."
+    }
+  ],
+  "errors": [],
+  "status": "success"
+}

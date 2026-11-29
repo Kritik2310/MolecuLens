@@ -1,0 +1,439 @@
+{
+  "agent": "Biology/TargetAgent",
+  "run_id": "run_2026_11_29_001",
+  "objective": "Profile EGFR for non-small cell lung cancer",
+  "status": "partial",
+  "target": {
+    "name": "Epidermal growth factor receptor",
+    "gene_symbol": "EGFR",
+    "uniprot_id": "P00533",
+    "pdb_ids": [
+      "8A27",
+      "8A2D",
+      "5UG9",
+      "5HG8",
+      "8A2A",
+      "5UG8",
+      "3POZ",
+      "6TFV",
+      "6TG0",
+      "3VRP"
+    ],
+    "organism": "Homo sapiens",
+    "target_type": "protein",
+    "description": "Receptor tyrosine kinase binding ligands of the EGF family and activating several signaling cascades to convert extracellular cues into appropriate cellular responses (PubMed:10805725, PubMed:12297050, PubMed:12620237, PubMed:12873986, PubMed:15374980, PubMed:15590694, PubMed:17115032, PubMed:19560417, PubMed:21258366, PubMed:27153536, PubMed:2790960, PubMed:35538033, PubMed:9488479)."
+  },
+  "disease": {
+    "name": "non-small cell lung cancer",
+    "description": "A group of at least three distinct histological types of lung cancer, including non-small cell squamous cell carcinoma, adenocarcinoma, and large cell carcinoma. Non-small cell lung carcinomas have a poor response to conventional chemotherapy.",
+    "associated_targets": [
+      "EGFR",
+      "KRAS",
+      "ALK",
+      "ERBB2",
+      "ROS1",
+      "MET",
+      "DICER1",
+      "RET",
+      "TP53",
+      "BRAF"
+    ],
+    "prevalence": null
+  },
+  "pathways": [
+    {
+      "name": "Signaling by ERBB2",
+      "id": "R-HSA-1227986",
+      "role": "Annotated in Reactome as a pathway involving EGFR.",
+      "evidence_ids": [
+        "ev_002"
+      ]
+    },
+    {
+      "name": "Constitutive Signaling by Ligand-Responsive EGFR Cancer Variants",
+      "id": "R-HSA-1236382",
+      "role": "Annotated in Reactome as a pathway involving EGFR.",
+      "evidence_ids": [
+        "ev_003"
+      ]
+    },
+    {
+      "name": "Signaling by ERBB4",
+      "id": "R-HSA-1236394",
+      "role": "Annotated in Reactome as a pathway involving EGFR.",
+      "evidence_ids": [
+        "ev_004"
+      ]
+    },
+    {
+      "name": "SHC1 events in ERBB2 signaling",
+      "id": "R-HSA-1250196",
+      "role": "Annotated in Reactome as a pathway involving EGFR.",
+      "evidence_ids": [
+        "ev_005"
+      ]
+    },
+    {
+      "name": "PLCG1 events in ERBB2 signaling",
+      "id": "R-HSA-1251932",
+      "role": "Annotated in Reactome as a pathway involving EGFR.",
+      "evidence_ids": [
+        "ev_006"
+      ]
+    },
+    {
+      "name": "EGFR tyrosine kinase inhibitor resistance",
+      "id": "hsa01521",
+      "role": "Annotated in KEGG as a pathway involving EGFR.",
+      "evidence_ids": [
+        "ev_007"
+      ]
+    },
+    {
+      "name": "Endocrine resistance",
+      "id": "hsa01522",
+      "role": "Annotated in KEGG as a pathway involving EGFR.",
+      "evidence_ids": [
+        "ev_008"
+      ]
+    },
+    {
+      "name": "Virion",
+      "id": "hsa03272",
+      "role": "Annotated in KEGG as a pathway involving EGFR.",
+      "evidence_ids": [
+        "ev_009"
+      ]
+    }
+  ],
+  "mechanisms": [],
+  "known_ligands_or_drugs": [
+    {
+      "name": "PANITUMUMAB",
+      "type": "inhibitor",
+      "chembl_id": "CHEMBL1201827",
+      "pubchem_cid": null,
+      "smiles": null,
+      "evidence_ids": [
+        "ev_016"
+      ]
+    },
+    {
+      "name": "CETUXIMAB",
+      "type": "inhibitor",
+      "chembl_id": "CHEMBL1201577",
+      "pubchem_cid": null,
+      "smiles": null,
+      "evidence_ids": [
+        "ev_017"
+      ]
+    },
+    {
+      "name": "ERLOTINIB HYDROCHLORIDE",
+      "type": "inhibitor",
+      "chembl_id": "CHEMBL1079742",
+      "pubchem_cid": "176871",
+      "smiles": "C#Cc1cccc(Nc2ncnc3cc(OCCOC)c(OCCOC)cc23)c1.Cl",
+      "evidence_ids": [
+        "ev_018"
+      ]
+    },
+    {
+      "name": "GEFITINIB",
+      "type": "inhibitor",
+      "chembl_id": "CHEMBL939",
+      "pubchem_cid": "123631",
+      "smiles": "COc1cc2ncnc(Nc3ccc(F)c(Cl)c3)c2cc1OCCCN1CCOCC1",
+      "evidence_ids": [
+        "ev_019"
+      ]
+    },
+    {
+      "name": "LAPATINIB DITOSYLATE",
+      "type": "inhibitor",
+      "chembl_id": "CHEMBL1201179",
+      "pubchem_cid": "11557040",
+      "smiles": "CS(=O)(=O)CCNCc1ccc(-c2ccc3ncnc(Nc4ccc(OCc5cccc(F)c5)c(Cl)c4)c3c2)o1.Cc1ccc(S(=O)(=O)O)cc1.Cc1ccc(S(=O)(=O)O)cc1.O",
+      "evidence_ids": [
+        "ev_020"
+      ]
+    },
+    {
+      "name": "MOBOCERTINIB",
+      "type": "bioactive_compound",
+      "chembl_id": "CHEMBL4650319",
+      "pubchem_cid": "118607832",
+      "smiles": "C=CC(=O)Nc1cc(Nc2ncc(C(=O)OC(C)C)c(-c3cn(C)c4ccccc34)n2)c(OC)cc1N(C)CCN(C)C",
+      "evidence_ids": [
+        "ev_021"
+      ]
+    },
+    {
+      "name": "CHEMBL176582",
+      "type": "bioactive_compound",
+      "chembl_id": "CHEMBL176582",
+      "pubchem_cid": "5328234",
+      "smiles": "Cn1cnc2cc3ncnc(Nc4cccc(Br)c4)c3cc21",
+      "evidence_ids": [
+        "ev_022"
+      ]
+    },
+    {
+      "name": "CHEMBL5270693",
+      "type": "bioactive_compound",
+      "chembl_id": "CHEMBL5270693",
+      "pubchem_cid": "168008976",
+      "smiles": "COc1cc(N2CCC(N(C)C)CC2)ccc1Nc1ncc(C(=O)Oc2ccccc2)c(-c2c[nH]c3ccccc23)n1",
+      "evidence_ids": [
+        "ev_023"
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "subject": "non-small cell lung cancer",
+      "predicate": "associated_with",
+      "object": "EGFR",
+      "source": "OpenTargets:MONDO_0005233",
+      "confidence": 0.89
+    },
+    {
+      "subject": "PANITUMUMAB",
+      "predicate": "inhibits",
+      "object": "EGFR",
+      "source": "ChEMBL:CHEMBL1201827",
+      "confidence": 0.9
+    },
+    {
+      "subject": "CETUXIMAB",
+      "predicate": "inhibits",
+      "object": "EGFR",
+      "source": "ChEMBL:CHEMBL1201577",
+      "confidence": 0.9
+    },
+    {
+      "subject": "ERLOTINIB HYDROCHLORIDE",
+      "predicate": "inhibits",
+      "object": "EGFR",
+      "source": "ChEMBL:CHEMBL1079742",
+      "confidence": 0.9
+    },
+    {
+      "subject": "GEFITINIB",
+      "predicate": "inhibits",
+      "object": "EGFR",
+      "source": "ChEMBL:CHEMBL939",
+      "confidence": 0.9
+    },
+    {
+      "subject": "LAPATINIB DITOSYLATE",
+      "predicate": "inhibits",
+      "object": "EGFR",
+      "source": "ChEMBL:CHEMBL1201179",
+      "confidence": 0.9
+    },
+    {
+      "subject": "EGFR",
+      "predicate": "participates_in",
+      "object": "Signaling by ERBB2",
+      "source": "Reactome:R-HSA-1227986",
+      "confidence": 0.9
+    },
+    {
+      "subject": "EGFR",
+      "predicate": "participates_in",
+      "object": "Constitutive Signaling by Ligand-Responsive EGFR Cancer Variants",
+      "source": "Reactome:R-HSA-1236382",
+      "confidence": 0.9
+    },
+    {
+      "subject": "EGFR",
+      "predicate": "participates_in",
+      "object": "Signaling by ERBB4",
+      "source": "Reactome:R-HSA-1236394",
+      "confidence": 0.9
+    }
+  ],
+  "evidence": [
+    {
+      "id": "ev_001",
+      "claim": "UniProt function annotation for EGFR",
+      "source": "UniProt:P00533",
+      "url": "https://www.uniprot.org/uniprotkb/P00533",
+      "quote": "Receptor tyrosine kinase binding ligands of the EGF family and activating several signaling cascades to convert extracellular cues into appropriate cellular responses (PubMed:10805725, PubMed:12297050, PubMed:12620237, PubMed:12873986, PubMed:15374980, PubMed:15590694...",
+      "confidence": 0.9
+    },
+    {
+      "id": "ev_002",
+      "claim": "EGFR is annotated in the Reactome pathway 'Signaling by ERBB2'",
+      "source": "Reactome:R-HSA-1227986",
+      "url": "https://reactome.org/content/detail/R-HSA-1227986",
+      "quote": "UniProt cross-reference to Reactome R-HSA-1227986: Signaling by ERBB2",
+      "confidence": 0.9
+    },
+    {
+      "id": "ev_003",
+      "claim": "EGFR is annotated in the Reactome pathway 'Constitutive Signaling by Ligand-Responsive EGFR Cancer Variants'",
+      "source": "Reactome:R-HSA-1236382",
+      "url": "https://reactome.org/content/detail/R-HSA-1236382",
+      "quote": "UniProt cross-reference to Reactome R-HSA-1236382: Constitutive Signaling by Ligand-Responsive EGFR Cancer Variants",
+      "confidence": 0.9
+    },
+    {
+      "id": "ev_004",
+      "claim": "EGFR is annotated in the Reactome pathway 'Signaling by ERBB4'",
+      "source": "Reactome:R-HSA-1236394",
+      "url": "https://reactome.org/content/detail/R-HSA-1236394",
+      "quote": "UniProt cross-reference to Reactome R-HSA-1236394: Signaling by ERBB4",
+      "confidence": 0.9
+    },
+    {
+      "id": "ev_005",
+      "claim": "EGFR is annotated in the Reactome pathway 'SHC1 events in ERBB2 signaling'",
+      "source": "Reactome:R-HSA-1250196",
+      "url": "https://reactome.org/content/detail/R-HSA-1250196",
+      "quote": "UniProt cross-reference to Reactome R-HSA-1250196: SHC1 events in ERBB2 signaling",
+      "confidence": 0.9
+    },
+    {
+      "id": "ev_006",
+      "claim": "EGFR is annotated in the Reactome pathway 'PLCG1 events in ERBB2 signaling'",
+      "source": "Reactome:R-HSA-1251932",
+      "url": "https://reactome.org/content/detail/R-HSA-1251932",
+      "quote": "UniProt cross-reference to Reactome R-HSA-1251932: PLCG1 events in ERBB2 signaling",
+      "confidence": 0.9
+    },
+    {
+      "id": "ev_007",
+      "claim": "EGFR is annotated in the KEGG pathway 'EGFR tyrosine kinase inhibitor resistance'",
+      "source": "KEGG:hsa01521",
+      "url": "https://www.kegg.jp/entry/hsa01521",
+      "quote": "KEGG pathway hsa01521: EGFR tyrosine kinase inhibitor resistance",
+      "confidence": 0.9
+    },
+    {
+      "id": "ev_008",
+      "claim": "EGFR is annotated in the KEGG pathway 'Endocrine resistance'",
+      "source": "KEGG:hsa01522",
+      "url": "https://www.kegg.jp/entry/hsa01522",
+      "quote": "KEGG pathway hsa01522: Endocrine resistance",
+      "confidence": 0.9
+    },
+    {
+      "id": "ev_009",
+      "claim": "EGFR is annotated in the KEGG pathway 'Virion'",
+      "source": "KEGG:hsa03272",
+      "url": "https://www.kegg.jp/entry/hsa03272",
+      "quote": "KEGG pathway hsa03272: Virion",
+      "confidence": 0.9
+    },
+    {
+      "id": "ev_016",
+      "claim": "PANITUMUMAB (CHEMBL1201827) is annotated in ChEMBL as inhibitor of EGFR (max clinical phase 4)",
+      "source": "ChEMBL:CHEMBL1201827",
+      "url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL1201827/",
+      "quote": "Epidermal growth factor receptor erbB1 inhibitor",
+      "confidence": 0.9
+    },
+    {
+      "id": "ev_017",
+      "claim": "CETUXIMAB (CHEMBL1201577) is annotated in ChEMBL as inhibitor of EGFR (max clinical phase 4)",
+      "source": "ChEMBL:CHEMBL1201577",
+      "url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL1201577/",
+      "quote": "Epidermal growth factor receptor erbB1 inhibitor",
+      "confidence": 0.9
+    },
+    {
+      "id": "ev_018",
+      "claim": "ERLOTINIB HYDROCHLORIDE (CHEMBL1079742) is annotated in ChEMBL as inhibitor of EGFR (max clinical phase 4)",
+      "source": "ChEMBL:CHEMBL1079742",
+      "url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL1079742/",
+      "quote": "Epidermal growth factor receptor erbB1 inhibitor",
+      "confidence": 0.9
+    },
+    {
+      "id": "ev_019",
+      "claim": "GEFITINIB (CHEMBL939) is annotated in ChEMBL as inhibitor of EGFR (max clinical phase 4)",
+      "source": "ChEMBL:CHEMBL939",
+      "url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL939/",
+      "quote": "Epidermal growth factor receptor erbB1 inhibitor",
+      "confidence": 0.9
+    },
+    {
+      "id": "ev_020",
+      "claim": "LAPATINIB DITOSYLATE (CHEMBL1201179) is annotated in ChEMBL as inhibitor of EGFR (max clinical phase 4)",
+      "source": "ChEMBL:CHEMBL1201179",
+      "url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL1201179/",
+      "quote": "Epidermal growth factor receptor erbB1 inhibitor",
+      "confidence": 0.9
+    },
+    {
+      "id": "ev_021",
+      "claim": "MOBOCERTINIB (CHEMBL4650319) has measured potency against EGFR in ChEMBL (pChEMBL 11.00)",
+      "source": "ChEMBL:CHEMBL4650319",
+      "url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL4650319/",
+      "quote": "IC50 0.01 nM; pChEMBL 11.00",
+      "confidence": 0.9
+    },
+    {
+      "id": "ev_022",
+      "claim": "CHEMBL176582 (CHEMBL176582) has measured potency against EGFR in ChEMBL (pChEMBL 11.00)",
+      "source": "ChEMBL:CHEMBL176582",
+      "url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL176582/",
+      "quote": "IC50 0.01 nM; pChEMBL 11.00",
+      "confidence": 0.9
+    },
+    {
+      "id": "ev_023",
+      "claim": "CHEMBL5270693 (CHEMBL5270693) has measured potency against EGFR in ChEMBL (pChEMBL 11.00)",
+      "source": "ChEMBL:CHEMBL5270693",
+      "url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL5270693/",
+      "quote": "IC50 0.01 nM; pChEMBL 11.00",
+      "confidence": 0.9
+    },
+    {
+      "id": "ev_024",
+      "claim": "Open Targets disease description for 'non-small cell lung carcinoma' (MONDO_0005233)",
+      "source": "OpenTargets:MONDO_0005233",
+      "url": "https://platform.opentargets.org/disease/MONDO_0005233",
+      "quote": "A group of at least three distinct histological types of lung cancer, including non-small cell squamous cell carcinoma, adenocarcinoma, and large cell carcinoma. Non-small cell lung carcinomas have a poor response to conventional chemotherapy.",
+      "confidence": 0.9
+    },
+    {
+      "id": "ev_025",
+      "claim": "Open Targets ranks EGFR #1 among targets associated with 'non-small cell lung carcinoma' (score 0.89)",
+      "source": "OpenTargets:MONDO_0005233",
+      "url": "https://platform.opentargets.org/disease/MONDO_0005233",
+      "quote": "associationScore=0.888",
+      "confidence": 0.89
+    },
+    {
+      "id": "ev_026",
+      "claim": "UniProt annotates EGFR variants in the disease 'Lung cancer'",
+      "source": "UniProt:P00533",
+      "url": "https://www.uniprot.org/uniprotkb/P00533",
+      "quote": "A common malignancy affecting tissues of the lung. The most common form of lung cancer is non-small cell lung cancer (NSCLC) that can be divided into 3 major histologic subtypes: squamous cell carcinoma, adenocarcinoma, and large cell lung cancer.",
+      "confidence": 0.9
+    }
+  ],
+  "uncertainties": [],
+  "summary": "Epidermal growth factor receptor (EGFR, UniProt P00533) was profiled for non-small cell lung cancer using UniProt, PDB (via UniProt cross-references), KEGG, Reactome (via UniProt), ChEMBL, PubChem, Open Targets. 8 pathway(s), 8 known ligand(s) or drug(s) and 0 literature claim(s) were collected. Narrative synthesis was unavailable.",
+  "provenance": {
+    "sources_used": [
+      "UniProt",
+      "PDB (via UniProt cross-references)",
+      "KEGG",
+      "Reactome (via UniProt)",
+      "ChEMBL",
+      "PubChem",
+      "Open Targets"
+    ],
+    "retrieved_at": "2026-11-29T04:22:03Z",
+    "versions": {
+      "chembl": "ChEMBL_37"
+    }
+  },
+  "warnings": [
+    "LLM unavailable (GROQ_API_KEY is not set); literature claims and synthesis were skipped."
+  ]
+}

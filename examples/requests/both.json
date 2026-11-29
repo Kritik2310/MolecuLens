@@ -1,0 +1,9 @@
+{
+  "agent": "both",
+  "target": "EGFR",
+  "gene": "EGFR",
+  "disease": "non-small cell lung cancer",
+  "options": {
+    "fast": true
+  }
+}

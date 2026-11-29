@@ -1,0 +1,483 @@
+{
+  "chembl": {
+    "skipped": true
+  },
+  "papers": [
+    {
+      "paper_id": "PMID:42998519",
+      "pmid": "42998519",
+      "doi": "10.1016/j.ejmech.2026.119482",
+      "title": "Exploring emerging therapeutic opportunities of druggable enzyme targets involved in type 2 diabetes.",
+      "abstract": "In multifactorial disorders, such as type 2 diabetes (T2D), a single-target approach rarely leads to satisfactory therapeutic outcome. The multi-target approach offers benefits, but its drug development faces a range of challenges. Several druggable enzyme targets involved in T2D and its complications have been identified, including clinically validated (dipeptidyl peptidase-4 (DPP-4), \u03b1-glucosidase, \u03b1-amylase, angiotensin converting enzyme (ACE), neprilysin (NEP)), clinically investigated (11\u03b2-hydroxysteroid dehydrogenase type 1 (11\u03b2-HSD1), protein tyrosine phosphatase 1B (PTP1B), methionine aminopeptidase 2 (MetAP2)), the widely investigated target aldose reductase (AR) which has been studied in clinical and preclinical research, and scientifically validated, preclinical/early-clinical target fructose-1,6-bisphosphatase (FBPase). There are data in the literature on dual/triple inhibitors of DPP-4, \u03b1-glucosidase, \u03b1-amylase, AR, NEP, PTP1B, and ACE, combined with each other. Within the polypharmacological paradigm, retrospective analyses of some successful drugs revealed them to be multi-targeting. Some approved inhibitors showed inhibitory potential on other enzymes evaluated here. Given the structural diversity and vast number of potential targets, the proposal is to evaluate approved agents (starting with DPP-4 inhibitors) against other listed enzymes, thereby shortening the development time frame of novel candidates. Furthermore, the suggested guideline is: once a compound demonstrates inhibitory activity against one of the target enzymes, its activity should be evaluated against other enzymes involved in T2D pathophysiology to facilitate discovery of multi-targeting drug candidates. This can be done by merging pharmacophore design, which is frequently used to combine the essential binding features into a single hybrid chemical entity. Efforts made employing this strategy are also reviewed here.",
+      "year": 2027,
+      "source": "europepmc",
+      "sources": [
+        "europepmc"
+      ]
+    },
+    {
+      "paper_id": "PMID:43033392",
+      "pmid": "43033392",
+      "doi": "10.1007/s10517-026-06771-1",
+      "title": "Development of a Gliptin Screening System Based on a Recombinant Secreted Form of Dipeptidyl Peptidase-4.",
+      "abstract": "A system was developed for screening inhibitors of dipeptidyl peptidase-4, a therapeutic target for type 2 diabetes mellitus. Recombinant secretory DPP4 variant lacking the transmembrane domain was expressed in a CHO-K1-S cell suspension culture. Affinity purification yielded 0.125 g/L of the target protein. The catalytic activity of the enzyme (Km = 46.75 \u03bcM) and its sensitivity to the reference inhibitor sitagliptin (IC50 = 21.1 nM) were demonstrated. This validated system represents a reliable tool for preclinical screening for new gliptins.",
+      "year": 2026,
+      "source": "europepmc",
+      "sources": [
+        "europepmc"
+      ]
+    },
+    {
+      "paper_id": "PMID:43058995",
+      "pmid": "43058995",
+      "doi": "10.1097/tp.0000000000005982",
+      "title": "Glucagon-like Peptide-1 Receptor Agonists Versus Dipeptidyl Peptidase-4 Inhibitors in Heart Transplant Recipients With Type 2 Diabetes Mellitus: A Propensity Score-Matched Analysis.",
+      "abstract": "Background Heart transplant (HT) recipients with type 2 diabetes mellitus (T2DM) face elevated risks of cardiac allograft vasculopathy (CAV), rejection, and cardiovascular events. Glucagon-like peptide-1 receptor agonists (GLP-1 RAs) confer cardiorenal protection in general T2DM patients, but data specific to HT recipients are scarce. Methods We conducted a retrospective propensity score-matched cohort study using the TriNetX Global Collaborative Network. Adult HT recipients with T2DM who initiated a GLP-1 RA or a dipeptidyl peptidase-4 (DPP-4) inhibitor after transplantation between January 1, 2016, and December 31, 2025, were matched 1:1 on 36 covariates. The primary outcome was a 3-year graft-specific composite of CAV (T86.290), HT rejection (T86.21), or HT failure (T86.22). All-cause mortality and myocardial infarction (I21) or ischemic stroke (I63) were analyzed separately. Results After matching, 712 patients per group were analyzed. At 3 y, the graft-specific composite occurred in 12.1% of GLP-1 RA recipients versus 29.2% of DPP-4 inhibitor recipients (risk ratio [RR] 0.416; 95% confidence interval, 0.299-0.579; P < 0.001), driven by lower HT rejection (8.2% versus 22.4%; RR 0.365) and HT failure (3.5% versus 6.2%; RR 0.560); CAV did not differ (9.6% versus 10.5%; P = 0.609). All-cause mortality was 7.5% versus 17.5% (RR 0.426), and myocardial infarction/ischemic stroke 6.9% versus 15.3% (RR 0.450). Acute kidney injury and gastrointestinal adverse events did not differ. Findings were consistent at 1 and 5 y. Residual imbalance persisted for body mass index and HbA1c. Conclusions In this multicenter electronic health record-based cohort, GLP-1 RA use was associated with lower graft-specific outcomes and all-cause mortality than DPP-4 inhibitor use. CAV did not differ significantly. These observational findings are hypothesis-generating and require prospective validation.",
+      "year": 2026,
+      "source": "europepmc",
+      "sources": [
+        "europepmc"
+      ]
+    }
+  ],
+  "claims": [
+    {
+      "paper_id": "PMID:42998519",
+      "sources": [
+        "europepmc"
+      ],
+      "type": "limitation",
+      "text": "In multifactorial disorders, such as type 2 diabetes (T2D), a single-target approach rarely leads to satisfactory therapeutic outcome.",
+      "entities": [
+        "type 2 diabetes (T2D)",
+        "single-target approach"
+      ],
+      "quote": "In multifactorial disorders, such as type 2 diabetes (T2D), a single-target approach rarely leads to satisfactory therapeutic outcome.",
+      "claim_id": "c-001",
+      "verification_status": "supported",
+      "verification_reason": "Exact statement appears in abstract"
+    },
+    {
+      "paper_id": "PMID:42998519",
+      "sources": [
+        "europepmc"
+      ],
+      "type": "limitation",
+      "text": "The multi-target approach offers benefits, but its drug development faces a range of challenges.",
+      "entities": [
+        "multi-target approach",
+        "drug development"
+      ],
+      "quote": "The multi-target approach offers benefits, but its drug development faces a range of challenges.",
+      "claim_id": "c-002",
+      "verification_status": "supported",
+      "verification_reason": "Exact statement appears in abstract"
+    },
+    {
+      "paper_id": "PMID:42998519",
+      "sources": [
+        "europepmc"
+      ],
+      "type": "target_disease_link",
+      "text": "Several druggable enzyme targets involved in T2D and its complications have been identified, including clinically validated DPP-4, \u03b1-glucosidase, \u03b1-amylase, ACE, NEP, clinically investigated 11\u03b2-HSD1, PTP1B, MetAP2, aldose reductase (AR), and fructose-1,6-bisphosphatase (FBPase).",
+      "entities": [
+        "DPP-4",
+        "\u03b1-glucosidase",
+        "\u03b1-amylase",
+        "ACE",
+        "NEP",
+        "11\u03b2-HSD1",
+        "PTP1B",
+        "MetAP2",
+        "aldose reductase (AR)",
+        "fructose-1,6-bisphosphatase (FBPase)"
+      ],
+      "quote": "Several druggable enzyme targets involved in T2D and its complications have been identified, including clinically validated (dipeptidyl peptidase-4 (DPP-4), \u03b1-glucosidase, \u03b1-amylase, angiotensin converting enzyme (ACE), neprilysin (NEP)), clinically investigated (11\u03b2-hydroxysteroid dehydrogenase type 1 (11\u03b2-HSD1), protein tyrosine phosphatase 1B (PTP1B), methionine aminopeptidase 2 (MetAP2)), the widely investigated target aldose reductase (AR) which has been studied in clinical and preclinical research, and scientifically validated, preclinical/early-clinical target fructose-1,6-bisphosphatase (FBPase).",
+      "claim_id": "c-003",
+      "verification_status": "supported",
+      "verification_reason": "Abstract lists the same enzyme targets as the claim"
+    },
+    {
+      "paper_id": "PMID:42998519",
+      "sources": [
+        "europepmc"
+      ],
+      "type": "mechanism",
+      "text": "There are data in the literature on dual/triple inhibitors of DPP-4, \u03b1-glucosidase, \u03b1-amylase, AR, NEP, PTP1B, and ACE, combined with each other.",
+      "entities": [
+        "dual/triple inhibitors",
+        "DPP-4",
+        "\u03b1-glucosidase",
+        "\u03b1-amylase",
+        "AR",
+        "NEP",
+        "PTP1B",
+        "ACE"
+      ],
+      "quote": "There are data in the literature on dual/triple inhibitors of DPP-4, \u03b1-glucosidase, \u03b1-amylase, AR, NEP, PTP1B, and ACE, combined with each other.",
+      "claim_id": "c-004",
+      "verification_status": "supported",
+      "verification_reason": "Abstract explicitly mentions data on dual/triple inhibitors of those enzymes"
+    },
+    {
+      "paper_id": "PMID:42998519",
+      "sources": [
+        "europepmc"
+      ],
+      "type": "mechanism",
+      "text": "Retrospective analyses of some successful drugs revealed them to be multi-targeting.",
+      "entities": [
+        "successful drugs",
+        "multi-targeting"
+      ],
+      "quote": "Within the polypharmacological paradigm, retrospective analyses of some successful drugs revealed them to be multi-targeting.",
+      "claim_id": "c-005",
+      "verification_status": "supported",
+      "verification_reason": "Abstract contains the same sentence about retrospective analyses revealing multi\u2011targeting"
+    },
+    {
+      "paper_id": "PMID:42998519",
+      "sources": [
+        "europepmc"
+      ],
+      "type": "molecule_activity",
+      "text": "Some approved inhibitors showed inhibitory potential on other enzymes evaluated here.",
+      "entities": [
+        "approved inhibitors",
+        "other enzymes"
+      ],
+      "quote": "Some approved inhibitors showed inhibitory potential on other enzymes evaluated here.",
+      "claim_id": "c-006",
+      "verification_status": "supported",
+      "verification_reason": "Abstract states that some approved inhibitors showed inhibitory potential on other enzymes"
+    },
+    {
+      "paper_id": "PMID:42998519",
+      "sources": [
+        "europepmc"
+      ],
+      "type": "method",
+      "text": "The proposal is to evaluate approved agents (starting with DPP-4 inhibitors) against other listed enzymes, thereby shortening the development time frame of novel candidates.",
+      "entities": [
+        "approved agents",
+        "DPP-4 inhibitors",
+        "other listed enzymes"
+      ],
+      "quote": "Given the structural diversity and vast number of potential targets, the proposal is to evaluate approved agents (starting with DPP-4 inhibitors) against other listed enzymes, thereby shortening the development time frame of novel candidates.",
+      "claim_id": "c-007",
+      "verification_status": "supported",
+      "verification_reason": "Abstract proposes evaluating approved agents (starting with DPP\u20114 inhibitors) against other enzymes to shorten development"
+    },
+    {
+      "paper_id": "PMID:42998519",
+      "sources": [
+        "europepmc"
+      ],
+      "type": "method",
+      "text": "Once a compound demonstrates inhibitory activity against one of the target enzymes, its activity should be evaluated against other enzymes involved in T2D pathophysiology to facilitate discovery of multi-targeting drug candidates.",
+      "entities": [
+        "compound",
+        "target enzyme",
+        "other enzymes",
+        "T2D pathophysiology",
+        "multi-targeting drug candidates"
+      ],
+      "quote": "Furthermore, the suggested guideline is: once a compound demonstrates inhibitory activity against one of the target enzymes, its activity should be evaluated against other enzymes involved in T2D pathophysiology to facilitate discovery of multi-targeting drug candidates.",
+      "claim_id": "c-008",
+      "verification_status": "supported",
+      "verification_reason": "Abstract provides the same guideline about evaluating compounds against multiple enzymes"
+    },
+    {
+      "paper_id": "PMID:42998519",
+      "sources": [
+        "europepmc"
+      ],
+      "type": "method",
+      "text": "This can be done by merging pharmacophore design, which is frequently used to combine the essential binding features into a single hybrid chemical entity.",
+      "entities": [
+        "pharmacophore design",
+        "single hybrid chemical entity"
+      ],
+      "quote": "This can be done by merging pharmacophore design, which is frequently used to combine the essential binding features into a single hybrid chemical entity.",
+      "claim_id": "c-009",
+      "verification_status": "supported",
+      "verification_reason": "Abstract mentions merging pharmacophore design to create hybrid entities"
+    },
+    {
+      "paper_id": "PMID:43033392",
+      "sources": [
+        "europepmc"
+      ],
+      "type": "method",
+      "text": "A system was developed for screening inhibitors of dipeptidyl peptidase-4, a therapeutic target for type 2 diabetes mellitus.",
+      "entities": [
+        "dipeptidyl peptidase-4",
+        "type 2 diabetes mellitus"
+      ],
+      "quote": "A system was developed for screening inhibitors of dipeptidyl peptidase-4, a therapeutic target for type 2 diabetes mellitus.",
+      "claim_id": "c-010",
+      "verification_status": "supported",
+      "verification_reason": "The abstract explicitly states the system was developed for screening DPP-4 inhibitors for type 2 diabetes."
+    },
+    {
+      "paper_id": "PMID:43033392",
+      "sources": [
+        "europepmc"
+      ],
+      "type": "target_disease_link",
+      "text": "dipeptidyl peptidase-4 is a therapeutic target for type 2 diabetes mellitus.",
+      "entities": [
+        "dipeptidyl peptidase-4",
+        "type 2 diabetes mellitus"
+      ],
+      "quote": "A system was developed for screening inhibitors of dipeptidyl peptidase-4, a therapeutic target for type 2 diabetes mellitus.",
+      "claim_id": "c-011",
+      "verification_status": "supported",
+      "verification_reason": "The abstract directly describes DPP-4 as a therapeutic target for type 2 diabetes mellitus."
+    },
+    {
+      "paper_id": "PMID:43033392",
+      "sources": [
+        "europepmc"
+      ],
+      "type": "method",
+      "text": "Recombinant secretory DPP4 variant lacking the transmembrane domain was expressed in a CHO-K1-S cell suspension culture.",
+      "entities": [
+        "recombinant secretory DPP4 variant",
+        "CHO-K1-S cell suspension culture"
+      ],
+      "quote": "Recombinant secretory DPP4 variant lacking the transmembrane domain was expressed in a CHO-K1-S cell suspension culture.",
+      "claim_id": "c-012",
+      "verification_status": "supported",
+      "verification_reason": "The abstract confirms expression of a recombinant secretory DPP4 variant lacking the transmembrane domain in CHO\u2011K1\u2011S suspension culture."
+    },
+    {
+      "paper_id": "PMID:43033392",
+      "sources": [
+        "europepmc"
+      ],
+      "type": "method",
+      "text": "Affinity purification yielded 0.125 g/L of the target protein.",
+      "entities": [
+        "affinity purification",
+        "target protein"
+      ],
+      "quote": "Affinity purification yielded 0.125 g/L of the target protein.",
+      "claim_id": "c-013",
+      "verification_status": "supported",
+      "verification_reason": "The abstract reports that affinity purification yielded 0.125\u202fg/L of the target protein."
+    },
+    {
+      "paper_id": "PMID:43033392",
+      "sources": [
+        "europepmc"
+      ],
+      "type": "method",
+      "text": "The validated system represents a reliable tool for preclinical screening for new gliptins.",
+      "entities": [
+        "validated system",
+        "preclinical screening",
+        "gliptins"
+      ],
+      "quote": "This validated system represents a reliable tool for preclinical screening for new gliptins.",
+      "claim_id": "c-014",
+      "verification_status": "supported",
+      "verification_reason": "The abstract states the validated system is a reliable tool for preclinical screening of new gliptins."
+    },
+    {
+      "paper_id": "PMID:43058995",
+      "sources": [
+        "europepmc"
+      ],
+      "type": "target_disease_link",
+      "text": "Heart transplant (HT) recipients with type 2 diabetes mellitus (T2DM) face elevated risks of cardiac allograft vasculopathy (CAV), rejection, and cardiovascular events.",
+      "entities": [
+        "Heart transplant recipients",
+        "type 2 diabetes mellitus",
+        "cardiac allograft vasculopathy",
+        "rejection",
+        "cardiovascular events"
+      ],
+      "quote": "Heart transplant (HT) recipients with type 2 diabetes mellitus (T2DM) face elevated risks of cardiac allograft vasculopathy (CAV), rejection, and cardiovascular events.",
+      "claim_id": "c-015",
+      "verification_status": "supported",
+      "verification_reason": "Exact statement appears in abstract"
+    },
+    {
+      "paper_id": "PMID:43058995",
+      "sources": [
+        "europepmc"
+      ],
+      "type": "mechanism",
+      "text": "Glucagon-like peptide-1 receptor agonists (GLP-1 RAs) confer cardiorenal protection in general T2DM patients.",
+      "entities": [
+        "Glucagon-like peptide-1 receptor agonists",
+        "cardiorenal protection",
+        "general T2DM patients"
+      ],
+      "quote": "Glucagon-like peptide-1 receptor agonists (GLP-1 RAs) confer cardiorenal protection in general T2DM patients, but data specific to HT recipients are scarce.",
+      "claim_id": "c-016",
+      "verification_status": "supported",
+      "verification_reason": "Exact statement appears in abstract"
+    },
+    {
+      "paper_id": "PMID:43058995",
+      "sources": [
+        "europepmc"
+      ],
+      "type": "method",
+      "text": "We conducted a retrospective propensity score-matched cohort study using the TriNetX Global Collaborative Network.",
+      "entities": [
+        "retrospective propensity score-matched cohort study",
+        "TriNetX Global Collaborative Network"
+      ],
+      "quote": "We conducted a retrospective propensity score-matched cohort study using the TriNetX Global Collaborative Network.",
+      "claim_id": "c-017",
+      "verification_status": "supported",
+      "verification_reason": "Exact statement appears in abstract"
+    },
+    {
+      "paper_id": "PMID:43058995",
+      "sources": [
+        "europepmc"
+      ],
+      "type": "method",
+      "text": "Adult HT recipients with T2DM who initiated a GLP-1 RA or a dipeptidyl peptidase-4 (DPP-4) inhibitor after transplantation between January 1, 2016, and December 31, 2025, were matched 1:1 on 36 covariates.",
+      "entities": [
+        "Adult HT recipients",
+        "T2DM",
+        "GLP-1 RA",
+        "dipeptidyl peptidase-4 inhibitor",
+        "36 covariates"
+      ],
+      "quote": "Adult HT recipients with T2DM who initiated a GLP-1 RA or a dipeptidyl peptidase-4 (DPP-4) inhibitor after transplantation between January 1, 2016, and December 31, 2025, were matched 1:1 on 36 covariates.",
+      "claim_id": "c-018",
+      "verification_status": "supported",
+      "verification_reason": "Exact statement appears in abstract"
+    },
+    {
+      "paper_id": "PMID:43058995",
+      "sources": [
+        "europepmc"
+      ],
+      "type": "method",
+      "text": "The primary outcome was a 3-year graft-specific composite of CAV (T86.290), HT rejection (T86.21), or HT failure (T86.22).",
+      "entities": [
+        "primary outcome",
+        "3-year graft-specific composite",
+        "CAV",
+        "HT rejection",
+        "HT failure"
+      ],
+      "quote": "The primary outcome was a 3-year graft-specific composite of CAV (T86.290), HT rejection (T86.21), or HT failure (T86.22).",
+      "claim_id": "c-019",
+      "verification_status": "supported",
+      "verification_reason": "Exact statement appears in abstract"
+    },
+    {
+      "paper_id": "PMID:43058995",
+      "sources": [
+        "europepmc"
+      ],
+      "type": "target_disease_link",
+      "text": "At 3 years, the graft-specific composite occurred in 12.1% of GLP-1 RA recipients versus 29.2% of DPP-4 inhibitor recipients, driven by lower HT rejection and HT failure; CAV did not differ.",
+      "entities": [
+        "graft-specific composite",
+        "GLP-1 RA recipients",
+        "DPP-4 inhibitor recipients",
+        "HT rejection",
+        "HT failure",
+        "CAV"
+      ],
+      "quote": "At 3 y, the graft-specific composite occurred in 12.1% of GLP-1 RA recipients versus 29.2% of DPP-4 inhibitor recipients (risk ratio [RR] 0.416; 95% confidence interval, 0.299-0.579; P < 0.001), driven by lower HT rejection (8.2% versus 22.4%; RR 0.365) and HT failure (3.5% versus 6.2%; RR 0.560); CAV did not differ (9.6% versus 10.5%; P = 0.609).",
+      "claim_id": "c-020",
+      "verification_status": "supported",
+      "verification_reason": "Exact statement appears in abstract"
+    },
+    {
+      "paper_id": "PMID:43058995",
+      "sources": [
+        "europepmc"
+      ],
+      "type": "target_disease_link",
+      "text": "All-cause mortality was lower in GLP-1 RA recipients (7.5%) versus DPP-4 inhibitor recipients (17.5%); myocardial infarction/ischemic stroke rates were also lower (6.9% vs 15.3%).",
+      "entities": [
+        "All-cause mortality",
+        "myocardial infarction",
+        "ischemic stroke"
+      ],
+      "quote": "All-cause mortality was 7.5% versus 17.5% (RR 0.426), and myocardial infarction/ischemic stroke 6.9% versus 15.3% (RR 0.450).",
+      "claim_id": "c-021",
+      "verification_status": "supported",
+      "verification_reason": "Exact statement appears in abstract"
+    },
+    {
+      "paper_id": "PMID:43058995",
+      "sources": [
+        "europepmc"
+      ],
+      "type": "target_disease_link",
+      "text": "Acute kidney injury and gastrointestinal adverse events did not differ between the groups.",
+      "entities": [
+        "Acute kidney injury",
+        "gastrointestinal adverse events"
+      ],
+      "quote": "Acute kidney injury and gastrointestinal adverse events did not differ.",
+      "claim_id": "c-022",
+      "verification_status": "supported",
+      "verification_reason": "Exact statement appears in abstract"
+    },
+    {
+      "paper_id": "PMID:43058995",
+      "sources": [
+        "europepmc"
+      ],
+      "type": "target_disease_link",
+      "text": "Findings were consistent at 1 and 5 years.",
+      "entities": [
+        "Findings",
+        "1 year",
+        "5 years"
+      ],
+      "quote": "Findings were consistent at 1 and 5 y.",
+      "claim_id": "c-023",
+      "verification_status": "supported",
+      "verification_reason": "Exact statement appears in abstract"
+    },
+    {
+      "paper_id": "PMID:43058995",
+      "sources": [
+        "europepmc"
+      ],
+      "type": "limitation",
+      "text": "Residual imbalance persisted for body mass index and HbA1c.",
+      "entities": [
+        "Residual imbalance",
+        "body mass index",
+        "HbA1c"
+      ],
+      "quote": "Residual imbalance persisted for body mass index and HbA1c.",
+      "claim_id": "c-024",
+      "verification_status": "supported",
+      "verification_reason": "Exact statement appears in abstract"
+    },
+    {
+      "paper_id": "PMID:43058995",
+      "sources": [
+        "europepmc"
+      ],
+      "type": "limitation",
+      "text": "These observational findings are hypothesis-generating and require prospective validation.",
+      "entities": [
+        "observational findings",
+        "hypothesis-generating",
+        "prospective validation"
+      ],
+      "quote": "These observational findings are hypothesis-generating and require prospective validation.",
+      "claim_id": "c-025",
+      "verification_status": "supported",
+      "verification_reason": "Exact statement appears in abstract"
+    }
+  ],
+  "errors": []
+}

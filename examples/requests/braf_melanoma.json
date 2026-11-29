@@ -1,0 +1,9 @@
+{
+  "agent": "integrated",
+  "target": "BRAF",
+  "gene": "BRAF",
+  "disease": "melanoma",
+  "options": {
+    "fast": true
+  }
+}
