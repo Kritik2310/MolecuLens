@@ -1,0 +1,93 @@
+{
+  "agent": "MoleculeAgent",
+  "run_id": "run_20261129_154953_9c0c55",
+  "status": "success",
+  "objective": "Find candidate small molecules that may interact with the identified disease-associated target.",
+  "disease": {
+    "name": "non-small cell lung cancer"
+  },
+  "target": {
+    "name": "Epidermal growth factor receptor",
+    "gene_symbol": "EGFR",
+    "uniprot_id": "P00533",
+    "target_type": "protein"
+  },
+  "candidate_molecules": [
+    {
+      "name": "Pyrrolo[2,3-d]pyrimidin-6-one deriv. 26d",
+      "chembl_id": "CHEMBL68920",
+      "pubchem_cid": 5329232,
+      "smiles": "Cc1cc(C)c(/C=C2\\C(=O)Nc3ncnc(Nc4ccc(F)c(Cl)c4)c32)[nH]1",
+      "source": "ChEMBL"
+    },
+    {
+      "name": "Pyrrolo[2,3-d]pyrimidin-6-one deriv. 26k",
+      "chembl_id": "CHEMBL69960",
+      "pubchem_cid": 5329239,
+      "smiles": "Cc1cc(C(=O)N2CCOCC2)[nH]c1/C=C1\\C(=O)Nc2ncnc(Nc3ccc(F)c(Cl)c3)c21",
+      "source": "ChEMBL"
+    },
+    {
+      "name": "4-N-methyl-4-N-phenyl-6-N-(pyridin-2-ylmethyldiazenyl)quinazoline-4,6-diamine",
+      "chembl_id": "CHEMBL137635",
+      "pubchem_cid": 10926736,
+      "smiles": "CN(c1ccccc1)c1ncnc2ccc(N/N=N/Cc3ccccn3)cc12",
+      "source": "ChEMBL"
+    },
+    {
+      "name": "benzylidenemalononitrile (BMN) deriv. 41",
+      "chembl_id": "CHEMBL306988",
+      "pubchem_cid": 5328798,
+      "smiles": "CC(=C(C#N)C#N)c1ccc(NC(=O)CCC(=O)O)cc1",
+      "source": "ChEMBL"
+    },
+    {
+      "name": "P-Coumaric Acid",
+      "chembl_id": "CHEMBL66879",
+      "pubchem_cid": 637542,
+      "smiles": "O=C(O)/C=C/c1ccc(O)cc1",
+      "source": "ChEMBL"
+    },
+    {
+      "name": "2-[(5-Hydroxy-2-nitrophenyl)methylidene]propanedinitrile",
+      "chembl_id": "CHEMBL77085",
+      "pubchem_cid": 5328786,
+      "smiles": "N#CC(C#N)=Cc1cc(O)ccc1[N+](=O)[O-]",
+      "source": "ChEMBL"
+    },
+    {
+      "name": "Pyrrolo[2,3-d]pyrimidin-6-one deriv. 26j",
+      "chembl_id": "CHEMBL443268",
+      "pubchem_cid": 5329238,
+      "smiles": "Cc1cc(C(=O)NCCN2CCOCC2)[nH]c1/C=C1\\C(=O)N(C)c2ncnc(Nc3ccc(F)c(Cl)c3)c21",
+      "source": "ChEMBL"
+    },
+    {
+      "name": "(2E)-2-cyano-3-(4-hydroxy-3,5-dimethoxyphenyl)prop-2-enoic acid",
+      "chembl_id": "CHEMBL76979",
+      "pubchem_cid": 5328790,
+      "smiles": "COc1cc(/C=C(\\C#N)C(=O)O)cc(OC)c1O",
+      "source": "ChEMBL"
+    },
+    {
+      "name": "AG 112",
+      "chembl_id": "CHEMBL76589",
+      "pubchem_cid": 5328804,
+      "smiles": "N#CC(C#N)=C(N)/C(C#N)=C/c1ccc(O)cc1",
+      "source": "ChEMBL"
+    },
+    {
+      "name": "(3,5-Dimethoxybenzylidene)propanedinitrile",
+      "chembl_id": "CHEMBL77724",
+      "pubchem_cid": 282723,
+      "smiles": "COc1cc(C=C(C#N)C#N)cc(OC)c1",
+      "source": "ChEMBL"
+    }
+  ],
+  "provenance": {
+    "source": "ChEMBL",
+    "enrichment_source": "PubChem",
+    "chembl_target_id": "CHEMBL203",
+    "retrieved_at": "2026-11-29T15:49:53.172146+00:00"
+  }
+}

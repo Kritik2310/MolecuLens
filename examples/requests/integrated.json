@@ -1,0 +1,9 @@
+{
+  "agent": "integrated",
+  "target": "BACE1",
+  "gene": "BACE1",
+  "disease": "Alzheimer's Disease",
+  "options": {
+    "fast": true
+  }
+}

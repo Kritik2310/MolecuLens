@@ -1,0 +1,362 @@
+{
+  "agent": "Biology/TargetAgent",
+  "run_id": "run_2026_11_29_007",
+  "objective": "Profile Dipeptidyl peptidase 4 for Type 2 Diabetes",
+  "status": "partial",
+  "target": {
+    "name": "Dipeptidyl peptidase 4",
+    "gene_symbol": "DPP4",
+    "uniprot_id": "P27487",
+    "pdb_ids": [
+      "4A5S",
+      "4N8D",
+      "5T4B",
+      "5T4E",
+      "6B1E"
+    ],
+    "organism": "Homo sapiens",
+    "target_type": "protein",
+    "description": "Cell surface glycoprotein receptor involved in the costimulatory signal essential for T-cell receptor (TCR)-mediated T-cell activation (PubMed:10900005, PubMed:10951221, PubMed:11772392, PubMed:17287217). Acts as a positive regulator of T-cell coactivation, by binding at least ADA, CAV1, IGF2R, and PTPRC (PubMed:10900005, PubMed:10951221, PubMed:11772392, PubMed:14691230)."
+  },
+  "disease": {
+    "name": "Type 2 Diabetes",
+    "description": "A type of diabetes mellitus that is characterized by insulin resistance or desensitization and increased blood glucose levels. This is a chronic disease that can develop gradually over the life of a patient and can be linked to both environmental factors and heredity.",
+    "associated_targets": [
+      "KCNJ11",
+      "ABCC8",
+      "GCK",
+      "PPARG",
+      "HNF1A",
+      "HNF4A",
+      "HNF1B",
+      "INSR",
+      "GLP1R",
+      "WFS1"
+    ],
+    "prevalence": null
+  },
+  "pathways": [
+    {
+      "name": "Synthesis, secretion, and inactivation of Glucagon-like Peptide-1 (GLP-1)",
+      "id": "R-HSA-381771",
+      "role": "Inactivates GLP-1 within the GLP-1 synthesis, secretion and inactivation pathway",
+      "evidence_ids": [
+        "ev_002"
+      ]
+    },
+    {
+      "name": "Synthesis, secretion, and inactivation of Glucose-dependent Insulinotropic Polypeptide (GIP)",
+      "id": "R-HSA-400511",
+      "role": "Inactivates GIP within the GIP synthesis, secretion and inactivation pathway",
+      "evidence_ids": [
+        "ev_003"
+      ]
+    },
+    {
+      "name": "Virion",
+      "id": "hsa03272",
+      "role": "Annotated in the virion pathway, implying involvement in viral entry or processing",
+      "evidence_ids": [
+        "ev_004"
+      ]
+    },
+    {
+      "name": "Protein digestion and absorption",
+      "id": "hsa04974",
+      "role": "Participates in protein digestion and absorption",
+      "evidence_ids": [
+        "ev_005"
+      ]
+    }
+  ],
+  "mechanisms": [
+    {
+      "mechanism": "DPP4 enzymatic activity inactivates incretin hormones (GLP-1 and GIP), reducing insulin secretion",
+      "confidence": 0.95,
+      "evidence_ids": [
+        "ev_001",
+        "ev_002",
+        "ev_003"
+      ]
+    },
+    {
+      "mechanism": "DPP4 participates in protein digestion and absorption",
+      "confidence": 0.9,
+      "evidence_ids": [
+        "ev_005"
+      ]
+    },
+    {
+      "mechanism": "DPP4 is listed in a viral (virion) pathway, suggesting a possible role in viral processes",
+      "confidence": 0.9,
+      "evidence_ids": [
+        "ev_004"
+      ]
+    },
+    {
+      "mechanism": "Pharmacological inhibition of DPP4 restores incretin activity and improves glycemic control",
+      "confidence": 0.95,
+      "evidence_ids": [
+        "ev_006",
+        "ev_008",
+        "ev_009",
+        "ev_010",
+        "ev_011"
+      ]
+    }
+  ],
+  "known_ligands_or_drugs": [
+    {
+      "name": "ALOGLIPTIN BENZOATE",
+      "type": "inhibitor",
+      "chembl_id": "CHEMBL227529",
+      "pubchem_cid": "16088021",
+      "smiles": "Cn1c(=O)cc(N2CCC[C@@H](N)C2)n(Cc2ccccc2C#N)c1=O.O=C(O)c1ccccc1",
+      "evidence_ids": [
+        "ev_008"
+      ]
+    },
+    {
+      "name": "SITAGLIPTIN PHOSPHATE",
+      "type": "inhibitor",
+      "chembl_id": "CHEMBL1201174",
+      "pubchem_cid": "11591741",
+      "smiles": "N[C@@H](CC(=O)N1CCn2c(nnc2C(F)(F)F)C1)Cc1cc(F)c(F)cc1F.O.O=P(O)(O)O",
+      "evidence_ids": [
+        "ev_009"
+      ]
+    },
+    {
+      "name": "LINAGLIPTIN",
+      "type": "inhibitor",
+      "chembl_id": "CHEMBL237500",
+      "pubchem_cid": "10096344",
+      "smiles": "CC#CCn1c(N2CCC[C@@H](N)C2)nc2c1c(=O)n(Cc1nc(C)c3ccccc3n1)c(=O)n2C",
+      "evidence_ids": [
+        "ev_010"
+      ]
+    },
+    {
+      "name": "CHEMBL63860",
+      "type": "bioactive_compound",
+      "chembl_id": "CHEMBL63860",
+      "pubchem_cid": "10149048",
+      "smiles": "C[C@H](N)C(=O)N1CCC[C@H]1B(O)O",
+      "evidence_ids": [
+        "ev_011"
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "subject": "Type 2 Diabetes",
+      "predicate": "associated_with",
+      "object": "DPP4",
+      "source": "OpenTargets:MONDO_0005148",
+      "confidence": 0.64
+    },
+    {
+      "subject": "ALOGLIPTIN BENZOATE",
+      "predicate": "inhibits",
+      "object": "DPP4",
+      "source": "ChEMBL:CHEMBL227529",
+      "confidence": 0.9
+    },
+    {
+      "subject": "SITAGLIPTIN PHOSPHATE",
+      "predicate": "inhibits",
+      "object": "DPP4",
+      "source": "ChEMBL:CHEMBL1201174",
+      "confidence": 0.9
+    },
+    {
+      "subject": "LINAGLIPTIN",
+      "predicate": "inhibits",
+      "object": "DPP4",
+      "source": "ChEMBL:CHEMBL237500",
+      "confidence": 0.9
+    },
+    {
+      "subject": "DPP4",
+      "predicate": "participates_in",
+      "object": "Synthesis, secretion, and inactivation of Glucagon-like Peptide-1 (GLP-1)",
+      "source": "Reactome:R-HSA-381771",
+      "confidence": 0.9
+    },
+    {
+      "subject": "DPP4",
+      "predicate": "participates_in",
+      "object": "Synthesis, secretion, and inactivation of Glucose-dependent Insulinotropic Polypeptide (GIP)",
+      "source": "Reactome:R-HSA-400511",
+      "confidence": 0.9
+    },
+    {
+      "subject": "DPP4",
+      "predicate": "participates_in",
+      "object": "Virion",
+      "source": "KEGG:hsa03272",
+      "confidence": 0.9
+    },
+    {
+      "subject": "DPP4",
+      "predicate": "associated_with",
+      "object": "Type 2 Diabetes",
+      "source": "OpenTargets:MONDO_0005148",
+      "confidence": 0.64
+    },
+    {
+      "subject": "CHEMBL63860",
+      "predicate": "inhibits",
+      "object": "DPP4",
+      "source": "ChEMBL:CHEMBL63860",
+      "confidence": 0.9
+    },
+    {
+      "subject": "DPP4",
+      "predicate": "binds",
+      "object": "Dipeptidyl peptidase IV inhibitors",
+      "source": "ChEMBL:CHEMBL284",
+      "confidence": 0.9
+    },
+    {
+      "subject": "DPP4",
+      "predicate": "participates_in",
+      "object": "R-HSA-381771",
+      "source": "Reactome:R-HSA-381771",
+      "confidence": 0.9
+    },
+    {
+      "subject": "DPP4",
+      "predicate": "participates_in",
+      "object": "R-HSA-400511",
+      "source": "Reactome:R-HSA-400511",
+      "confidence": 0.9
+    }
+  ],
+  "evidence": [
+    {
+      "id": "ev_001",
+      "claim": "UniProt function annotation for DPP4",
+      "source": "UniProt:P27487",
+      "url": "https://www.uniprot.org/uniprotkb/P27487",
+      "quote": "Cell surface glycoprotein receptor involved in the costimulatory signal essential for T-cell receptor (TCR)-mediated T-cell activation (PubMed:10900005, PubMed:10951221, PubMed:11772392, PubMed:17287217).",
+      "confidence": 0.9
+    },
+    {
+      "id": "ev_002",
+      "claim": "DPP4 is annotated in the Reactome pathway 'Synthesis, secretion, and inactivation of Glucagon-like Peptide-1 (GLP-1)'",
+      "source": "Reactome:R-HSA-381771",
+      "url": "https://reactome.org/content/detail/R-HSA-381771",
+      "quote": "UniProt cross-reference to Reactome R-HSA-381771: Synthesis, secretion, and inactivation of Glucagon-like Peptide-1 (GLP-1)",
+      "confidence": 0.9
+    },
+    {
+      "id": "ev_003",
+      "claim": "DPP4 is annotated in the Reactome pathway 'Synthesis, secretion, and inactivation of Glucose-dependent Insulinotropic Polypeptide (GIP)'",
+      "source": "Reactome:R-HSA-400511",
+      "url": "https://reactome.org/content/detail/R-HSA-400511",
+      "quote": "UniProt cross-reference to Reactome R-HSA-400511: Synthesis, secretion, and inactivation of Glucose-dependent Insulinotropic Polypeptide (GIP)",
+      "confidence": 0.9
+    },
+    {
+      "id": "ev_004",
+      "claim": "DPP4 is annotated in the KEGG pathway 'Virion'",
+      "source": "KEGG:hsa03272",
+      "url": "https://www.kegg.jp/entry/hsa03272",
+      "quote": "KEGG pathway hsa03272: Virion",
+      "confidence": 0.9
+    },
+    {
+      "id": "ev_005",
+      "claim": "DPP4 is annotated in the KEGG pathway 'Protein digestion and absorption'",
+      "source": "KEGG:hsa04974",
+      "url": "https://www.kegg.jp/entry/hsa04974",
+      "quote": "KEGG pathway hsa04974: Protein digestion and absorption",
+      "confidence": 0.9
+    },
+    {
+      "id": "ev_006",
+      "claim": "ChEMBL records the mechanism of action 'Dipeptidyl peptidase IV inhibitor' for 19 drug(s) acting on DPP4",
+      "source": "ChEMBL:CHEMBL284",
+      "url": "https://www.ebi.ac.uk/chembl/target_report_card/CHEMBL284/",
+      "quote": "Dipeptidyl peptidase IV inhibitor",
+      "confidence": 0.9
+    },
+    {
+      "id": "ev_008",
+      "claim": "ALOGLIPTIN BENZOATE (CHEMBL227529) is annotated in ChEMBL as inhibitor of DPP4 (max clinical phase 4)",
+      "source": "ChEMBL:CHEMBL227529",
+      "url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL227529/",
+      "quote": "Dipeptidyl peptidase IV inhibitor",
+      "confidence": 0.9
+    },
+    {
+      "id": "ev_009",
+      "claim": "SITAGLIPTIN PHOSPHATE (CHEMBL1201174) is annotated in ChEMBL as inhibitor of DPP4 (max clinical phase 4)",
+      "source": "ChEMBL:CHEMBL1201174",
+      "url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL1201174/",
+      "quote": "Dipeptidyl peptidase IV inhibitor",
+      "confidence": 0.9
+    },
+    {
+      "id": "ev_010",
+      "claim": "LINAGLIPTIN (CHEMBL237500) is annotated in ChEMBL as inhibitor of DPP4 (max clinical phase 4)",
+      "source": "ChEMBL:CHEMBL237500",
+      "url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL237500/",
+      "quote": "Dipeptidyl peptidase IV inhibitor",
+      "confidence": 0.9
+    },
+    {
+      "id": "ev_011",
+      "claim": "CHEMBL63860 (CHEMBL63860) has measured potency against DPP4 in ChEMBL (pChEMBL 10.52)",
+      "source": "ChEMBL:CHEMBL63860",
+      "url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL63860/",
+      "quote": "Ki 0.03 nM; pChEMBL 10.52",
+      "confidence": 0.9
+    },
+    {
+      "id": "ev_012",
+      "claim": "Open Targets disease description for 'type 2 diabetes mellitus' (MONDO_0005148)",
+      "source": "OpenTargets:MONDO_0005148",
+      "url": "https://platform.opentargets.org/disease/MONDO_0005148",
+      "quote": "A type of diabetes mellitus that is characterized by insulin resistance or desensitization and increased blood glucose levels. This is a chronic disease that can develop gradually over the life of a patient and can be linked to both environmental factors and heredity.",
+      "confidence": 0.9
+    },
+    {
+      "id": "ev_013",
+      "claim": "Open Targets ranks DPP4 #29 among targets associated with 'type 2 diabetes mellitus' (score 0.64)",
+      "source": "OpenTargets:MONDO_0005148",
+      "url": "https://platform.opentargets.org/disease/MONDO_0005148",
+      "quote": "associationScore=0.641",
+      "confidence": 0.64
+    }
+  ],
+  "uncertainties": [
+    "No direct human clinical evidence was found in the retrieved sources.",
+    "Only 0 relevant paper(s) were retrieved, so literature coverage is thin.",
+    "Evidence does not directly demonstrate that DPP4 activity changes blood glucose levels in patients",
+    "The role of DPP4 in the virion pathway is based only on annotation, not functional data",
+    "Association score from Open Targets indicates correlation, not causation",
+    "No quantitative data on how inhibition translates to clinical efficacy are provided"
+  ],
+  "summary": "DPP4 is a peptidase that inactivates the incretin hormones GLP-1 and GIP, mechanisms linked to impaired insulin secretion in type 2 diabetes. Inhibitors such as alogliptin, sitagliptin and linagliptin bind and block DPP4, restoring incretin activity; many potent inhibitors are recorded in ChEMBL. DPP4 also appears in pathways of protein digestion and viral entry, though these roles are less directly tied to diabetes. The evidence consists of database annotations and inhibitor records, providing moderate support for DPP4 as a therapeutic target but lacking direct functional or clinical outcome data.",
+  "provenance": {
+    "sources_used": [
+      "UniProt",
+      "PDB (via UniProt cross-references)",
+      "KEGG",
+      "Reactome (via UniProt)",
+      "ChEMBL",
+      "PubChem",
+      "Open Targets"
+    ],
+    "retrieved_at": "2026-11-29T15:11:34Z",
+    "versions": {
+      "llm": "openai/gpt-oss-120b",
+      "chembl": "ChEMBL_37"
+    }
+  },
+  "warnings": [
+    "Europe PMC: GET https://www.ebi.ac.uk/europepmc/webservices/rest/search failed after retries (network error: HTTPSConnectionPool(host='www.ebi.ac.uk', port=443): Read timed out. (read timeout=15.0))"
+  ]
+}

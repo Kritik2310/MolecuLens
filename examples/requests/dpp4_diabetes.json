@@ -1,0 +1,9 @@
+{
+  "agent": "integrated",
+  "target": "Dipeptidyl peptidase 4",
+  "gene": "DPP4",
+  "disease": "Type 2 Diabetes",
+  "options": {
+    "fast": true
+  }
+}

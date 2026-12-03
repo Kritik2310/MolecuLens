@@ -1,0 +1,411 @@
+{
+  "agent": "Biology/TargetAgent",
+  "run_id": "run_2026_11_29_006",
+  "objective": "Profile EGFR for non-small cell lung cancer",
+  "status": "partial",
+  "target": {
+    "name": "Epidermal growth factor receptor",
+    "gene_symbol": "EGFR",
+    "uniprot_id": "P00533",
+    "pdb_ids": [
+      "8A27",
+      "8A2D",
+      "5UG9",
+      "5HG8",
+      "8A2A"
+    ],
+    "organism": "Homo sapiens",
+    "target_type": "protein",
+    "description": "Receptor tyrosine kinase binding ligands of the EGF family and activating several signaling cascades to convert extracellular cues into appropriate cellular responses (PubMed:10805725, PubMed:12297050, PubMed:12620237, PubMed:12873986, PubMed:15374980, PubMed:15590694, PubMed:17115032, PubMed:19560417, PubMed:21258366, PubMed:27153536, PubMed:2790960, PubMed:35538033, PubMed:9488479)."
+  },
+  "disease": {
+    "name": "non-small cell lung cancer",
+    "description": "A group of at least three distinct histological types of lung cancer, including non-small cell squamous cell carcinoma, adenocarcinoma, and large cell carcinoma. Non-small cell lung carcinomas have a poor response to conventional chemotherapy.",
+    "associated_targets": [
+      "EGFR",
+      "KRAS",
+      "ALK",
+      "ERBB2",
+      "ROS1",
+      "MET",
+      "DICER1",
+      "RET",
+      "TP53",
+      "BRAF"
+    ],
+    "prevalence": null
+  },
+  "pathways": [
+    {
+      "name": "Signaling by ERBB2",
+      "id": "R-HSA-1227986",
+      "role": "EGFR functions as a receptor tyrosine kinase that initiates the ERBB2 signaling cascade",
+      "evidence_ids": [
+        "ev_002"
+      ]
+    },
+    {
+      "name": "Constitutive Signaling by Ligand-Responsive EGFR Cancer Variants",
+      "id": "R-HSA-1236382",
+      "role": "Mutant or ligand‑responsive EGFR drives constitutive signaling that contributes to cancer phenotypes",
+      "evidence_ids": [
+        "ev_003"
+      ]
+    },
+    {
+      "name": "Signaling by ERBB4",
+      "id": "R-HSA-1236394",
+      "role": "EGFR participates in ERBB4‑mediated signaling events",
+      "evidence_ids": [
+        "ev_004"
+      ]
+    },
+    {
+      "name": "SHC1 events in ERBB2 signaling",
+      "id": "R-HSA-1250196",
+      "role": "EGFR engages SHC1 adaptor proteins within ERBB2 signaling networks",
+      "evidence_ids": [
+        "ev_005"
+      ]
+    }
+  ],
+  "mechanisms": [
+    {
+      "mechanism": "EGFR variants are reported in lung cancer, indicating a driver role in tumorigenesis",
+      "confidence": 0.9,
+      "evidence_ids": [
+        "ev_022"
+      ]
+    },
+    {
+      "mechanism": "EGFR is the top‑ranked target associated with non‑small cell lung carcinoma in Open Targets",
+      "confidence": 0.89,
+      "evidence_ids": [
+        "ev_021"
+      ]
+    },
+    {
+      "mechanism": "Pharmacologic inhibition of EGFR (e.g., erlotinib, cetuximab, panitumumab) is a therapeutic strategy for EGFR‑driven cancers",
+      "confidence": 0.95,
+      "evidence_ids": [
+        "ev_016",
+        "ev_017",
+        "ev_018"
+      ]
+    },
+    {
+      "mechanism": "EGFR activates MAPK and ErbB signaling cascades that promote cell proliferation and survival",
+      "confidence": 0.95,
+      "evidence_ids": [
+        "ev_010",
+        "ev_011"
+      ]
+    },
+    {
+      "mechanism": "EGFR involvement in the KEGG ‘EGFR tyrosine kinase inhibitor resistance’ pathway suggests a role in therapy resistance",
+      "confidence": 0.9,
+      "evidence_ids": [
+        "ev_007"
+      ]
+    }
+  ],
+  "known_ligands_or_drugs": [
+    {
+      "name": "PANITUMUMAB",
+      "type": "inhibitor",
+      "chembl_id": "CHEMBL1201827",
+      "pubchem_cid": null,
+      "smiles": null,
+      "evidence_ids": [
+        "ev_016"
+      ]
+    },
+    {
+      "name": "CETUXIMAB",
+      "type": "inhibitor",
+      "chembl_id": "CHEMBL1201577",
+      "pubchem_cid": null,
+      "smiles": null,
+      "evidence_ids": [
+        "ev_017"
+      ]
+    },
+    {
+      "name": "ERLOTINIB HYDROCHLORIDE",
+      "type": "inhibitor",
+      "chembl_id": "CHEMBL1079742",
+      "pubchem_cid": "176871",
+      "smiles": "C#Cc1cccc(Nc2ncnc3cc(OCCOC)c(OCCOC)cc23)c1.Cl",
+      "evidence_ids": [
+        "ev_018"
+      ]
+    },
+    {
+      "name": "MOBOCERTINIB",
+      "type": "bioactive_compound",
+      "chembl_id": "CHEMBL4650319",
+      "pubchem_cid": "118607832",
+      "smiles": "C=CC(=O)Nc1cc(Nc2ncc(C(=O)OC(C)C)c(-c3cn(C)c4ccccc34)n2)c(OC)cc1N(C)CCN(C)C",
+      "evidence_ids": [
+        "ev_019"
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "subject": "non-small cell lung cancer",
+      "predicate": "associated_with",
+      "object": "EGFR",
+      "source": "OpenTargets:MONDO_0005233",
+      "confidence": 0.89
+    },
+    {
+      "subject": "PANITUMUMAB",
+      "predicate": "inhibits",
+      "object": "EGFR",
+      "source": "ChEMBL:CHEMBL1201827",
+      "confidence": 0.9
+    },
+    {
+      "subject": "CETUXIMAB",
+      "predicate": "inhibits",
+      "object": "EGFR",
+      "source": "ChEMBL:CHEMBL1201577",
+      "confidence": 0.9
+    },
+    {
+      "subject": "ERLOTINIB HYDROCHLORIDE",
+      "predicate": "inhibits",
+      "object": "EGFR",
+      "source": "ChEMBL:CHEMBL1079742",
+      "confidence": 0.9
+    },
+    {
+      "subject": "EGFR",
+      "predicate": "participates_in",
+      "object": "Signaling by ERBB2",
+      "source": "Reactome:R-HSA-1227986",
+      "confidence": 0.9
+    },
+    {
+      "subject": "EGFR",
+      "predicate": "participates_in",
+      "object": "Constitutive Signaling by Ligand-Responsive EGFR Cancer Variants",
+      "source": "Reactome:R-HSA-1236382",
+      "confidence": 0.9
+    },
+    {
+      "subject": "EGFR",
+      "predicate": "participates_in",
+      "object": "Signaling by ERBB4",
+      "source": "Reactome:R-HSA-1236394",
+      "confidence": 0.9
+    },
+    {
+      "subject": "EGFR",
+      "predicate": "associated_with",
+      "object": "non-small cell lung cancer",
+      "source": "OpenTargets:MONDO_0005233",
+      "confidence": 0.89
+    },
+    {
+      "subject": "EGFR",
+      "predicate": "associated_with",
+      "object": "lung cancer",
+      "source": "UniProt:P00533",
+      "confidence": 0.9
+    },
+    {
+      "subject": "EGFR",
+      "predicate": "participates_in",
+      "object": "MAPK signaling pathway",
+      "source": "KEGG:hsa04010",
+      "confidence": 0.9
+    },
+    {
+      "subject": "EGFR",
+      "predicate": "participates_in",
+      "object": "ErbB signaling pathway",
+      "source": "KEGG:hsa04012",
+      "confidence": 0.9
+    },
+    {
+      "subject": "EGFR",
+      "predicate": "participates_in",
+      "object": "EGFR tyrosine kinase inhibitor resistance",
+      "source": "KEGG:hsa01521",
+      "confidence": 0.9
+    },
+    {
+      "subject": "EGFR",
+      "predicate": "binds",
+      "object": "erlotinib",
+      "source": "ChEMBL:CHEMBL1079742",
+      "confidence": 0.9
+    },
+    {
+      "subject": "EGFR",
+      "predicate": "inhibits",
+      "object": "erlotinib",
+      "source": "ChEMBL:CHEMBL1079742",
+      "confidence": 0.9
+    },
+    {
+      "subject": "EGFR",
+      "predicate": "inhibits",
+      "object": "cetuximab",
+      "source": "ChEMBL:CHEMBL1201577",
+      "confidence": 0.9
+    }
+  ],
+  "evidence": [
+    {
+      "id": "ev_001",
+      "claim": "UniProt function annotation for EGFR",
+      "source": "UniProt:P00533",
+      "url": "https://www.uniprot.org/uniprotkb/P00533",
+      "quote": "Receptor tyrosine kinase binding ligands of the EGF family and activating several signaling cascades to convert extracellular cues into appropriate cellular responses (PubMed:10805725, PubMed:12297050, PubMed:12620237, PubMed:12873986, PubMed:15374980, PubMed:15590694...",
+      "confidence": 0.9
+    },
+    {
+      "id": "ev_002",
+      "claim": "EGFR is annotated in the Reactome pathway 'Signaling by ERBB2'",
+      "source": "Reactome:R-HSA-1227986",
+      "url": "https://reactome.org/content/detail/R-HSA-1227986",
+      "quote": "UniProt cross-reference to Reactome R-HSA-1227986: Signaling by ERBB2",
+      "confidence": 0.9
+    },
+    {
+      "id": "ev_003",
+      "claim": "EGFR is annotated in the Reactome pathway 'Constitutive Signaling by Ligand-Responsive EGFR Cancer Variants'",
+      "source": "Reactome:R-HSA-1236382",
+      "url": "https://reactome.org/content/detail/R-HSA-1236382",
+      "quote": "UniProt cross-reference to Reactome R-HSA-1236382: Constitutive Signaling by Ligand-Responsive EGFR Cancer Variants",
+      "confidence": 0.9
+    },
+    {
+      "id": "ev_004",
+      "claim": "EGFR is annotated in the Reactome pathway 'Signaling by ERBB4'",
+      "source": "Reactome:R-HSA-1236394",
+      "url": "https://reactome.org/content/detail/R-HSA-1236394",
+      "quote": "UniProt cross-reference to Reactome R-HSA-1236394: Signaling by ERBB4",
+      "confidence": 0.9
+    },
+    {
+      "id": "ev_005",
+      "claim": "EGFR is annotated in the Reactome pathway 'SHC1 events in ERBB2 signaling'",
+      "source": "Reactome:R-HSA-1250196",
+      "url": "https://reactome.org/content/detail/R-HSA-1250196",
+      "quote": "UniProt cross-reference to Reactome R-HSA-1250196: SHC1 events in ERBB2 signaling",
+      "confidence": 0.9
+    },
+    {
+      "id": "ev_007",
+      "claim": "EGFR is annotated in the KEGG pathway 'EGFR tyrosine kinase inhibitor resistance'",
+      "source": "KEGG:hsa01521",
+      "url": "https://www.kegg.jp/entry/hsa01521",
+      "quote": "KEGG pathway hsa01521: EGFR tyrosine kinase inhibitor resistance",
+      "confidence": 0.9
+    },
+    {
+      "id": "ev_010",
+      "claim": "EGFR is annotated in the KEGG pathway 'MAPK signaling pathway'",
+      "source": "KEGG:hsa04010",
+      "url": "https://www.kegg.jp/entry/hsa04010",
+      "quote": "KEGG pathway hsa04010: MAPK signaling pathway",
+      "confidence": 0.9
+    },
+    {
+      "id": "ev_011",
+      "claim": "EGFR is annotated in the KEGG pathway 'ErbB signaling pathway'",
+      "source": "KEGG:hsa04012",
+      "url": "https://www.kegg.jp/entry/hsa04012",
+      "quote": "KEGG pathway hsa04012: ErbB signaling pathway",
+      "confidence": 0.9
+    },
+    {
+      "id": "ev_016",
+      "claim": "PANITUMUMAB (CHEMBL1201827) is annotated in ChEMBL as inhibitor of EGFR (max clinical phase 4)",
+      "source": "ChEMBL:CHEMBL1201827",
+      "url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL1201827/",
+      "quote": "Epidermal growth factor receptor erbB1 inhibitor",
+      "confidence": 0.9
+    },
+    {
+      "id": "ev_017",
+      "claim": "CETUXIMAB (CHEMBL1201577) is annotated in ChEMBL as inhibitor of EGFR (max clinical phase 4)",
+      "source": "ChEMBL:CHEMBL1201577",
+      "url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL1201577/",
+      "quote": "Epidermal growth factor receptor erbB1 inhibitor",
+      "confidence": 0.9
+    },
+    {
+      "id": "ev_018",
+      "claim": "ERLOTINIB HYDROCHLORIDE (CHEMBL1079742) is annotated in ChEMBL as inhibitor of EGFR (max clinical phase 4)",
+      "source": "ChEMBL:CHEMBL1079742",
+      "url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL1079742/",
+      "quote": "Epidermal growth factor receptor erbB1 inhibitor",
+      "confidence": 0.9
+    },
+    {
+      "id": "ev_019",
+      "claim": "MOBOCERTINIB (CHEMBL4650319) has measured potency against EGFR in ChEMBL (pChEMBL 11.00)",
+      "source": "ChEMBL:CHEMBL4650319",
+      "url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL4650319/",
+      "quote": "IC50 0.01 nM; pChEMBL 11.00",
+      "confidence": 0.9
+    },
+    {
+      "id": "ev_020",
+      "claim": "Open Targets disease description for 'non-small cell lung carcinoma' (MONDO_0005233)",
+      "source": "OpenTargets:MONDO_0005233",
+      "url": "https://platform.opentargets.org/disease/MONDO_0005233",
+      "quote": "A group of at least three distinct histological types of lung cancer, including non-small cell squamous cell carcinoma, adenocarcinoma, and large cell carcinoma. Non-small cell lung carcinomas have a poor response to conventional chemotherapy.",
+      "confidence": 0.9
+    },
+    {
+      "id": "ev_021",
+      "claim": "Open Targets ranks EGFR #1 among targets associated with 'non-small cell lung carcinoma' (score 0.89)",
+      "source": "OpenTargets:MONDO_0005233",
+      "url": "https://platform.opentargets.org/disease/MONDO_0005233",
+      "quote": "associationScore=0.888",
+      "confidence": 0.89
+    },
+    {
+      "id": "ev_022",
+      "claim": "UniProt annotates EGFR variants in the disease 'Lung cancer'",
+      "source": "UniProt:P00533",
+      "url": "https://www.uniprot.org/uniprotkb/P00533",
+      "quote": "A common malignancy affecting tissues of the lung. The most common form of lung cancer is non-small cell lung cancer (NSCLC) that can be divided into 3 major histologic subtypes: squamous cell carcinoma, adenocarcinoma, and large cell lung cancer.",
+      "confidence": 0.9
+    }
+  ],
+  "uncertainties": [
+    "No direct human clinical evidence was found in the retrieved sources.",
+    "Only 0 relevant paper(s) were retrieved, so literature coverage is thin.",
+    "No experimental data on how EGFR activation quantitatively drives NSCLC growth are provided",
+    "Variant frequency and expression levels in patient tumors are not detailed",
+    "Pathway annotations do not specify activation status of EGFR in the disease context",
+    "Drug efficacy in clinical settings is not demonstrated by the annotation records"
+  ],
+  "summary": "EGFR is a top‑ranked target linked to non‑small cell lung cancer, with disease‑associated variants reported in lung cancer. It acts as a receptor tyrosine kinase that feeds into MAPK, ErbB and ERBB2‑related signaling pathways, and its involvement in resistance pathways highlights therapeutic relevance. Multiple approved agents (erlotinib, cetuximab, panitumumab) are annotated as EGFR inhibitors, supporting drug‑target validation. However, the evidence consists mainly of database annotations and lacks direct functional or clinical efficacy data.",
+  "provenance": {
+    "sources_used": [
+      "UniProt",
+      "PDB (via UniProt cross-references)",
+      "KEGG",
+      "Reactome (via UniProt)",
+      "ChEMBL",
+      "PubChem",
+      "Open Targets"
+    ],
+    "retrieved_at": "2026-11-29T04:47:13Z",
+    "versions": {
+      "llm": "openai/gpt-oss-120b",
+      "chembl": "ChEMBL_37"
+    }
+  },
+  "warnings": [
+    "Europe PMC: GET https://www.ebi.ac.uk/europepmc/webservices/rest/search failed after retries (HTTP 503)"
+  ]
+}

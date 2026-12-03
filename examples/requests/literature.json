@@ -1,0 +1,12 @@
+{
+  "agent": "literature",
+  "target": "EGFR",
+  "gene": "EGFR",
+  "disease": "non-small cell lung cancer",
+  "objective": "Find evidence about EGFR inhibitors in non-small cell lung cancer",
+  "options": {
+    "sources": ["pubmed", "europepmc"],
+    "max_papers": 8,
+    "fast": true
+  }
+}

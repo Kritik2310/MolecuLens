@@ -1,0 +1,1294 @@
+{
+  "chembl": {
+    "skipped": true
+  },
+  "papers": [
+    {
+      "paper_id": "PMID:43105560",
+      "pmid": "43105560",
+      "doi": "10.1016/j.ekir.2026.107152",
+      "title": "Armanni-Ebstein Lesions Associated With Sodium-Glucose Cotransporter 2 Inhibitor Therapy.",
+      "abstract": "Armanni-Ebstein lesions (AELs) are glycogen-rich vacuolar alterations in renal tubular epithelial cells, traditionally considered a morphologic manifestation of poorly controlled diabetes mellitus (DM). Their prevalence and clinicopathologic features in patients receiving sodium-glucose cotransporter 2 inhibitors (SGLT2is) remain unclear. We aimed to determine the prevalence and extent of AELs in SGLT2i users and identify their tubular segmental origin. In this multicenter cross-sectional study, adult kidney biopsy specimens obtained between 2019 and 2025 were analyzed. AEL prevalence was compared between SGLT2i users and propensity score-matched nonusers. Tubular localization was assessed by immunohistochemistry, and lesion extent was evaluated. Among 42 SGLT2i users, AELs were identified in 34 (81.0%), including 12 without DM. After propensity score matching, AEL prevalence was markedly higher in SGLT2i users (n = 33) than in nonusers (n = 65; 81.8% vs. 4.6%; odds ratio [OR], 93.0; 95% confidence interval, 21.6-400.0). AEL-positive patients had smaller body surface area and higher glycated hemoglobin (HbA1c) levels, whereas AEL prevalence was not associated with DM status. Immunohistochemistry demonstrated predominant localization of AELs to proximal tubular segment 3. The percentage of AEL-positive segment 3 profiles correlated modestly with the estimated glomerular filtration rate (eGFR). AELs are highly prevalent in SGLT2i users, irrespective of their DM status. They predominantly localize to proximal tubular segment 3 and are strongly associated with SGLT2i use rather than hyperglycemia alone. These findings suggest that increased glucose delivery to downstream proximal tubules contributes to AEL formation and represents a characteristic histopathologic feature of SGLT2i therapy.",
+      "year": 2027,
+      "source": "pubmed",
+      "sources": [
+        "pubmed"
+      ]
+    },
+    {
+      "paper_id": "PMID:43104303",
+      "pmid": "43104303",
+      "doi": "10.1186/s12880-026-02748-8",
+      "title": "Predicting acquired T790M mutations in non-small cell lung cancer after EGFR-TKI therapy: integration of delta-radiomics and clinical characteristics with SHAP interpretation.",
+      "abstract": "The aim of this study was to evaluate the value of combining delta-radiomics and clinical characteristics in predicting the risk of EGFR T790M resistance mutation in patients with non-small cell lung cancer (NSCLC) prior to first-line treatment with epidermal growth factor receptor (EGFR) tyrosine kinase inhibitors (EGFR-TKIs). This retrospective study included non-small cell lung cancer (NSCLC) patients whose disease progressed after first-line treatment with an EGFR tyrosine kinase inhibitor (TKI) between January 2013 and September 2019. The patients were randomly assigned to the training and test cohorts. Four predictive models for the acquisition of the T790M mutation were developed on the basis of clinical characteristics, non-contrast-enhanced computed tomography (NECT) radiomics features, delta-radiomics features, and a combination of clinical and delta-radiomics features. The optimal model was selected using the area under the receiver operating characteristic curve (AUC) and decision curve analysis (DCA). Additionally, the Shapley additive explanations (SHAP) interpretability framework was applied to visualize and interpret the model's decision-making process. A total of 285 patients were included in this study (213 in the training set and 72 in the test set). In the test set, the AUCs for the clinical model, NECT radiomics model, delta-radiomics model, and combined model were 0.70, 0.63, 0.75, and 0.82, respectively. The corresponding accuracies were 66.7%, 57.0%, 72.2%, and 79.2%, respectively. The SHAP tool identified 10 significant features, including 2 clinical features and 8 radiomic features. A delta-radiomics-based model combined with clinical features showed potential for predicting acquired T790M mutation status and provided preliminary interpretability, further prospective multicentre validation is needed before clinical application.",
+      "year": 2026,
+      "source": "pubmed",
+      "sources": [
+        "pubmed"
+      ]
+    },
+    {
+      "paper_id": "PMID:43103700",
+      "pmid": "43103700",
+      "doi": "10.1016/j.prro.2026.11.018",
+      "title": "Multidisciplinary Approach to the Management of Technically Resectable/Medically Operable Stage III Non-Small Cell Lung Cancer - Part 1 Upfront Management: Executive Summary.",
+      "abstract": "With recent practice-changing neoadjuvant, adjuvant, and perioperative phase III clinical trials supporting new multimodality standards of care for the management of stage III non-small cell lung cancer (NSCLC) patients, parsing out the role and sequencing of systemic therapy, surgery, and/or radiation therapy is more critical. We developed expert multidisciplinary consensus guidelines on the therapeutic management of technically resectable and medically operable locally advanced (stage III) patients with NSCLC. Case variants regarding technically resectable and medically operable patients with stage III NSCLC were developed by the 18-member multidisciplinary American Radium Society (ARS) Thoracic Appropriate Use Criteria (AUC) expert panel. A comprehensive review of the English medical literature was performed through April 2025 to inform consensus guidelines. Modified Delphi methodology was used by the panel to evaluate the variants and procedures, with \u22643 rating points from median defining agreement/consensus. The Thoracic ARS AUC Panel identified 62 relevant references and obtained consensus for all variants. Neoadjuvant chemo-immunotherapy then surgery then adjuvant immunotherapy versus definitive chemoradiotherapy then consolidative immunotherapy were the most consistently recommended choices among various clinical scenarios. PD-L1 score, higher burden of N2 disease, elderly age with medical comorbidities, and targetable EGFR mutations influenced key components of the recommendations. Patients undergoing neoadjuvant chemo-immunotherapy but unable to undergo surgery were recommended definitive chemoradiotherapy then immunotherapy if feasible, with target field delineation recommendations described. The ARS Thoracic AUC panel has developed timely multidisciplinary consensus guidelines for various presentations of stage III NSCLC that are technically resectable and operable.",
+      "year": 2026,
+      "source": "pubmed",
+      "sources": [
+        "pubmed"
+      ]
+    },
+    {
+      "paper_id": "PMID:43102678",
+      "pmid": "43102678",
+      "doi": "10.1007/s12032-026-03518-w",
+      "title": "Citrus phytochemicals in lung cancer prevention and therapy: mechanistic insights and translational perspectives.",
+      "abstract": "Lung cancer still remains the world's top cause of cancer-related deaths, and the need for safe, multi-targeted preventative and complementary methods is highlighted by the limitation of current treatments, including toxicity, resistance, and late detection. Citrus plant-derived phytochemicals have gained attention because of their exceptional safety profiles, biological activity, and chemical diversity. The beneficial effects of citrus phytochemicals in the prevention and treatment of lung cancer are supported by molecular, preclinical, and translational data rigorously evaluated in this review. In non-small cell lung cancer models, particularly in A549 and H1299 cells, citrus flavonoids such as hesperidin, naringenin, naringin, and nobiletin exhibit dose-dependent cytotoxicity with IC50 values of around 25-50 \u00b5M. Their anticancer effects are achieved by cell-cycle arrest, activation of mitochondrial apoptosis, and suppression of EGFR, PI3K/AKT, MAPK/ERK, and JAK2/STAT3 signaling. Citrus phytochemicals affect angiogenesis, the epithelial-mesenchymal transition, cancer stemness, lipid metabolism, and epigenetic regulators such as HDACs, DNMTs, and oncogenic microRNAs in addition to rendering cytotoxicity. Their translational value is further supported by epidemiological studies that show an approximately 9% lower risk of lung cancer with a citrus-rich diet. The promise of citrus phytochemicals as integrative agents in lung cancer prevention and therapy is strengthened by developments in structure optimization and pulmonary-targeted delivery methods.",
+      "year": 2026,
+      "source": "pubmed",
+      "sources": [
+        "pubmed"
+      ]
+    },
+    {
+      "paper_id": "PMID:43100864",
+      "pmid": "43100864",
+      "doi": "10.3389/fmed.2026.1982251",
+      "title": "Small-cell lung cancer transformation approximately four years after surgery and adjuvant therapy for EGFR-mutant lung adenocarcinoma: a case report.",
+      "abstract": "Transformation of epidermal growth factor receptor (EGFR)-mutant non-small cell lung cancer (NSCLC) to small-cell lung cancer (SCLC) is a recognized mechanism of acquired resistance to EGFR tyrosine kinase inhibitors (EGFR-TKIs) and is associated with poor clinical outcomes. The optimal treatment strategy for transformed SCLC remains uncertain. We report a case of EGFR exon 21 mutant lung adenocarcinoma in a 48-year-old woman who developed SCLC transformation approximately 4 years after surgery and postoperative adjuvant therapy. Following the identification of SCLC, the patient received multiple treatment regimens, including platinum-etoposide chemotherapy, osimertinib, and local radiotherapy. A subsequent biopsy in 2019 again demonstrated small cell carcinoma. Peripheral blood molecular testing identified EGFR L858R, TP53 p.C242F, and RB1 c.607 + 1G > A-alterations. The patient died of respiratory failure in January 2020, approximately 6 years after the initial diagnosis and 20 months after the identification of SCLC transformation. This case illustrates the clinical challenges of SCLC transformation in EGFR-mutant lung adenocarcinoma after a prolonged postoperative interval. The longitudinal treatment course and molecular findings provide additional clinical observations relevant to the management of transformed SCLC, although the contribution of individual treatments cannot be determined from a single case.",
+      "year": 2026,
+      "source": "pubmed",
+      "sources": [
+        "pubmed"
+      ]
+    },
+    {
+      "paper_id": "PMID:43099760",
+      "pmid": "43099760",
+      "doi": "10.1186/s40364-026-01024-9",
+      "title": "Trop-2 expression patterns and clinical applications in patients with cancer: Is it another pan-cancer target?",
+      "abstract": "Trophoblast cell-surface antigen-2 (Trop-2) is a transmembrane glycoprotein widely overexpressed in epithelial cancers and implicated in tumor growth, survival, invasion, and metastasis. Trop-2 acts as a calcium signal transducer, promoting cancer cell proliferation, migration, and survival through pathways such as PI3K/AKT and MAPK. Its differential expression in tumor and normal tissues has enabled the development of Trop-2-directed antibody-drug conjugates (ADCs). To date, sacituzumab govitecan-which delivers the topoisomerase I inhibitor SN-38 (active irinotecan metabolite)-has received regulatory approval for advanced breast cancer. Datopotamab deruxtecan-which carries a potent topoisomerase I inhibitor (deruxtecan)-has more recently also gained approval in select settings of refractory breast cancer and epidermal growth factor receptor (EGFR)-mutated non-small cell lung cancer. Regulatory approval of these ADCs has relied on proof of efficacy in refractory disease, durability of response, and a manageable safety profile, including characterization of class-specific toxicities such as neutropenia, diarrhea, stomatitis, and interstitial lung disease. Notably, current approvals do not require Trop-2 biomarker selection; enrollment in pivotal trials was largely unselected, reflecting the high prevalence of Trop-2 expression across tumor types. However, variability in expression and emerging resistance mechanisms highlight the need for refined patient stratification. Ongoing studies are evaluating next-generation Trop-2 ADCs, other ways of targeting Trop-2, the role of biomarkers, and combination strategies. The role of Trop-2-targeted therapies as a pan-cancer approach needs to be further evaluated.",
+      "year": 2026,
+      "source": "pubmed",
+      "sources": [
+        "pubmed"
+      ]
+    },
+    {
+      "paper_id": "PMID:43105511",
+      "pmid": "43105511",
+      "doi": "10.3389/fcvm.2026.1942101",
+      "title": "Molecular mechanisms and risk stratification of malignant ventricular arrhythmias in dilated cardiomyopathy: a comprehensive review.",
+      "abstract": "Sudden cardiac death (SCD) from malignant ventricular arrhythmias (VA) remains a major unresolved challenge in dilated cardiomyopathy (DCM). The traditional left ventricular ejection fraction (LVEF)-based strategy misses a substantial proportion of at-risk patients, yet no universally accepted alternative has been established. This review aims to synthesize current evidence on the molecular mechanisms of VA in DCM and to evaluate the utility of emerging multidimensional risk stratification tools-incorporating cardiac magnetic resonance (CMR), genetic testing, and clinical parameters-in refining SCD prediction and guiding implantable cardioverter-defibrillator (ICD) decisions. We searched PubMed/MEDLINE, Embase, Web of Science, and the Cochrane Library from January 2000 to May 2026 using combinations of terms including \"dilated cardiomyopathy,\" \"ventricular arrhythmia,\" \"sudden cardiac death,\" \"calcium handling,\" \"RyR2,\" \"SERCA2a,\" \"LMNA,\" \"FLNC,\" \"RBM20,\" \"cardiac magnetic resonance,\" \"late gadolinium enhancement,\" and \"risk stratification.\" We focused on calcium handling remodeling, genotype-specific arrhythmic susceptibility, and myocardial fibrosis as the structural substrate for VA, and critically appraised the evidence for CMR-based quantification and genotype-guided risk assessment. Calcium dysregulation (RyR2-mediated sarcoplasmic reticulum Ca2+ leak, SERCA2a dysfunction, and L-type calcium channel overactivation) is a core arrhythmic driver in DCM. Genotypes including LMNA, FLNC, RBM20, and desmosomal variants carry high VA risk independent of LVEF. Late gadolinium enhancement (LGE) on CMR-particularly \u22657.2% of left ventricular mass-substantially improves SCD prediction over LVEF alone. A stepwise CMR-based risk model and a bedside clinical prediction tool (incorporating age, LVEF, glucose, potassium, and eGFR) are now available for practical risk stratification. A multidimensional approach integrating CMR quantification, genotype, and clinical parameters offers superior SCD risk stratification compared with LVEF alone. This framework can inform ICD decision-making and represents a practical path toward precision management of VA in DCM.",
+      "year": 2026,
+      "source": "pubmed",
+      "sources": [
+        "pubmed"
+      ]
+    },
+    {
+      "paper_id": "PMID:43105225",
+      "pmid": "43105225",
+      "doi": "10.3389/fcell.2026.1965968",
+      "title": "Acetyl tributyl citrate promotes osteosarcoma progression via EGFR/AKT signaling: an integrated network toxicology and experimental study.",
+      "abstract": "Acetyl tributyl citrate (ATBC), a widely used plasticizer, has raised health concerns, yet its role in osteosarcoma (OS) remains unclear. This study aimed to investigate whether ATBC promotes OS progression and to explore the underlying molecular mechanisms. An integrated approach combining network toxicology, molecular dynamics simulations, and functional experiments was used. Database mining and protein-protein interaction network analysis were performed to identify and prioritize candidate targets. Functional assays and epidermal growth factor receptor (EGFR) knockdown were used to assess ATBC-induced cellular phenotypes and associated signaling changes. Immune infiltration analysis was performed using OS transcriptomic datasets. A total of 226 overlapping targets between ATBC and OS were identified, with EGFR emerging as the topological hub. Molecular dynamics simulations suggested a stable predicted binding mode between ATBC and EGFR. ATBC promoted OS cell proliferation, migration, and invasion under the experimental conditions, accompanied by increased EGFR expression and AKT phosphorylation. EGFR knockdown attenuated the ATBC-induced cellular phenotypes. Immune infiltration analysis revealed exploratory associations between EGFR-co-expressed genes and distinct immune cell populations. These findings suggest that EGFR contributes to the pro-tumorigenic effects of ATBC in OS cells and indicate a potential link between EGFR-related networks and immune microenvironment remodeling. Further studies are warranted to clarify the underlying mechanisms and toxicological relevance of these observations.",
+      "year": 2026,
+      "source": "pubmed",
+      "sources": [
+        "pubmed"
+      ]
+    }
+  ],
+  "claims": [
+    {
+      "paper_id": "PMID:43105560",
+      "sources": [
+        "pubmed"
+      ],
+      "type": "target_disease_link",
+      "text": "Armanni-Ebstein lesions (AELs) are glycogen-rich vacuolar alterations in renal tubular epithelial cells, traditionally considered a morphologic manifestation of poorly controlled diabetes mellitus (DM).",
+      "entities": [
+        "Armanni-Ebstein lesions",
+        "diabetes mellitus",
+        "renal tubular epithelial cells"
+      ],
+      "quote": "Armanni-Ebstein lesions (AELs) are glycogen-rich vacuolar alterations in renal tubular epithelial cells, traditionally considered a morphologic manifestation of poorly controlled diabetes mellitus (DM).",
+      "claim_id": "c-001",
+      "verification_status": "supported",
+      "verification_reason": "Exact statement appears in abstract."
+    },
+    {
+      "paper_id": "PMID:43105560",
+      "sources": [
+        "pubmed"
+      ],
+      "type": "limitation",
+      "text": "Their prevalence and clinicopathologic features in patients receiving sodium-glucose cotransporter 2 inhibitors (SGLT2is) remain unclear.",
+      "entities": [
+        "prevalence",
+        "clinicopathologic features",
+        "SGLT2 inhibitors"
+      ],
+      "quote": "Their prevalence and clinicopathologic features in patients receiving sodium-glucose cotransporter 2 inhibitors (SGLT2is) remain unclear.",
+      "claim_id": "c-002",
+      "verification_status": "supported",
+      "verification_reason": "Exact statement appears in abstract."
+    },
+    {
+      "paper_id": "PMID:43105560",
+      "sources": [
+        "pubmed"
+      ],
+      "type": "method",
+      "text": "In this multicenter cross-sectional study, adult kidney biopsy specimens obtained between 2019 and 2025 were analyzed.",
+      "entities": [
+        "multicenter cross-sectional study",
+        "kidney biopsy specimens"
+      ],
+      "quote": "In this multicenter cross-sectional study, adult kidney biopsy specimens obtained between 2019 and 2025 were analyzed.",
+      "claim_id": "c-003",
+      "verification_status": "supported",
+      "verification_reason": "Exact statement appears in abstract."
+    },
+    {
+      "paper_id": "PMID:43105560",
+      "sources": [
+        "pubmed"
+      ],
+      "type": "method",
+      "text": "AEL prevalence was compared between SGLT2i users and propensity score-matched nonusers.",
+      "entities": [
+        "AEL prevalence",
+        "SGLT2i users",
+        "propensity score-matched nonusers"
+      ],
+      "quote": "AEL prevalence was compared between SGLT2i users and propensity score-matched nonusers.",
+      "claim_id": "c-004",
+      "verification_status": "supported",
+      "verification_reason": "Exact statement appears in abstract."
+    },
+    {
+      "paper_id": "PMID:43105560",
+      "sources": [
+        "pubmed"
+      ],
+      "type": "method",
+      "text": "Tubular localization was assessed by immunohistochemistry, and lesion extent was evaluated.",
+      "entities": [
+        "tubular localization",
+        "immunohistochemistry",
+        "lesion extent"
+      ],
+      "quote": "Tubular localization was assessed by immunohistochemistry, and lesion extent was evaluated.",
+      "claim_id": "c-005",
+      "verification_status": "supported",
+      "verification_reason": "Exact statement appears in abstract."
+    },
+    {
+      "paper_id": "PMID:43105560",
+      "sources": [
+        "pubmed"
+      ],
+      "type": "target_disease_link",
+      "text": "Among 42 SGLT2i users, AELs were identified in 34 (81.0%), including 12 without DM.",
+      "entities": [
+        "SGLT2i users",
+        "Armanni-Ebstein lesions",
+        "diabetes mellitus"
+      ],
+      "quote": "Among 42 SGLT2i users, AELs were identified in 34 (81.0%), including 12 without DM.",
+      "claim_id": "c-006",
+      "verification_status": "supported",
+      "verification_reason": "Exact statement appears in abstract."
+    },
+    {
+      "paper_id": "PMID:43105560",
+      "sources": [
+        "pubmed"
+      ],
+      "type": "target_disease_link",
+      "text": "After propensity score matching, AEL prevalence was markedly higher in SGLT2i users (n = 33) than in nonusers (n = 65; 81.8% vs. 4.6%; odds ratio [OR], 93.0; 95% confidence interval, 21.6-400.0).",
+      "entities": [
+        "AEL prevalence",
+        "SGLT2i users",
+        "nonusers",
+        "odds ratio"
+      ],
+      "quote": "After propensity score matching, AEL prevalence was markedly higher in SGLT2i users (n = 33) than in nonusers (n = 65; 81.8% vs. 4.6%; odds ratio [OR], 93.0; 95% confidence interval, 21.6-400.0).",
+      "claim_id": "c-007",
+      "verification_status": "supported",
+      "verification_reason": "Exact statement appears in abstract."
+    },
+    {
+      "paper_id": "PMID:43105560",
+      "sources": [
+        "pubmed"
+      ],
+      "type": "target_disease_link",
+      "text": "AEL-positive patients had smaller body surface area and higher glycated hemoglobin (HbA1c) levels, whereas AEL prevalence was not associated with DM status.",
+      "entities": [
+        "AEL-positive patients",
+        "body surface area",
+        "glycated hemoglobin",
+        "HbA1c",
+        "DM status"
+      ],
+      "quote": "AEL-positive patients had smaller body surface area and higher glycated hemoglobin (HbA1c) levels, whereas AEL prevalence was not associated with DM status.",
+      "claim_id": "c-008",
+      "verification_status": "supported",
+      "verification_reason": "Exact statement appears in abstract."
+    },
+    {
+      "paper_id": "PMID:43105560",
+      "sources": [
+        "pubmed"
+      ],
+      "type": "mechanism",
+      "text": "Immunohistochemistry demonstrated predominant localization of AELs to proximal tubular segment 3.",
+      "entities": [
+        "Armanni-Ebstein lesions",
+        "proximal tubular segment 3",
+        "immunohistochemistry"
+      ],
+      "quote": "Immunohistochemistry demonstrated predominant localization of AELs to proximal tubular segment 3.",
+      "claim_id": "c-009",
+      "verification_status": "supported",
+      "verification_reason": "Exact statement appears in abstract."
+    },
+    {
+      "paper_id": "PMID:43105560",
+      "sources": [
+        "pubmed"
+      ],
+      "type": "mechanism",
+      "text": "The percentage of AEL-positive segment 3 profiles correlated modestly with the estimated glomerular filtration rate (eGFR).",
+      "entities": [
+        "AEL-positive segment 3 profiles",
+        "estimated glomerular filtration rate",
+        "eGFR"
+      ],
+      "quote": "The percentage of AEL-positive segment 3 profiles correlated modestly with the estimated glomerular filtration rate (eGFR).",
+      "claim_id": "c-010",
+      "verification_status": "supported",
+      "verification_reason": "Exact statement appears in abstract."
+    },
+    {
+      "paper_id": "PMID:43105560",
+      "sources": [
+        "pubmed"
+      ],
+      "type": "target_disease_link",
+      "text": "AELs are highly prevalent in SGLT2i users, irrespective of their DM status.",
+      "entities": [
+        "Armanni-Ebstein lesions",
+        "SGLT2i users",
+        "DM status"
+      ],
+      "quote": "AELs are highly prevalent in SGLT2i users, irrespective of their DM status.",
+      "claim_id": "c-011",
+      "verification_status": "supported",
+      "verification_reason": "Exact statement appears in abstract."
+    },
+    {
+      "paper_id": "PMID:43105560",
+      "sources": [
+        "pubmed"
+      ],
+      "type": "target_disease_link",
+      "text": "They predominantly localize to proximal tubular segment 3 and are strongly associated with SGLT2i use rather than hyperglycemia alone.",
+      "entities": [
+        "proximal tubular segment 3",
+        "SGLT2i use",
+        "hyperglycemia"
+      ],
+      "quote": "They predominantly localize to proximal tubular segment 3 and are strongly associated with SGLT2i use rather than hyperglycemia alone.",
+      "claim_id": "c-012",
+      "verification_status": "supported",
+      "verification_reason": "Exact statement appears in abstract."
+    },
+    {
+      "paper_id": "PMID:43105560",
+      "sources": [
+        "pubmed"
+      ],
+      "type": "mechanism",
+      "text": "These findings suggest that increased glucose delivery to downstream proximal tubules contributes to AEL formation and represents a characteristic histopathologic feature of SGLT2i therapy.",
+      "entities": [
+        "glucose delivery",
+        "proximal tubules",
+        "AEL formation",
+        "SGLT2i therapy"
+      ],
+      "quote": "These findings suggest that increased glucose delivery to downstream proximal tubules contributes to AEL formation and represents a characteristic histopathologic feature of SGLT2i therapy.",
+      "claim_id": "c-013",
+      "verification_status": "supported",
+      "verification_reason": "Exact statement appears in abstract."
+    },
+    {
+      "paper_id": "PMID:43104303",
+      "sources": [
+        "pubmed"
+      ],
+      "type": "method",
+      "text": "The aim of this study was to evaluate the value of combining delta\u2011radiomics and clinical characteristics in predicting the risk of EGFR T790M resistance mutation in patients with non\u2011small cell lung cancer (NSCLC) prior to first\u2011line treatment with epidermal growth factor receptor (EGFR) tyrosine kinase inhibitors (EGFR\u2011TKIs).",
+      "entities": [
+        "delta\u2011radiomics",
+        "clinical characteristics",
+        "EGFR T790M resistance mutation",
+        "NSCLC",
+        "EGFR\u2011TKIs"
+      ],
+      "quote": "The aim of this study was to evaluate the value of combining delta-radiomics and clinical characteristics in predicting the risk of EGFR T790M resistance mutation in patients with non-small cell lung cancer (NSCLC) prior to first-line treatment with epidermal growth factor receptor (EGFR) tyrosine kinase inhibitors (EGFR-TKIs).",
+      "claim_id": "c-014",
+      "verification_status": "supported",
+      "verification_reason": "Exact aim statement matches abstract"
+    },
+    {
+      "paper_id": "PMID:43104303",
+      "sources": [
+        "pubmed"
+      ],
+      "type": "method",
+      "text": "This retrospective study included non\u2011small cell lung cancer (NSCLC) patients whose disease progressed after first\u2011line treatment with an EGFR tyrosine kinase inhibitor (TKI) between January 2013 and September 2019.",
+      "entities": [
+        "retrospective study",
+        "NSCLC patients",
+        "EGFR tyrosine kinase inhibitor",
+        "January 2013",
+        "September 2019"
+      ],
+      "quote": "This retrospective study included non-small cell lung cancer (NSCLC) patients whose disease progressed after first-line treatment with an EGFR tyrosine kinase inhibitor (TKI) between January 2013 and September 2019.",
+      "claim_id": "c-015",
+      "verification_status": "supported",
+      "verification_reason": "Retrospective inclusion criteria and dates match abstract"
+    },
+    {
+      "paper_id": "PMID:43104303",
+      "sources": [
+        "pubmed"
+      ],
+      "type": "method",
+      "text": "The patients were randomly assigned to the training and test cohorts.",
+      "entities": [
+        "patients",
+        "training cohort",
+        "test cohort"
+      ],
+      "quote": "The patients were randomly assigned to the training and test cohorts.",
+      "claim_id": "c-016",
+      "verification_status": "supported",
+      "verification_reason": "Random assignment to training and test cohorts stated in abstract"
+    },
+    {
+      "paper_id": "PMID:43104303",
+      "sources": [
+        "pubmed"
+      ],
+      "type": "method",
+      "text": "Four predictive models for the acquisition of the T790M mutation were developed on the basis of clinical characteristics, non\u2011contrast\u2011enhanced computed tomography (NECT) radiomics features, delta\u2011radiomics features, and a combination of clinical and delta\u2011radiomics features.",
+      "entities": [
+        "predictive models",
+        "T790M mutation",
+        "clinical characteristics",
+        "NECT radiomics features",
+        "delta\u2011radiomics features"
+      ],
+      "quote": "Four predictive models for the acquisition of the T790M mutation were developed on the basis of clinical characteristics, non-contrast-enhanced computed tomography (NECT) radiomics features, delta-radiomics features, and a combination of clinical and delta-radiomics features.",
+      "claim_id": "c-017",
+      "verification_status": "supported",
+      "verification_reason": "Four predictive models described exactly in abstract"
+    },
+    {
+      "paper_id": "PMID:43104303",
+      "sources": [
+        "pubmed"
+      ],
+      "type": "method",
+      "text": "The optimal model was selected using the area under the receiver operating characteristic curve (AUC) and decision curve analysis (DCA).",
+      "entities": [
+        "optimal model",
+        "AUC",
+        "decision curve analysis",
+        "DCA"
+      ],
+      "quote": "The optimal model was selected using the area under the receiver operating characteristic curve (AUC) and decision curve analysis (DCA).",
+      "claim_id": "c-018",
+      "verification_status": "supported",
+      "verification_reason": "Model selection criteria (AUC and DCA) given in abstract"
+    },
+    {
+      "paper_id": "PMID:43104303",
+      "sources": [
+        "pubmed"
+      ],
+      "type": "method",
+      "text": "The Shapley additive explanations (SHAP) interpretability framework was applied to visualize and interpret the model's decision\u2011making process.",
+      "entities": [
+        "SHAP",
+        "interpretability framework",
+        "model decision\u2011making process"
+      ],
+      "quote": "Additionally, the Shapley additive explanations (SHAP) interpretability framework was applied to visualize and interpret the model's decision-making process.",
+      "claim_id": "c-019",
+      "verification_status": "supported",
+      "verification_reason": "Use of SHAP framework for visualization and interpretation confirmed in abstract"
+    },
+    {
+      "paper_id": "PMID:43104303",
+      "sources": [
+        "pubmed"
+      ],
+      "type": "method",
+      "text": "A total of 285 patients were included in this study (213 in the training set and 72 in the test set).",
+      "entities": [
+        "285 patients",
+        "training set",
+        "test set"
+      ],
+      "quote": "A total of 285 patients were included in this study (213 in the training set and 72 in the test set).",
+      "claim_id": "c-020",
+      "verification_status": "supported",
+      "verification_reason": "Patient count and split (285 total, 213 training, 72 test) provided in abstract"
+    },
+    {
+      "paper_id": "PMID:43104303",
+      "sources": [
+        "pubmed"
+      ],
+      "type": "method",
+      "text": "In the test set, the AUCs for the clinical model, NECT radiomics model, delta\u2011radiomics model, and combined model were 0.70, 0.63, 0.75, and 0.82, respectively.",
+      "entities": [
+        "clinical model",
+        "NECT radiomics model",
+        "delta\u2011radiomics model",
+        "combined model",
+        "AUC"
+      ],
+      "quote": "In the test set, the AUCs for the clinical model, NECT radiomics model, delta-radiomics model, and combined model were 0.70, 0.63, 0.75, and 0.82, respectively.",
+      "claim_id": "c-021",
+      "verification_status": "supported",
+      "verification_reason": "Test\u2011set AUC values for all models listed in abstract"
+    },
+    {
+      "paper_id": "PMID:43104303",
+      "sources": [
+        "pubmed"
+      ],
+      "type": "method",
+      "text": "The corresponding accuracies were 66.7%, 57.0%, 72.2%, and 79.2%, respectively.",
+      "entities": [
+        "accuracy",
+        "clinical model",
+        "NECT radiomics model",
+        "delta\u2011radiomics model",
+        "combined model"
+      ],
+      "quote": "The corresponding accuracies were 66.7%, 57.0%, 72.2%, and 79.2%, respectively.",
+      "claim_id": "c-022",
+      "verification_status": "supported",
+      "verification_reason": "Corresponding accuracies for each model reported in abstract"
+    },
+    {
+      "paper_id": "PMID:43104303",
+      "sources": [
+        "pubmed"
+      ],
+      "type": "method",
+      "text": "The SHAP tool identified 10 significant features, including 2 clinical features and 8 radiomic features.",
+      "entities": [
+        "SHAP tool",
+        "significant features",
+        "clinical features",
+        "radiomic features"
+      ],
+      "quote": "The SHAP tool identified 10 significant features, including 2 clinical features and 8 radiomic features.",
+      "claim_id": "c-023",
+      "verification_status": "supported",
+      "verification_reason": "SHAP identified 10 significant features (2 clinical, 8 radiomic) as per abstract"
+    },
+    {
+      "paper_id": "PMID:43104303",
+      "sources": [
+        "pubmed"
+      ],
+      "type": "limitation",
+      "text": "Further prospective multicentre validation is needed before clinical application.",
+      "entities": [
+        "prospective multicentre validation",
+        "clinical application"
+      ],
+      "quote": "further prospective multicentre validation is needed before clinical application.",
+      "claim_id": "c-024",
+      "verification_status": "supported",
+      "verification_reason": "Need for prospective multicentre validation before clinical use stated in abstract"
+    },
+    {
+      "paper_id": "PMID:43103700",
+      "sources": [
+        "pubmed"
+      ],
+      "type": "method",
+      "text": "Modified Delphi methodology was used by the panel to evaluate the variants and procedures, with \u22643 rating points from median defining agreement/consensus.",
+      "entities": [
+        "Modified Delphi methodology",
+        "panel",
+        "variants",
+        "procedures",
+        "agreement",
+        "consensus"
+      ],
+      "quote": "Modified Delphi methodology was used by the panel to evaluate the variants and procedures, with \u22643 rating points from median defining agreement/consensus.",
+      "claim_id": "c-025",
+      "verification_status": "supported",
+      "verification_reason": "The abstract explicitly states the use of Modified Delphi methodology with \u22643 rating points from median defining agreement/consensus."
+    },
+    {
+      "paper_id": "PMID:43103700",
+      "sources": [
+        "pubmed"
+      ],
+      "type": "method",
+      "text": "A comprehensive review of the English medical literature was performed through April 2025 to inform consensus guidelines.",
+      "entities": [
+        "comprehensive review",
+        "English medical literature",
+        "April 2025",
+        "consensus guidelines"
+      ],
+      "quote": "A comprehensive review of the English medical literature was performed through April 2025 to inform consensus guidelines.",
+      "claim_id": "c-026",
+      "verification_status": "supported",
+      "verification_reason": "The abstract directly mentions a comprehensive review of English medical literature through April 2025 to inform the guidelines."
+    },
+    {
+      "paper_id": "PMID:43103700",
+      "sources": [
+        "pubmed"
+      ],
+      "type": "method",
+      "text": "The Thoracic ARS AUC Panel identified 62 relevant references and obtained consensus for all variants.",
+      "entities": [
+        "Thoracic ARS AUC Panel",
+        "62 references",
+        "consensus",
+        "variants"
+      ],
+      "quote": "The Thoracic ARS AUC Panel identified 62 relevant references and obtained consensus for all variants.",
+      "claim_id": "c-027",
+      "verification_status": "supported",
+      "verification_reason": "The abstract confirms the panel identified 62 references and achieved consensus for all variants."
+    },
+    {
+      "paper_id": "PMID:43103700",
+      "sources": [
+        "pubmed"
+      ],
+      "type": "method",
+      "text": "Neoadjuvant chemo-immunotherapy then surgery then adjuvant immunotherapy versus definitive chemoradiotherapy then consolidative immunotherapy were the most consistently recommended choices among various clinical scenarios.",
+      "entities": [
+        "neoadjuvant chemo-immunotherapy",
+        "surgery",
+        "adjuvant immunotherapy",
+        "definitive chemoradiotherapy",
+        "consolidative immunotherapy",
+        "clinical scenarios"
+      ],
+      "quote": "Neoadjuvant chemo-immunotherapy then surgery then adjuvant immunotherapy versus definitive chemoradiotherapy then consolidative immunotherapy were the most consistently recommended choices among various clinical scenarios.",
+      "claim_id": "c-028",
+      "verification_status": "supported",
+      "verification_reason": "The abstract states that neoadjuvant chemo\u2011immunotherapy followed by surgery and adjuvant immunotherapy versus definitive chemoradiotherapy and consolidative immunotherapy were the most consistently recommended choices."
+    },
+    {
+      "paper_id": "PMID:43103700",
+      "sources": [
+        "pubmed"
+      ],
+      "type": "limitation",
+      "text": "PD-L1 score, higher burden of N2 disease, elderly age with medical comorbidities, and targetable EGFR mutations influenced key components of the recommendations.",
+      "entities": [
+        "PD-L1 score",
+        "N2 disease burden",
+        "elderly age",
+        "medical comorbidities",
+        "targetable EGFR mutations"
+      ],
+      "quote": "PD-L1 score, higher burden of N2 disease, elderly age with medical comorbidities, and targetable EGFR mutations influenced key components of the recommendations.",
+      "claim_id": "c-029",
+      "verification_status": "supported",
+      "verification_reason": "The abstract lists PD\u2011L1 score, higher N2 burden, elderly age with comorbidities, and targetable EGFR mutations as influencing key recommendation components."
+    },
+    {
+      "paper_id": "PMID:43103700",
+      "sources": [
+        "pubmed"
+      ],
+      "type": "method",
+      "text": "Patients undergoing neoadjuvant chemo-immunotherapy but unable to undergo surgery were recommended definitive chemoradiotherapy then immunotherapy if feasible, with target field delineation recommendations described.",
+      "entities": [
+        "neoadjuvant chemo-immunotherapy",
+        "surgery",
+        "definitive chemoradiotherapy",
+        "immunotherapy",
+        "target field delineation"
+      ],
+      "quote": "Patients undergoing neoadjuvant chemo-immunotherapy but unable to undergo surgery were recommended definitive chemoradiotherapy then immunotherapy if feasible, with target field delineation recommendations described.",
+      "claim_id": "c-030",
+      "verification_status": "supported",
+      "verification_reason": "The abstract specifies that patients unable to undergo surgery after neoadjuvant chemo\u2011immunotherapy were recommended definitive chemoradiotherapy then immunotherapy, with field delineation guidance."
+    },
+    {
+      "paper_id": "PMID:43103700",
+      "sources": [
+        "pubmed"
+      ],
+      "type": "method",
+      "text": "Case variants regarding technically resectable and medically operable patients with stage III NSCLC were developed by the 18-member multidisciplinary American Radium Society (ARS) Thoracic Appropriate Use Criteria (AUC) expert panel.",
+      "entities": [
+        "case variants",
+        "technically resectable",
+        "medically operable",
+        "stage III NSCLC",
+        "18-member multidisciplinary American Radium Society (ARS) Thoracic Appropriate Use Criteria (AUC) expert panel"
+      ],
+      "quote": "Case variants regarding technically resectable and medically operable patients with stage III NSCLC were developed by the 18-member multidisciplinary American Radium Society (ARS) Thoracic Appropriate Use Criteria (AUC) expert panel.",
+      "claim_id": "c-031",
+      "verification_status": "supported",
+      "verification_reason": "The abstract notes that case variants were developed by the 18\u2011member multidisciplinary ARS Thoracic AUC expert panel."
+    },
+    {
+      "paper_id": "PMID:43102678",
+      "sources": [
+        "pubmed"
+      ],
+      "type": "limitation",
+      "text": "Current lung cancer treatments are limited by toxicity, resistance, and late detection.",
+      "entities": [
+        "current treatments",
+        "toxicity",
+        "resistance",
+        "late detection"
+      ],
+      "quote": "Lung cancer still remains the world's top cause of cancer-related deaths, and the need for safe, multi-targeted preventative and complementary methods is highlighted by the limitation of current treatments, including toxicity, resistance, and late detection.",
+      "claim_id": "c-032",
+      "verification_status": "supported",
+      "verification_reason": "Abstract states current treatments are limited by toxicity, resistance, and late detection."
+    },
+    {
+      "paper_id": "PMID:43102678",
+      "sources": [
+        "pubmed"
+      ],
+      "type": "molecule_activity",
+      "text": "Citrus plant-derived phytochemicals have exceptional safety profiles and biological activity.",
+      "entities": [
+        "citrus phytochemicals",
+        "safety profiles",
+        "biological activity"
+      ],
+      "quote": "Citrus plant-derived phytochemicals have gained attention because of their exceptional safety profiles, biological activity, and chemical diversity.",
+      "claim_id": "c-033",
+      "verification_status": "supported",
+      "verification_reason": "Abstract notes citrus phytochemicals have exceptional safety profiles and biological activity."
+    },
+    {
+      "paper_id": "PMID:43102678",
+      "sources": [
+        "pubmed"
+      ],
+      "type": "molecule_activity",
+      "text": "Citrus flavonoids (hesperidin, naringenin, naringin, nobiletin) show dose\u2011dependent cytotoxicity in A549 and H1299 non\u2011small cell lung cancer cells with IC50 values around 25\u201150\u202f\u00b5M.",
+      "entities": [
+        "hesperidin",
+        "naringenin",
+        "naringin",
+        "nobiletin",
+        "A549 cells",
+        "H1299 cells",
+        "IC50 25\u201150 \u00b5M"
+      ],
+      "quote": "In non-small cell lung cancer models, particularly in A549 and H1299 cells, citrus flavonoids such as hesperidin, naringenin, naringin, and nobiletin exhibit dose-dependent cytotoxicity with IC50 values of around 25-50 \u00b5M.",
+      "claim_id": "c-034",
+      "verification_status": "supported",
+      "verification_reason": "Abstract reports dose\u2011dependent cytotoxicity of the listed flavonoids in A549 and H1299 cells with IC50 ~25\u201150\u202f\u00b5M."
+    },
+    {
+      "paper_id": "PMID:43102678",
+      "sources": [
+        "pubmed"
+      ],
+      "type": "mechanism",
+      "text": "The anticancer effects of citrus flavonoids involve cell\u2011cycle arrest, activation of mitochondrial apoptosis, and suppression of EGFR, PI3K/AKT, MAPK/ERK, and JAK2/STAT3 signaling pathways.",
+      "entities": [
+        "cell-cycle arrest",
+        "mitochondrial apoptosis",
+        "EGFR",
+        "PI3K/AKT",
+        "MAPK/ERK",
+        "JAK2/STAT3"
+      ],
+      "quote": "Their anticancer effects are achieved by cell-cycle arrest, activation of mitochondrial apoptosis, and suppression of EGFR, PI3K/AKT, MAPK/ERK, and JAK2/STAT3 signaling.",
+      "claim_id": "c-035",
+      "verification_status": "supported",
+      "verification_reason": "Abstract describes anticancer effects via cell\u2011cycle arrest, mitochondrial apoptosis, and suppression of EGFR, PI3K/AKT, MAPK/ERK, JAK2/STAT3."
+    },
+    {
+      "paper_id": "PMID:43102678",
+      "sources": [
+        "pubmed"
+      ],
+      "type": "mechanism",
+      "text": "Citrus phytochemicals modulate angiogenesis, epithelial\u2011mesenchymal transition, cancer stemness, lipid metabolism, and epigenetic regulators such as HDACs, DNMTs, and oncogenic microRNAs.",
+      "entities": [
+        "angiogenesis",
+        "epithelial-mesenchymal transition",
+        "cancer stemness",
+        "lipid metabolism",
+        "HDACs",
+        "DNMTs",
+        "oncogenic microRNAs"
+      ],
+      "quote": "Citrus phytochemicals affect angiogenesis, the epithelial-mesenchymal transition, cancer stemness, lipid metabolism, and epigenetic regulators such as HDACs, DNMTs, and oncogenic microRNAs in addition to rendering cytotoxicity.",
+      "claim_id": "c-036",
+      "verification_status": "supported",
+      "verification_reason": "Abstract states citrus phytochemicals affect angiogenesis, EMT, cancer stemness, lipid metabolism, and epigenetic regulators (HDACs, DNMTs, oncogenic microRNAs)."
+    },
+    {
+      "paper_id": "PMID:43102678",
+      "sources": [
+        "pubmed"
+      ],
+      "type": "target_disease_link",
+      "text": "Epidemiological studies associate a citrus\u2011rich diet with an approximately 9% lower risk of lung cancer.",
+      "entities": [
+        "epidemiological studies",
+        "citrus-rich diet",
+        "lung cancer risk"
+      ],
+      "quote": "Their translational value is further supported by epidemiological studies that show an approximately 9% lower risk of lung cancer with a citrus-rich diet.",
+      "claim_id": "c-037",
+      "verification_status": "supported",
+      "verification_reason": "Abstract cites epidemiological studies showing ~9% lower lung cancer risk with a citrus\u2011rich diet."
+    },
+    {
+      "paper_id": "PMID:43102678",
+      "sources": [
+        "pubmed"
+      ],
+      "type": "method",
+      "text": "Advances in structure optimization and pulmonary\u2011targeted delivery methods enhance the translational potential of citrus phytochemicals for lung cancer prevention and therapy.",
+      "entities": [
+        "structure optimization",
+        "pulmonary-targeted delivery methods"
+      ],
+      "quote": "The promise of citrus phytochemicals as integrative agents in lung cancer prevention and therapy is strengthened by developments in structure optimization and pulmonary-targeted delivery methods.",
+      "claim_id": "c-038",
+      "verification_status": "supported",
+      "verification_reason": "Abstract mentions that structure optimization and pulmonary\u2011targeted delivery methods strengthen translational potential."
+    },
+    {
+      "paper_id": "PMID:43100864",
+      "sources": [
+        "pubmed"
+      ],
+      "type": "mechanism",
+      "text": "Transformation of EGFR\u2011mutant NSCLC to SCLC is a recognized mechanism of acquired resistance to EGFR\u2011TKIs and is associated with poor clinical outcomes.",
+      "entities": [
+        "EGFR\u2011mutant NSCLC",
+        "SCLC",
+        "EGFR\u2011TKIs",
+        "acquired resistance",
+        "poor clinical outcomes"
+      ],
+      "quote": "Transformation of epidermal growth factor receptor (EGFR)-mutant non-small cell lung cancer (NSCLC) to small-cell lung cancer (SCLC) is a recognized mechanism of acquired resistance to EGFR tyrosine kinase inhibitors (EGFR-TKIs) and is associated with poor clinical outcomes.",
+      "claim_id": "c-039",
+      "verification_status": "supported",
+      "verification_reason": "The abstract explicitly states that transformation of EGFR\u2011mutant NSCLC to SCLC is a recognized mechanism of acquired resistance to EGFR\u2011TKIs and is associated with poor clinical outcomes."
+    },
+    {
+      "paper_id": "PMID:43100864",
+      "sources": [
+        "pubmed"
+      ],
+      "type": "limitation",
+      "text": "The optimal treatment strategy for transformed SCLC remains uncertain.",
+      "entities": [
+        "transformed SCLC"
+      ],
+      "quote": "The optimal treatment strategy for transformed SCLC remains uncertain.",
+      "claim_id": "c-040",
+      "verification_status": "supported",
+      "verification_reason": "The abstract directly says the optimal treatment strategy for transformed SCLC remains uncertain."
+    },
+    {
+      "paper_id": "PMID:43100864",
+      "sources": [
+        "pubmed"
+      ],
+      "type": "target_disease_link",
+      "text": "An EGFR exon 21 mutant lung adenocarcinoma transformed to SCLC approximately four years after surgery and adjuvant therapy.",
+      "entities": [
+        "EGFR exon 21 mutant lung adenocarcinoma",
+        "SCLC transformation",
+        "surgery",
+        "postoperative adjuvant therapy"
+      ],
+      "quote": "We report a case of EGFR exon 21 mutant lung adenocarcinoma in a 48-year-old woman who developed SCLC transformation approximately 4 years after surgery and postoperative adjuvant therapy.",
+      "claim_id": "c-041",
+      "verification_status": "supported",
+      "verification_reason": "The abstract reports an EGFR exon 21 mutant lung adenocarcinoma that transformed to SCLC approximately four years after surgery and postoperative adjuvant therapy."
+    },
+    {
+      "paper_id": "PMID:43100864",
+      "sources": [
+        "pubmed"
+      ],
+      "type": "method",
+      "text": "The patient was treated with platinum\u2011etoposide chemotherapy, osimertinib, and local radiotherapy after SCLC identification.",
+      "entities": [
+        "platinum\u2011etoposide chemotherapy",
+        "osimertinib",
+        "local radiotherapy"
+      ],
+      "quote": "Following the identification of SCLC, the patient received multiple treatment regimens, including platinum-etoposide chemotherapy, osimertinib, and local radiotherapy.",
+      "claim_id": "c-042",
+      "verification_status": "supported",
+      "verification_reason": "The abstract notes that after SCLC identification the patient received platinum\u2011etoposide chemotherapy, osimertinib, and local radiotherapy."
+    },
+    {
+      "paper_id": "PMID:43100864",
+      "sources": [
+        "pubmed"
+      ],
+      "type": "method",
+      "text": "Peripheral blood molecular testing identified EGFR L858R, TP53 p.C242F, and RB1 c.607+1G>A alterations.",
+      "entities": [
+        "EGFR L858R",
+        "TP53 p.C242F",
+        "RB1 c.607+1G>A"
+      ],
+      "quote": "Peripheral blood molecular testing identified EGFR L858R, TP53 p.C242F, and RB1 c.607 + 1G > A-alterations.",
+      "claim_id": "c-043",
+      "verification_status": "supported",
+      "verification_reason": "The abstract specifies peripheral blood testing identified EGFR L858R, TP53 p.C242F, and RB1 c.607+1G>A alterations."
+    },
+    {
+      "paper_id": "PMID:43100864",
+      "sources": [
+        "pubmed"
+      ],
+      "type": "limitation",
+      "text": "Clinical challenges exist for SCLC transformation in EGFR\u2011mutant lung adenocarcinoma after a prolonged postoperative interval.",
+      "entities": [
+        "SCLC transformation",
+        "EGFR\u2011mutant lung adenocarcinoma",
+        "prolonged postoperative interval"
+      ],
+      "quote": "This case illustrates the clinical challenges of SCLC transformation in EGFR-mutant lung adenocarcinoma after a prolonged postoperative interval.",
+      "claim_id": "c-044",
+      "verification_status": "supported",
+      "verification_reason": "The abstract states the case illustrates clinical challenges of SCLC transformation in EGFR\u2011mutant lung adenocarcinoma after a prolonged postoperative interval."
+    },
+    {
+      "paper_id": "PMID:43100864",
+      "sources": [
+        "pubmed"
+      ],
+      "type": "limitation",
+      "text": "The contribution of individual treatments cannot be determined from a single case.",
+      "entities": [
+        "individual treatments",
+        "single case"
+      ],
+      "quote": "The longitudinal treatment course and molecular findings provide additional clinical observations relevant to the management of transformed SCLC, although the contribution of individual treatments cannot be determined from a single case.",
+      "claim_id": "c-045",
+      "verification_status": "supported",
+      "verification_reason": "The abstract mentions that the contribution of individual treatments cannot be determined from a single case."
+    },
+    {
+      "paper_id": "PMID:43105511",
+      "sources": [
+        "pubmed"
+      ],
+      "type": "target_disease_link",
+      "text": "Sudden cardiac death (SCD) from malignant ventricular arrhythmias (VA) remains a major unresolved challenge in dilated cardiomyopathy (DCM).",
+      "entities": [
+        "Sudden cardiac death",
+        "malignant ventricular arrhythmias",
+        "dilated cardiomyopathy"
+      ],
+      "quote": "Sudden cardiac death (SCD) from malignant ventricular arrhythmias (VA) remains a major unresolved challenge in dilated cardiomyopathy (DCM).",
+      "claim_id": "c-046",
+      "verification_status": "supported",
+      "verification_reason": "Abstract explicitly states the claim."
+    },
+    {
+      "paper_id": "PMID:43105511",
+      "sources": [
+        "pubmed"
+      ],
+      "type": "limitation",
+      "text": "The traditional left ventricular ejection fraction (LVEF)-based strategy misses a substantial proportion of at-risk patients, yet no universally accepted alternative has been established.",
+      "entities": [
+        "left ventricular ejection fraction",
+        "at-risk patients"
+      ],
+      "quote": "The traditional left ventricular ejection fraction (LVEF)-based strategy misses a substantial proportion of at-risk patients, yet no universally accepted alternative has been established.",
+      "claim_id": "c-047",
+      "verification_status": "supported",
+      "verification_reason": "Abstract explicitly states the claim."
+    },
+    {
+      "paper_id": "PMID:43105511",
+      "sources": [
+        "pubmed"
+      ],
+      "type": "mechanism",
+      "text": "Calcium dysregulation (RyR2-mediated sarcoplasmic reticulum Ca2+ leak, SERCA2a dysfunction, and L-type calcium channel overactivation) is a core arrhythmic driver in DCM.",
+      "entities": [
+        "Calcium dysregulation",
+        "RyR2",
+        "SERCA2a",
+        "L-type calcium channel",
+        "dilated cardiomyopathy"
+      ],
+      "quote": "Calcium dysregulation (RyR2-mediated sarcoplasmic reticulum Ca2+ leak, SERCA2a dysfunction, and L-type calcium channel overactivation) is a core arrhythmic driver in DCM.",
+      "claim_id": "c-048",
+      "verification_status": "supported",
+      "verification_reason": "Abstract explicitly states the claim."
+    },
+    {
+      "paper_id": "PMID:43105511",
+      "sources": [
+        "pubmed"
+      ],
+      "type": "target_disease_link",
+      "text": "Genotypes including LMNA, FLNC, RBM20, and desmosomal variants carry high VA risk independent of LVEF.",
+      "entities": [
+        "LMNA",
+        "FLNC",
+        "RBM20",
+        "desmosomal variants",
+        "ventricular arrhythmia",
+        "LVEF"
+      ],
+      "quote": "Genotypes including LMNA, FLNC, RBM20, and desmosomal variants carry high VA risk independent of LVEF.",
+      "claim_id": "c-049",
+      "verification_status": "supported",
+      "verification_reason": "Abstract explicitly states the claim."
+    },
+    {
+      "paper_id": "PMID:43105511",
+      "sources": [
+        "pubmed"
+      ],
+      "type": "method",
+      "text": "Late gadolinium enhancement (LGE) on CMR\u2014particularly \u22657.2% of left ventricular mass\u2014substantially improves SCD prediction over LVEF alone.",
+      "entities": [
+        "Late gadolinium enhancement",
+        "cardiac magnetic resonance",
+        "left ventricular mass",
+        "sudden cardiac death prediction",
+        "LVEF"
+      ],
+      "quote": "Late gadolinium enhancement (LGE) on CMR-particularly \u22657.2% of left ventricular mass-substantially improves SCD prediction over LVEF alone.",
+      "claim_id": "c-050",
+      "verification_status": "supported",
+      "verification_reason": "Abstract explicitly states the claim."
+    },
+    {
+      "paper_id": "PMID:43105511",
+      "sources": [
+        "pubmed"
+      ],
+      "type": "method",
+      "text": "A stepwise CMR-based risk model and a bedside clinical prediction tool (incorporating age, LVEF, glucose, potassium, and eGFR) are now available for practical risk stratification.",
+      "entities": [
+        "CMR-based risk model",
+        "bedside clinical prediction tool",
+        "age",
+        "LVEF",
+        "glucose",
+        "potassium",
+        "eGFR"
+      ],
+      "quote": "A stepwise CMR-based risk model and a bedside clinical prediction tool (incorporating age, LVEF, glucose, potassium, and eGFR) are now available for practical risk stratification.",
+      "claim_id": "c-051",
+      "verification_status": "supported",
+      "verification_reason": "Abstract explicitly states the claim."
+    },
+    {
+      "paper_id": "PMID:43105511",
+      "sources": [
+        "pubmed"
+      ],
+      "type": "method",
+      "text": "A multidimensional approach integrating CMR quantification, genotype, and clinical parameters offers superior SCD risk stratification compared with LVEF alone.",
+      "entities": [
+        "CMR quantification",
+        "genotype",
+        "clinical parameters",
+        "sudden cardiac death risk stratification",
+        "LVEF"
+      ],
+      "quote": "A multidimensional approach integrating CMR quantification, genotype, and clinical parameters offers superior SCD risk stratification compared with LVEF alone.",
+      "claim_id": "c-052",
+      "verification_status": "supported",
+      "verification_reason": "Abstract explicitly states the claim."
+    },
+    {
+      "paper_id": "PMID:43105511",
+      "sources": [
+        "pubmed"
+      ],
+      "type": "method",
+      "text": "This framework can inform ICD decision-making and represents a practical path toward precision management of VA in DCM.",
+      "entities": [
+        "ICD",
+        "precision management",
+        "ventricular arrhythmia",
+        "dilated cardiomyopathy"
+      ],
+      "quote": "This framework can inform ICD decision-making and represents a practical path toward precision management of VA in DCM.",
+      "claim_id": "c-053",
+      "verification_status": "supported",
+      "verification_reason": "Abstract explicitly states the claim."
+    },
+    {
+      "paper_id": "PMID:43105225",
+      "sources": [
+        "pubmed"
+      ],
+      "type": "limitation",
+      "text": "The role of ATBC in osteosarcoma (OS) remains unclear.",
+      "entities": [
+        "ATBC",
+        "osteosarcoma (OS)"
+      ],
+      "quote": "its role in osteosarcoma (OS) remains unclear.",
+      "claim_id": "c-054",
+      "verification_status": "supported",
+      "verification_reason": "Abstract explicitly states the role of ATBC in OS remains unclear."
+    },
+    {
+      "paper_id": "PMID:43105225",
+      "sources": [
+        "pubmed"
+      ],
+      "type": "method",
+      "text": "The study investigated whether ATBC promotes OS progression and explored underlying molecular mechanisms.",
+      "entities": [
+        "ATBC",
+        "osteosarcoma (OS)",
+        "progression",
+        "molecular mechanisms"
+      ],
+      "quote": "This study aimed to investigate whether ATBC promotes OS progression and to explore the underlying molecular mechanisms.",
+      "claim_id": "c-055",
+      "verification_status": "supported",
+      "verification_reason": "Abstract states the study aimed to investigate ATBC promotion of OS progression and explore mechanisms."
+    },
+    {
+      "paper_id": "PMID:43105225",
+      "sources": [
+        "pubmed"
+      ],
+      "type": "method",
+      "text": "An integrated approach combining network toxicology, molecular dynamics simulations, and functional experiments was used.",
+      "entities": [
+        "network toxicology",
+        "molecular dynamics simulations",
+        "functional experiments"
+      ],
+      "quote": "An integrated approach combining network toxicology, molecular dynamics simulations, and functional experiments was used.",
+      "claim_id": "c-056",
+      "verification_status": "supported",
+      "verification_reason": "Abstract mentions using an integrated approach combining network toxicology, molecular dynamics simulations, and functional experiments."
+    },
+    {
+      "paper_id": "PMID:43105225",
+      "sources": [
+        "pubmed"
+      ],
+      "type": "method",
+      "text": "Database mining and protein\u2011protein interaction network analysis were performed to identify and prioritize candidate targets.",
+      "entities": [
+        "Database mining",
+        "protein\u2011protein interaction network analysis",
+        "candidate targets"
+      ],
+      "quote": "Database mining and protein-protein interaction network analysis were performed to identify and prioritize candidate targets.",
+      "claim_id": "c-057",
+      "verification_status": "supported",
+      "verification_reason": "Abstract reports database mining and protein\u2011protein interaction network analysis to identify and prioritize targets."
+    },
+    {
+      "paper_id": "PMID:43105225",
+      "sources": [
+        "pubmed"
+      ],
+      "type": "method",
+      "text": "Functional assays and EGFR knockdown were used to assess ATBC\u2011induced cellular phenotypes and associated signaling changes.",
+      "entities": [
+        "Functional assays",
+        "EGFR knockdown",
+        "ATBC\u2011induced cellular phenotypes",
+        "signaling changes"
+      ],
+      "quote": "Functional assays and epidermal growth factor receptor (EGFR) knockdown were used to assess ATBC-induced cellular phenotypes and associated signaling changes.",
+      "claim_id": "c-058",
+      "verification_status": "supported",
+      "verification_reason": "Abstract specifies functional assays and EGFR knockdown were used to assess ATBC\u2011induced phenotypes and signaling changes."
+    },
+    {
+      "paper_id": "PMID:43105225",
+      "sources": [
+        "pubmed"
+      ],
+      "type": "method",
+      "text": "Immune infiltration analysis was performed using OS transcriptomic datasets.",
+      "entities": [
+        "Immune infiltration analysis",
+        "OS transcriptomic datasets"
+      ],
+      "quote": "Immune infiltration analysis was performed using OS transcriptomic datasets.",
+      "claim_id": "c-059",
+      "verification_status": "supported",
+      "verification_reason": "Abstract indicates immune infiltration analysis was performed using OS transcriptomic datasets."
+    },
+    {
+      "paper_id": "PMID:43105225",
+      "sources": [
+        "pubmed"
+      ],
+      "type": "target_disease_link",
+      "text": "A total of 226 overlapping targets between ATBC and OS were identified, with EGFR emerging as the topological hub.",
+      "entities": [
+        "226 overlapping targets",
+        "ATBC",
+        "OS",
+        "EGFR"
+      ],
+      "quote": "A total of 226 overlapping targets between ATBC and OS were identified, with EGFR emerging as the topological hub.",
+      "claim_id": "c-060",
+      "verification_status": "supported",
+      "verification_reason": "Abstract notes 226 overlapping targets identified with EGFR as the topological hub."
+    },
+    {
+      "paper_id": "PMID:43105225",
+      "sources": [
+        "pubmed"
+      ],
+      "type": "mechanism",
+      "text": "Molecular dynamics simulations suggested a stable predicted binding mode between ATBC and EGFR.",
+      "entities": [
+        "Molecular dynamics simulations",
+        "ATBC",
+        "EGFR",
+        "stable predicted binding mode"
+      ],
+      "quote": "Molecular dynamics simulations suggested a stable predicted binding mode between ATBC and EGFR.",
+      "claim_id": "c-061",
+      "verification_status": "supported",
+      "verification_reason": "Abstract says molecular dynamics simulations suggested a stable binding mode between ATBC and EGFR."
+    },
+    {
+      "paper_id": "PMID:43105225",
+      "sources": [
+        "pubmed"
+      ],
+      "type": "target_disease_link",
+      "text": "ATBC promoted OS cell proliferation, migration, and invasion, accompanied by increased EGFR expression and AKT phosphorylation.",
+      "entities": [
+        "ATBC",
+        "OS cell proliferation",
+        "migration",
+        "invasion",
+        "EGFR expression",
+        "AKT phosphorylation"
+      ],
+      "quote": "ATBC promoted OS cell proliferation, migration, and invasion under the experimental conditions, accompanied by increased EGFR expression and AKT phosphorylation.",
+      "claim_id": "c-062",
+      "verification_status": "supported",
+      "verification_reason": "Abstract reports ATBC promoted OS cell proliferation, migration, invasion with increased EGFR expression and AKT phosphorylation."
+    },
+    {
+      "paper_id": "PMID:43105225",
+      "sources": [
+        "pubmed"
+      ],
+      "type": "mechanism",
+      "text": "EGFR knockdown attenuated the ATBC\u2011induced cellular phenotypes.",
+      "entities": [
+        "EGFR knockdown",
+        "ATBC\u2011induced cellular phenotypes",
+        "attenuated"
+      ],
+      "quote": "EGFR knockdown attenuated the ATBC-induced cellular phenotypes.",
+      "claim_id": "c-063",
+      "verification_status": "supported",
+      "verification_reason": "Abstract states EGFR knockdown attenuated the ATBC\u2011induced cellular phenotypes."
+    },
+    {
+      "paper_id": "PMID:43105225",
+      "sources": [
+        "pubmed"
+      ],
+      "type": "mechanism",
+      "text": "Immune infiltration analysis revealed exploratory associations between EGFR\u2011co\u2011expressed genes and distinct immune cell populations.",
+      "entities": [
+        "Immune infiltration analysis",
+        "EGFR\u2011co\u2011expressed genes",
+        "immune cell populations"
+      ],
+      "quote": "Immune infiltration analysis revealed exploratory associations between EGFR-co-expressed genes and distinct immune cell populations.",
+      "claim_id": "c-064",
+      "verification_status": "supported",
+      "verification_reason": "Abstract reveals exploratory associations between EGFR\u2011co\u2011expressed genes and distinct immune cell populations."
+    },
+    {
+      "paper_id": "PMID:43105225",
+      "sources": [
+        "pubmed"
+      ],
+      "type": "mechanism",
+      "text": "EGFR contributes to the pro\u2011tumorigenic effects of ATBC in OS cells and may link EGFR\u2011related networks to immune microenvironment remodeling.",
+      "entities": [
+        "EGFR",
+        "pro\u2011tumorigenic effects",
+        "ATBC",
+        "OS cells",
+        "EGFR\u2011related networks",
+        "immune microenvironment remodeling"
+      ],
+      "quote": "These findings suggest that EGFR contributes to the pro-tumorigenic effects of ATBC in OS cells and indicate a potential link between EGFR-related networks and immune microenvironment remodeling.",
+      "claim_id": "c-065",
+      "verification_status": "supported",
+      "verification_reason": "Abstract suggests EGFR contributes to pro\u2011tumorigenic effects of ATBC and links EGFR networks to immune microenvironment remodeling."
+    },
+    {
+      "paper_id": "PMID:43105225",
+      "sources": [
+        "pubmed"
+      ],
+      "type": "limitation",
+      "text": "Further studies are needed to clarify the underlying mechanisms and toxicological relevance of the observations.",
+      "entities": [
+        "Further studies",
+        "underlying mechanisms",
+        "toxicological relevance"
+      ],
+      "quote": "Further studies are warranted to clarify the underlying mechanisms and toxicological relevance of these observations.",
+      "claim_id": "c-066",
+      "verification_status": "supported",
+      "verification_reason": "Abstract calls for further studies to clarify mechanisms and toxicological relevance."
+    }
+  ],
+  "errors": [
+    {
+      "node": "extract_claims",
+      "paper": "PMID:43099760",
+      "message": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m3xfsxs7etp8jrvb1q2xgh4r` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 5432, Requested 3447. Please try again in 6.5925s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+    }
+  ]
+}

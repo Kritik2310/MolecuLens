@@ -1,0 +1,1202 @@
+{
+  "agent": "MolecuLensIntegratedPipeline",
+  "run_id": "run_2026_11_29_007",
+  "status": "partial",
+  "target_agent": {
+    "agent": "Biology/TargetAgent",
+    "run_id": "run_2026_11_29_007",
+    "objective": "Profile Dipeptidyl peptidase 4 for Type 2 Diabetes",
+    "status": "partial",
+    "target": {
+      "name": "Dipeptidyl peptidase 4",
+      "gene_symbol": "DPP4",
+      "uniprot_id": "P27487",
+      "pdb_ids": [
+        "4A5S",
+        "4N8D",
+        "5T4B",
+        "5T4E",
+        "6B1E"
+      ],
+      "organism": "Homo sapiens",
+      "target_type": "protein",
+      "description": "Cell surface glycoprotein receptor involved in the costimulatory signal essential for T-cell receptor (TCR)-mediated T-cell activation (PubMed:10900005, PubMed:10951221, PubMed:11772392, PubMed:17287217). Acts as a positive regulator of T-cell coactivation, by binding at least ADA, CAV1, IGF2R, and PTPRC (PubMed:10900005, PubMed:10951221, PubMed:11772392, PubMed:14691230)."
+    },
+    "disease": {
+      "name": "Type 2 Diabetes",
+      "description": "A type of diabetes mellitus that is characterized by insulin resistance or desensitization and increased blood glucose levels. This is a chronic disease that can develop gradually over the life of a patient and can be linked to both environmental factors and heredity.",
+      "associated_targets": [
+        "KCNJ11",
+        "ABCC8",
+        "GCK",
+        "PPARG",
+        "HNF1A",
+        "HNF4A",
+        "HNF1B",
+        "INSR",
+        "GLP1R",
+        "WFS1"
+      ],
+      "prevalence": null
+    },
+    "pathways": [
+      {
+        "name": "Synthesis, secretion, and inactivation of Glucagon-like Peptide-1 (GLP-1)",
+        "id": "R-HSA-381771",
+        "role": "Inactivates GLP-1 within the GLP-1 synthesis, secretion and inactivation pathway",
+        "evidence_ids": [
+          "ev_002"
+        ]
+      },
+      {
+        "name": "Synthesis, secretion, and inactivation of Glucose-dependent Insulinotropic Polypeptide (GIP)",
+        "id": "R-HSA-400511",
+        "role": "Inactivates GIP within the GIP synthesis, secretion and inactivation pathway",
+        "evidence_ids": [
+          "ev_003"
+        ]
+      },
+      {
+        "name": "Virion",
+        "id": "hsa03272",
+        "role": "Annotated in the virion pathway, implying involvement in viral entry or processing",
+        "evidence_ids": [
+          "ev_004"
+        ]
+      },
+      {
+        "name": "Protein digestion and absorption",
+        "id": "hsa04974",
+        "role": "Participates in protein digestion and absorption",
+        "evidence_ids": [
+          "ev_005"
+        ]
+      }
+    ],
+    "mechanisms": [
+      {
+        "mechanism": "DPP4 enzymatic activity inactivates incretin hormones (GLP-1 and GIP), reducing insulin secretion",
+        "confidence": 0.95,
+        "evidence_ids": [
+          "ev_001",
+          "ev_002",
+          "ev_003"
+        ]
+      },
+      {
+        "mechanism": "DPP4 participates in protein digestion and absorption",
+        "confidence": 0.9,
+        "evidence_ids": [
+          "ev_005"
+        ]
+      },
+      {
+        "mechanism": "DPP4 is listed in a viral (virion) pathway, suggesting a possible role in viral processes",
+        "confidence": 0.9,
+        "evidence_ids": [
+          "ev_004"
+        ]
+      },
+      {
+        "mechanism": "Pharmacological inhibition of DPP4 restores incretin activity and improves glycemic control",
+        "confidence": 0.95,
+        "evidence_ids": [
+          "ev_006",
+          "ev_008",
+          "ev_009",
+          "ev_010",
+          "ev_011"
+        ]
+      }
+    ],
+    "known_ligands_or_drugs": [
+      {
+        "name": "ALOGLIPTIN BENZOATE",
+        "type": "inhibitor",
+        "chembl_id": "CHEMBL227529",
+        "pubchem_cid": "16088021",
+        "smiles": "Cn1c(=O)cc(N2CCC[C@@H](N)C2)n(Cc2ccccc2C#N)c1=O.O=C(O)c1ccccc1",
+        "evidence_ids": [
+          "ev_008"
+        ]
+      },
+      {
+        "name": "SITAGLIPTIN PHOSPHATE",
+        "type": "inhibitor",
+        "chembl_id": "CHEMBL1201174",
+        "pubchem_cid": "11591741",
+        "smiles": "N[C@@H](CC(=O)N1CCn2c(nnc2C(F)(F)F)C1)Cc1cc(F)c(F)cc1F.O.O=P(O)(O)O",
+        "evidence_ids": [
+          "ev_009"
+        ]
+      },
+      {
+        "name": "LINAGLIPTIN",
+        "type": "inhibitor",
+        "chembl_id": "CHEMBL237500",
+        "pubchem_cid": "10096344",
+        "smiles": "CC#CCn1c(N2CCC[C@@H](N)C2)nc2c1c(=O)n(Cc1nc(C)c3ccccc3n1)c(=O)n2C",
+        "evidence_ids": [
+          "ev_010"
+        ]
+      },
+      {
+        "name": "CHEMBL63860",
+        "type": "bioactive_compound",
+        "chembl_id": "CHEMBL63860",
+        "pubchem_cid": "10149048",
+        "smiles": "C[C@H](N)C(=O)N1CCC[C@H]1B(O)O",
+        "evidence_ids": [
+          "ev_011"
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "subject": "Type 2 Diabetes",
+        "predicate": "associated_with",
+        "object": "DPP4",
+        "source": "OpenTargets:MONDO_0005148",
+        "confidence": 0.64
+      },
+      {
+        "subject": "ALOGLIPTIN BENZOATE",
+        "predicate": "inhibits",
+        "object": "DPP4",
+        "source": "ChEMBL:CHEMBL227529",
+        "confidence": 0.9
+      },
+      {
+        "subject": "SITAGLIPTIN PHOSPHATE",
+        "predicate": "inhibits",
+        "object": "DPP4",
+        "source": "ChEMBL:CHEMBL1201174",
+        "confidence": 0.9
+      },
+      {
+        "subject": "LINAGLIPTIN",
+        "predicate": "inhibits",
+        "object": "DPP4",
+        "source": "ChEMBL:CHEMBL237500",
+        "confidence": 0.9
+      },
+      {
+        "subject": "DPP4",
+        "predicate": "participates_in",
+        "object": "Synthesis, secretion, and inactivation of Glucagon-like Peptide-1 (GLP-1)",
+        "source": "Reactome:R-HSA-381771",
+        "confidence": 0.9
+      },
+      {
+        "subject": "DPP4",
+        "predicate": "participates_in",
+        "object": "Synthesis, secretion, and inactivation of Glucose-dependent Insulinotropic Polypeptide (GIP)",
+        "source": "Reactome:R-HSA-400511",
+        "confidence": 0.9
+      },
+      {
+        "subject": "DPP4",
+        "predicate": "participates_in",
+        "object": "Virion",
+        "source": "KEGG:hsa03272",
+        "confidence": 0.9
+      },
+      {
+        "subject": "DPP4",
+        "predicate": "associated_with",
+        "object": "Type 2 Diabetes",
+        "source": "OpenTargets:MONDO_0005148",
+        "confidence": 0.64
+      },
+      {
+        "subject": "CHEMBL63860",
+        "predicate": "inhibits",
+        "object": "DPP4",
+        "source": "ChEMBL:CHEMBL63860",
+        "confidence": 0.9
+      },
+      {
+        "subject": "DPP4",
+        "predicate": "binds",
+        "object": "Dipeptidyl peptidase IV inhibitors",
+        "source": "ChEMBL:CHEMBL284",
+        "confidence": 0.9
+      },
+      {
+        "subject": "DPP4",
+        "predicate": "participates_in",
+        "object": "R-HSA-381771",
+        "source": "Reactome:R-HSA-381771",
+        "confidence": 0.9
+      },
+      {
+        "subject": "DPP4",
+        "predicate": "participates_in",
+        "object": "R-HSA-400511",
+        "source": "Reactome:R-HSA-400511",
+        "confidence": 0.9
+      }
+    ],
+    "evidence": [
+      {
+        "id": "ev_001",
+        "claim": "UniProt function annotation for DPP4",
+        "source": "UniProt:P27487",
+        "url": "https://www.uniprot.org/uniprotkb/P27487",
+        "quote": "Cell surface glycoprotein receptor involved in the costimulatory signal essential for T-cell receptor (TCR)-mediated T-cell activation (PubMed:10900005, PubMed:10951221, PubMed:11772392, PubMed:17287217).",
+        "confidence": 0.9
+      },
+      {
+        "id": "ev_002",
+        "claim": "DPP4 is annotated in the Reactome pathway 'Synthesis, secretion, and inactivation of Glucagon-like Peptide-1 (GLP-1)'",
+        "source": "Reactome:R-HSA-381771",
+        "url": "https://reactome.org/content/detail/R-HSA-381771",
+        "quote": "UniProt cross-reference to Reactome R-HSA-381771: Synthesis, secretion, and inactivation of Glucagon-like Peptide-1 (GLP-1)",
+        "confidence": 0.9
+      },
+      {
+        "id": "ev_003",
+        "claim": "DPP4 is annotated in the Reactome pathway 'Synthesis, secretion, and inactivation of Glucose-dependent Insulinotropic Polypeptide (GIP)'",
+        "source": "Reactome:R-HSA-400511",
+        "url": "https://reactome.org/content/detail/R-HSA-400511",
+        "quote": "UniProt cross-reference to Reactome R-HSA-400511: Synthesis, secretion, and inactivation of Glucose-dependent Insulinotropic Polypeptide (GIP)",
+        "confidence": 0.9
+      },
+      {
+        "id": "ev_004",
+        "claim": "DPP4 is annotated in the KEGG pathway 'Virion'",
+        "source": "KEGG:hsa03272",
+        "url": "https://www.kegg.jp/entry/hsa03272",
+        "quote": "KEGG pathway hsa03272: Virion",
+        "confidence": 0.9
+      },
+      {
+        "id": "ev_005",
+        "claim": "DPP4 is annotated in the KEGG pathway 'Protein digestion and absorption'",
+        "source": "KEGG:hsa04974",
+        "url": "https://www.kegg.jp/entry/hsa04974",
+        "quote": "KEGG pathway hsa04974: Protein digestion and absorption",
+        "confidence": 0.9
+      },
+      {
+        "id": "ev_006",
+        "claim": "ChEMBL records the mechanism of action 'Dipeptidyl peptidase IV inhibitor' for 19 drug(s) acting on DPP4",
+        "source": "ChEMBL:CHEMBL284",
+        "url": "https://www.ebi.ac.uk/chembl/target_report_card/CHEMBL284/",
+        "quote": "Dipeptidyl peptidase IV inhibitor",
+        "confidence": 0.9
+      },
+      {
+        "id": "ev_008",
+        "claim": "ALOGLIPTIN BENZOATE (CHEMBL227529) is annotated in ChEMBL as inhibitor of DPP4 (max clinical phase 4)",
+        "source": "ChEMBL:CHEMBL227529",
+        "url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL227529/",
+        "quote": "Dipeptidyl peptidase IV inhibitor",
+        "confidence": 0.9
+      },
+      {
+        "id": "ev_009",
+        "claim": "SITAGLIPTIN PHOSPHATE (CHEMBL1201174) is annotated in ChEMBL as inhibitor of DPP4 (max clinical phase 4)",
+        "source": "ChEMBL:CHEMBL1201174",
+        "url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL1201174/",
+        "quote": "Dipeptidyl peptidase IV inhibitor",
+        "confidence": 0.9
+      },
+      {
+        "id": "ev_010",
+        "claim": "LINAGLIPTIN (CHEMBL237500) is annotated in ChEMBL as inhibitor of DPP4 (max clinical phase 4)",
+        "source": "ChEMBL:CHEMBL237500",
+        "url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL237500/",
+        "quote": "Dipeptidyl peptidase IV inhibitor",
+        "confidence": 0.9
+      },
+      {
+        "id": "ev_011",
+        "claim": "CHEMBL63860 (CHEMBL63860) has measured potency against DPP4 in ChEMBL (pChEMBL 10.52)",
+        "source": "ChEMBL:CHEMBL63860",
+        "url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL63860/",
+        "quote": "Ki 0.03 nM; pChEMBL 10.52",
+        "confidence": 0.9
+      },
+      {
+        "id": "ev_012",
+        "claim": "Open Targets disease description for 'type 2 diabetes mellitus' (MONDO_0005148)",
+        "source": "OpenTargets:MONDO_0005148",
+        "url": "https://platform.opentargets.org/disease/MONDO_0005148",
+        "quote": "A type of diabetes mellitus that is characterized by insulin resistance or desensitization and increased blood glucose levels. This is a chronic disease that can develop gradually over the life of a patient and can be linked to both environmental factors and heredity.",
+        "confidence": 0.9
+      },
+      {
+        "id": "ev_013",
+        "claim": "Open Targets ranks DPP4 #29 among targets associated with 'type 2 diabetes mellitus' (score 0.64)",
+        "source": "OpenTargets:MONDO_0005148",
+        "url": "https://platform.opentargets.org/disease/MONDO_0005148",
+        "quote": "associationScore=0.641",
+        "confidence": 0.64
+      }
+    ],
+    "uncertainties": [
+      "No direct human clinical evidence was found in the retrieved sources.",
+      "Only 0 relevant paper(s) were retrieved, so literature coverage is thin.",
+      "Evidence does not directly demonstrate that DPP4 activity changes blood glucose levels in patients",
+      "The role of DPP4 in the virion pathway is based only on annotation, not functional data",
+      "Association score from Open Targets indicates correlation, not causation",
+      "No quantitative data on how inhibition translates to clinical efficacy are provided"
+    ],
+    "summary": "DPP4 is a peptidase that inactivates the incretin hormones GLP-1 and GIP, mechanisms linked to impaired insulin secretion in type 2 diabetes. Inhibitors such as alogliptin, sitagliptin and linagliptin bind and block DPP4, restoring incretin activity; many potent inhibitors are recorded in ChEMBL. DPP4 also appears in pathways of protein digestion and viral entry, though these roles are less directly tied to diabetes. The evidence consists of database annotations and inhibitor records, providing moderate support for DPP4 as a therapeutic target but lacking direct functional or clinical outcome data.",
+    "provenance": {
+      "sources_used": [
+        "UniProt",
+        "PDB (via UniProt cross-references)",
+        "KEGG",
+        "Reactome (via UniProt)",
+        "ChEMBL",
+        "PubChem",
+        "Open Targets"
+      ],
+      "retrieved_at": "2026-11-29T15:11:34Z",
+      "versions": {
+        "llm": "openai/gpt-oss-120b",
+        "chembl": "ChEMBL_37"
+      }
+    },
+    "warnings": [
+      "Europe PMC: GET https://www.ebi.ac.uk/europepmc/webservices/rest/search failed after retries (network error: HTTPSConnectionPool(host='www.ebi.ac.uk', port=443): Read timed out. (read timeout=15.0))"
+    ]
+  },
+  "molecule_agent": {
+    "agent": "MoleculeAgent",
+    "run_id": "run_20261129_151154_d34756",
+    "status": "success",
+    "objective": "Find candidate small molecules that may interact with the identified disease-associated target.",
+    "disease": {
+      "name": "Type 2 Diabetes"
+    },
+    "target": {
+      "name": "Dipeptidyl peptidase 4",
+      "gene_symbol": "DPP4",
+      "uniprot_id": "P27487",
+      "target_type": "protein"
+    },
+    "candidate_molecules": [
+      {
+        "name": "2-Cyclohexylamino-1-piperidin-1-yl-propan-1-one",
+        "chembl_id": "CHEMBL93558",
+        "pubchem_cid": 10376940,
+        "smiles": "N[C@@H](CC1CCCCC1)C(=O)N1CCCCC1",
+        "source": "ChEMBL"
+      },
+      {
+        "name": "(2S)-2-amino-1-pyrrolidin-1-ylpropan-1-one",
+        "chembl_id": "CHEMBL443622",
+        "pubchem_cid": 11389441,
+        "smiles": "C[C@H](N)C(=O)N1CCCC1",
+        "source": "ChEMBL"
+      },
+      {
+        "name": "(S)-pyrrolidin-1-yl(pyrrolidin-2-yl)methanone",
+        "chembl_id": "CHEMBL403882",
+        "pubchem_cid": 13578534,
+        "smiles": "O=C([C@@H]1CCCN1)N1CCCC1",
+        "source": "ChEMBL"
+      },
+      {
+        "name": "Pyrrolidin-2-yl-pyrrolidin-1-yl-methanethione",
+        "chembl_id": "CHEMBL328655",
+        "pubchem_cid": 44328319,
+        "smiles": "S=C(C1CCCN1)N1CCCC1",
+        "source": "ChEMBL"
+      },
+      {
+        "name": "3-Amino-4-oxo-4-pyrrolidin-1-yl-butyramide",
+        "chembl_id": "CHEMBL328795",
+        "pubchem_cid": 9855673,
+        "smiles": "NC(=O)CC(N)C(=O)N1CCCC1",
+        "source": "ChEMBL"
+      },
+      {
+        "name": "2,6-Diamino-1-piperidin-1-yl-hexan-1-one",
+        "chembl_id": "CHEMBL97674",
+        "pubchem_cid": 18398588,
+        "smiles": "NCCCCC(N)C(=O)N1CCCCC1",
+        "source": "ChEMBL"
+      },
+      {
+        "name": "2-Amino-3-(4-hydroxy-phenyl)-1-pyrrolidin-1-yl-propan-1-one",
+        "chembl_id": "CHEMBL317126",
+        "pubchem_cid": 44328126,
+        "smiles": "NC(Cc1ccc(O)cc1)C(=O)N1CCCC1",
+        "source": "ChEMBL"
+      },
+      {
+        "name": "Valine-pyrrolidide",
+        "chembl_id": "CHEMBL383705",
+        "pubchem_cid": 447256,
+        "smiles": "CC(C)[C@H](N)C(=O)N1CCCC1",
+        "source": "ChEMBL"
+      },
+      {
+        "name": "(3S)-4-oxo-4-piperidin-1-ylbutane-1,3-diamine",
+        "chembl_id": "CHEMBL93505",
+        "pubchem_cid": 9942336,
+        "smiles": "NCC[C@H](N)C(=O)N1CCCCC1",
+        "source": "ChEMBL"
+      },
+      {
+        "name": "2,5-Diamino-1-piperidin-1-yl-pentan-1-one",
+        "chembl_id": "CHEMBL329171",
+        "pubchem_cid": 10081481,
+        "smiles": "NCCCC(N)C(=O)N1CCCCC1",
+        "source": "ChEMBL"
+      }
+    ],
+    "provenance": {
+      "source": "ChEMBL",
+      "enrichment_source": "PubChem",
+      "chembl_target_id": "CHEMBL284",
+      "retrieved_at": "2026-11-29T15:11:54.258187+00:00"
+    }
+  },
+  "prediction_agent": {
+    "agent": "PredictionAgent",
+    "run_id": "run_20261129_151154_d34756",
+    "status": "success",
+    "input_summary": {
+      "disease": "Type 2 Diabetes",
+      "target": {
+        "name": "Dipeptidyl peptidase 4",
+        "gene_symbol": "DPP4",
+        "uniprot_id": "P27487"
+      },
+      "candidate_count": 10,
+      "valid_candidate_count": 10,
+      "rejected_candidate_count": 0
+    },
+    "model": {
+      "name": "RandomForestClassifier",
+      "version": "demo-0.1",
+      "task": "binary compound-target activity classification",
+      "features": [
+        "Morgan fingerprint (radius=2, 2048 bits)",
+        "Molecular Weight",
+        "LogP",
+        "TPSA",
+        "HBD",
+        "HBA",
+        "Rotatable Bonds"
+      ],
+      "training_metrics": {
+        "accuracy": 0.8333,
+        "precision": 1.0,
+        "recall": 0.8,
+        "f1": 0.8889,
+        "roc_auc": 1.0
+      },
+      "training_data_note": "DEMO/TOY labels in this repository; replace with processed ChEMBL activity data for real evaluation."
+    },
+    "predictions": [
+      {
+        "rank": 1,
+        "name": "2-Amino-3-(4-hydroxy-phenyl)-1-pyrrolidin-1-yl-propan-1-one",
+        "chembl_id": "CHEMBL317126",
+        "pubchem_cid": 44328126,
+        "smiles": "NC(Cc1ccc(O)cc1)C(=O)N1CCCC1",
+        "descriptors": {
+          "molecular_weight": 234.299,
+          "logp": 0.884,
+          "tpsa": 66.56,
+          "hbd": 2,
+          "hba": 3,
+          "rotatable_bonds": 3
+        },
+        "prediction": {
+          "label": "active",
+          "score": 0.9
+        },
+        "source": "ChEMBL"
+      },
+      {
+        "rank": 2,
+        "name": "(3S)-4-oxo-4-piperidin-1-ylbutane-1,3-diamine",
+        "chembl_id": "CHEMBL93505",
+        "pubchem_cid": 9942336,
+        "smiles": "NCC[C@H](N)C(=O)N1CCCCC1",
+        "descriptors": {
+          "molecular_weight": 185.271,
+          "logp": -0.325,
+          "tpsa": 72.35,
+          "hbd": 2,
+          "hba": 3,
+          "rotatable_bonds": 3
+        },
+        "prediction": {
+          "label": "active",
+          "score": 0.895
+        },
+        "source": "ChEMBL"
+      },
+      {
+        "rank": 3,
+        "name": "3-Amino-4-oxo-4-pyrrolidin-1-yl-butyramide",
+        "chembl_id": "CHEMBL328795",
+        "pubchem_cid": 9855673,
+        "smiles": "NC(=O)CC(N)C(=O)N1CCCC1",
+        "descriptors": {
+          "molecular_weight": 185.227,
+          "logp": -1.189,
+          "tpsa": 89.42,
+          "hbd": 2,
+          "hba": 3,
+          "rotatable_bonds": 3
+        },
+        "prediction": {
+          "label": "active",
+          "score": 0.89
+        },
+        "source": "ChEMBL"
+      },
+      {
+        "rank": 4,
+        "name": "2,6-Diamino-1-piperidin-1-yl-hexan-1-one",
+        "chembl_id": "CHEMBL97674",
+        "pubchem_cid": 18398588,
+        "smiles": "NCCCCC(N)C(=O)N1CCCCC1",
+        "descriptors": {
+          "molecular_weight": 213.325,
+          "logp": 0.455,
+          "tpsa": 72.35,
+          "hbd": 2,
+          "hba": 3,
+          "rotatable_bonds": 5
+        },
+        "prediction": {
+          "label": "active",
+          "score": 0.865
+        },
+        "source": "ChEMBL"
+      },
+      {
+        "rank": 5,
+        "name": "2,5-Diamino-1-piperidin-1-yl-pentan-1-one",
+        "chembl_id": "CHEMBL329171",
+        "pubchem_cid": 10081481,
+        "smiles": "NCCCC(N)C(=O)N1CCCCC1",
+        "descriptors": {
+          "molecular_weight": 199.298,
+          "logp": 0.065,
+          "tpsa": 72.35,
+          "hbd": 2,
+          "hba": 3,
+          "rotatable_bonds": 4
+        },
+        "prediction": {
+          "label": "active",
+          "score": 0.855
+        },
+        "source": "ChEMBL"
+      },
+      {
+        "rank": 6,
+        "name": "(S)-pyrrolidin-1-yl(pyrrolidin-2-yl)methanone",
+        "chembl_id": "CHEMBL403882",
+        "pubchem_cid": 13578534,
+        "smiles": "O=C([C@@H]1CCCN1)N1CCCC1",
+        "descriptors": {
+          "molecular_weight": 168.24,
+          "logp": 0.361,
+          "tpsa": 32.34,
+          "hbd": 1,
+          "hba": 2,
+          "rotatable_bonds": 1
+        },
+        "prediction": {
+          "label": "active",
+          "score": 0.845
+        },
+        "source": "ChEMBL"
+      },
+      {
+        "rank": 7,
+        "name": "(2S)-2-amino-1-pyrrolidin-1-ylpropan-1-one",
+        "chembl_id": "CHEMBL443622",
+        "pubchem_cid": 11389441,
+        "smiles": "C[C@H](N)C(=O)N1CCCC1",
+        "descriptors": {
+          "molecular_weight": 142.202,
+          "logp": -0.044,
+          "tpsa": 46.33,
+          "hbd": 1,
+          "hba": 2,
+          "rotatable_bonds": 1
+        },
+        "prediction": {
+          "label": "active",
+          "score": 0.835
+        },
+        "source": "ChEMBL"
+      },
+      {
+        "rank": 8,
+        "name": "2-Cyclohexylamino-1-piperidin-1-yl-propan-1-one",
+        "chembl_id": "CHEMBL93558",
+        "pubchem_cid": 10376940,
+        "smiles": "N[C@@H](CC1CCCCC1)C(=O)N1CCCCC1",
+        "descriptors": {
+          "molecular_weight": 238.375,
+          "logp": 2.297,
+          "tpsa": 46.33,
+          "hbd": 1,
+          "hba": 2,
+          "rotatable_bonds": 3
+        },
+        "prediction": {
+          "label": "active",
+          "score": 0.825
+        },
+        "source": "ChEMBL"
+      },
+      {
+        "rank": 9,
+        "name": "Valine-pyrrolidide",
+        "chembl_id": "CHEMBL383705",
+        "pubchem_cid": 447256,
+        "smiles": "CC(C)[C@H](N)C(=O)N1CCCC1",
+        "descriptors": {
+          "molecular_weight": 170.256,
+          "logp": 0.592,
+          "tpsa": 46.33,
+          "hbd": 1,
+          "hba": 2,
+          "rotatable_bonds": 2
+        },
+        "prediction": {
+          "label": "active",
+          "score": 0.8
+        },
+        "source": "ChEMBL"
+      },
+      {
+        "rank": 10,
+        "name": "Pyrrolidin-2-yl-pyrrolidin-1-yl-methanethione",
+        "chembl_id": "CHEMBL328655",
+        "pubchem_cid": 44328319,
+        "smiles": "S=C(C1CCCN1)N1CCCC1",
+        "descriptors": {
+          "molecular_weight": 184.308,
+          "logp": 1.162,
+          "tpsa": 15.27,
+          "hbd": 1,
+          "hba": 2,
+          "rotatable_bonds": 1
+        },
+        "prediction": {
+          "label": "active",
+          "score": 0.685
+        },
+        "source": "ChEMBL"
+      }
+    ],
+    "rejected_candidates": [],
+    "summary": "Computational candidate prioritization completed for Type 2 Diabetes -> Dipeptidyl peptidase 4.",
+    "limitations": [
+      "These predictions are computational prioritization results, not proof of drug efficacy.",
+      "The included training labels are synthetic demonstration labels and must not be used for scientific conclusions.",
+      "Experimental validation is required.",
+      "For the research version, train on consistently processed target-specific ChEMBL activity data."
+    ],
+    "provenance": {
+      "candidate_source": "ChEMBL",
+      "prediction_generated_at": "2026-11-29T15:11:56.713598+00:00"
+    }
+  },
+  "literature_agent": {
+    "chembl": {
+      "skipped": true
+    },
+    "papers": [
+      {
+        "paper_id": "PMID:42998519",
+        "pmid": "42998519",
+        "doi": "10.1016/j.ejmech.2026.119482",
+        "title": "Exploring emerging therapeutic opportunities of druggable enzyme targets involved in type 2 diabetes.",
+        "abstract": "In multifactorial disorders, such as type 2 diabetes (T2D), a single-target approach rarely leads to satisfactory therapeutic outcome. The multi-target approach offers benefits, but its drug development faces a range of challenges. Several druggable enzyme targets involved in T2D and its complications have been identified, including clinically validated (dipeptidyl peptidase-4 (DPP-4), α-glucosidase, α-amylase, angiotensin converting enzyme (ACE), neprilysin (NEP)), clinically investigated (11β-hydroxysteroid dehydrogenase type 1 (11β-HSD1), protein tyrosine phosphatase 1B (PTP1B), methionine aminopeptidase 2 (MetAP2)), the widely investigated target aldose reductase (AR) which has been studied in clinical and preclinical research, and scientifically validated, preclinical/early-clinical target fructose-1,6-bisphosphatase (FBPase). There are data in the literature on dual/triple inhibitors of DPP-4, α-glucosidase, α-amylase, AR, NEP, PTP1B, and ACE, combined with each other. Within the polypharmacological paradigm, retrospective analyses of some successful drugs revealed them to be multi-targeting. Some approved inhibitors showed inhibitory potential on other enzymes evaluated here. Given the structural diversity and vast number of potential targets, the proposal is to evaluate approved agents (starting with DPP-4 inhibitors) against other listed enzymes, thereby shortening the development time frame of novel candidates. Furthermore, the suggested guideline is: once a compound demonstrates inhibitory activity against one of the target enzymes, its activity should be evaluated against other enzymes involved in T2D pathophysiology to facilitate discovery of multi-targeting drug candidates. This can be done by merging pharmacophore design, which is frequently used to combine the essential binding features into a single hybrid chemical entity. Efforts made employing this strategy are also reviewed here.",
+        "year": 2027,
+        "source": "europepmc",
+        "sources": [
+          "europepmc"
+        ]
+      },
+      {
+        "paper_id": "PMID:43033392",
+        "pmid": "43033392",
+        "doi": "10.1007/s10517-026-06771-1",
+        "title": "Development of a Gliptin Screening System Based on a Recombinant Secreted Form of Dipeptidyl Peptidase-4.",
+        "abstract": "A system was developed for screening inhibitors of dipeptidyl peptidase-4, a therapeutic target for type 2 diabetes mellitus. Recombinant secretory DPP4 variant lacking the transmembrane domain was expressed in a CHO-K1-S cell suspension culture. Affinity purification yielded 0.125 g/L of the target protein. The catalytic activity of the enzyme (Km = 46.75 μM) and its sensitivity to the reference inhibitor sitagliptin (IC50 = 21.1 nM) were demonstrated. This validated system represents a reliable tool for preclinical screening for new gliptins.",
+        "year": 2026,
+        "source": "europepmc",
+        "sources": [
+          "europepmc"
+        ]
+      },
+      {
+        "paper_id": "PMID:43058995",
+        "pmid": "43058995",
+        "doi": "10.1097/tp.0000000000005982",
+        "title": "Glucagon-like Peptide-1 Receptor Agonists Versus Dipeptidyl Peptidase-4 Inhibitors in Heart Transplant Recipients With Type 2 Diabetes Mellitus: A Propensity Score-Matched Analysis.",
+        "abstract": "Background Heart transplant (HT) recipients with type 2 diabetes mellitus (T2DM) face elevated risks of cardiac allograft vasculopathy (CAV), rejection, and cardiovascular events. Glucagon-like peptide-1 receptor agonists (GLP-1 RAs) confer cardiorenal protection in general T2DM patients, but data specific to HT recipients are scarce. Methods We conducted a retrospective propensity score-matched cohort study using the TriNetX Global Collaborative Network. Adult HT recipients with T2DM who initiated a GLP-1 RA or a dipeptidyl peptidase-4 (DPP-4) inhibitor after transplantation between January 1, 2016, and December 31, 2025, were matched 1:1 on 36 covariates. The primary outcome was a 3-year graft-specific composite of CAV (T86.290), HT rejection (T86.21), or HT failure (T86.22). All-cause mortality and myocardial infarction (I21) or ischemic stroke (I63) were analyzed separately. Results After matching, 712 patients per group were analyzed. At 3 y, the graft-specific composite occurred in 12.1% of GLP-1 RA recipients versus 29.2% of DPP-4 inhibitor recipients (risk ratio [RR] 0.416; 95% confidence interval, 0.299-0.579; P < 0.001), driven by lower HT rejection (8.2% versus 22.4%; RR 0.365) and HT failure (3.5% versus 6.2%; RR 0.560); CAV did not differ (9.6% versus 10.5%; P = 0.609). All-cause mortality was 7.5% versus 17.5% (RR 0.426), and myocardial infarction/ischemic stroke 6.9% versus 15.3% (RR 0.450). Acute kidney injury and gastrointestinal adverse events did not differ. Findings were consistent at 1 and 5 y. Residual imbalance persisted for body mass index and HbA1c. Conclusions In this multicenter electronic health record-based cohort, GLP-1 RA use was associated with lower graft-specific outcomes and all-cause mortality than DPP-4 inhibitor use. CAV did not differ significantly. These observational findings are hypothesis-generating and require prospective validation.",
+        "year": 2026,
+        "source": "europepmc",
+        "sources": [
+          "europepmc"
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "paper_id": "PMID:42998519",
+        "sources": [
+          "europepmc"
+        ],
+        "type": "limitation",
+        "text": "In multifactorial disorders, such as type 2 diabetes (T2D), a single-target approach rarely leads to satisfactory therapeutic outcome.",
+        "entities": [
+          "type 2 diabetes (T2D)",
+          "single-target approach"
+        ],
+        "quote": "In multifactorial disorders, such as type 2 diabetes (T2D), a single-target approach rarely leads to satisfactory therapeutic outcome.",
+        "claim_id": "c-001",
+        "verification_status": "supported",
+        "verification_reason": "Exact statement appears in abstract"
+      },
+      {
+        "paper_id": "PMID:42998519",
+        "sources": [
+          "europepmc"
+        ],
+        "type": "limitation",
+        "text": "The multi-target approach offers benefits, but its drug development faces a range of challenges.",
+        "entities": [
+          "multi-target approach",
+          "drug development"
+        ],
+        "quote": "The multi-target approach offers benefits, but its drug development faces a range of challenges.",
+        "claim_id": "c-002",
+        "verification_status": "supported",
+        "verification_reason": "Exact statement appears in abstract"
+      },
+      {
+        "paper_id": "PMID:42998519",
+        "sources": [
+          "europepmc"
+        ],
+        "type": "target_disease_link",
+        "text": "Several druggable enzyme targets involved in T2D and its complications have been identified, including clinically validated DPP-4, α-glucosidase, α-amylase, ACE, NEP, clinically investigated 11β-HSD1, PTP1B, MetAP2, aldose reductase (AR), and fructose-1,6-bisphosphatase (FBPase).",
+        "entities": [
+          "DPP-4",
+          "α-glucosidase",
+          "α-amylase",
+          "ACE",
+          "NEP",
+          "11β-HSD1",
+          "PTP1B",
+          "MetAP2",
+          "aldose reductase (AR)",
+          "fructose-1,6-bisphosphatase (FBPase)"
+        ],
+        "quote": "Several druggable enzyme targets involved in T2D and its complications have been identified, including clinically validated (dipeptidyl peptidase-4 (DPP-4), α-glucosidase, α-amylase, angiotensin converting enzyme (ACE), neprilysin (NEP)), clinically investigated (11β-hydroxysteroid dehydrogenase type 1 (11β-HSD1), protein tyrosine phosphatase 1B (PTP1B), methionine aminopeptidase 2 (MetAP2)), the widely investigated target aldose reductase (AR) which has been studied in clinical and preclinical research, and scientifically validated, preclinical/early-clinical target fructose-1,6-bisphosphatase (FBPase).",
+        "claim_id": "c-003",
+        "verification_status": "supported",
+        "verification_reason": "Abstract lists the same enzyme targets as the claim"
+      },
+      {
+        "paper_id": "PMID:42998519",
+        "sources": [
+          "europepmc"
+        ],
+        "type": "mechanism",
+        "text": "There are data in the literature on dual/triple inhibitors of DPP-4, α-glucosidase, α-amylase, AR, NEP, PTP1B, and ACE, combined with each other.",
+        "entities": [
+          "dual/triple inhibitors",
+          "DPP-4",
+          "α-glucosidase",
+          "α-amylase",
+          "AR",
+          "NEP",
+          "PTP1B",
+          "ACE"
+        ],
+        "quote": "There are data in the literature on dual/triple inhibitors of DPP-4, α-glucosidase, α-amylase, AR, NEP, PTP1B, and ACE, combined with each other.",
+        "claim_id": "c-004",
+        "verification_status": "supported",
+        "verification_reason": "Abstract explicitly mentions data on dual/triple inhibitors of those enzymes"
+      },
+      {
+        "paper_id": "PMID:42998519",
+        "sources": [
+          "europepmc"
+        ],
+        "type": "mechanism",
+        "text": "Retrospective analyses of some successful drugs revealed them to be multi-targeting.",
+        "entities": [
+          "successful drugs",
+          "multi-targeting"
+        ],
+        "quote": "Within the polypharmacological paradigm, retrospective analyses of some successful drugs revealed them to be multi-targeting.",
+        "claim_id": "c-005",
+        "verification_status": "supported",
+        "verification_reason": "Abstract contains the same sentence about retrospective analyses revealing multi‑targeting"
+      },
+      {
+        "paper_id": "PMID:42998519",
+        "sources": [
+          "europepmc"
+        ],
+        "type": "molecule_activity",
+        "text": "Some approved inhibitors showed inhibitory potential on other enzymes evaluated here.",
+        "entities": [
+          "approved inhibitors",
+          "other enzymes"
+        ],
+        "quote": "Some approved inhibitors showed inhibitory potential on other enzymes evaluated here.",
+        "claim_id": "c-006",
+        "verification_status": "supported",
+        "verification_reason": "Abstract states that some approved inhibitors showed inhibitory potential on other enzymes"
+      },
+      {
+        "paper_id": "PMID:42998519",
+        "sources": [
+          "europepmc"
+        ],
+        "type": "method",
+        "text": "The proposal is to evaluate approved agents (starting with DPP-4 inhibitors) against other listed enzymes, thereby shortening the development time frame of novel candidates.",
+        "entities": [
+          "approved agents",
+          "DPP-4 inhibitors",
+          "other listed enzymes"
+        ],
+        "quote": "Given the structural diversity and vast number of potential targets, the proposal is to evaluate approved agents (starting with DPP-4 inhibitors) against other listed enzymes, thereby shortening the development time frame of novel candidates.",
+        "claim_id": "c-007",
+        "verification_status": "supported",
+        "verification_reason": "Abstract proposes evaluating approved agents (starting with DPP‑4 inhibitors) against other enzymes to shorten development"
+      },
+      {
+        "paper_id": "PMID:42998519",
+        "sources": [
+          "europepmc"
+        ],
+        "type": "method",
+        "text": "Once a compound demonstrates inhibitory activity against one of the target enzymes, its activity should be evaluated against other enzymes involved in T2D pathophysiology to facilitate discovery of multi-targeting drug candidates.",
+        "entities": [
+          "compound",
+          "target enzyme",
+          "other enzymes",
+          "T2D pathophysiology",
+          "multi-targeting drug candidates"
+        ],
+        "quote": "Furthermore, the suggested guideline is: once a compound demonstrates inhibitory activity against one of the target enzymes, its activity should be evaluated against other enzymes involved in T2D pathophysiology to facilitate discovery of multi-targeting drug candidates.",
+        "claim_id": "c-008",
+        "verification_status": "supported",
+        "verification_reason": "Abstract provides the same guideline about evaluating compounds against multiple enzymes"
+      },
+      {
+        "paper_id": "PMID:42998519",
+        "sources": [
+          "europepmc"
+        ],
+        "type": "method",
+        "text": "This can be done by merging pharmacophore design, which is frequently used to combine the essential binding features into a single hybrid chemical entity.",
+        "entities": [
+          "pharmacophore design",
+          "single hybrid chemical entity"
+        ],
+        "quote": "This can be done by merging pharmacophore design, which is frequently used to combine the essential binding features into a single hybrid chemical entity.",
+        "claim_id": "c-009",
+        "verification_status": "supported",
+        "verification_reason": "Abstract mentions merging pharmacophore design to create hybrid entities"
+      },
+      {
+        "paper_id": "PMID:43033392",
+        "sources": [
+          "europepmc"
+        ],
+        "type": "method",
+        "text": "A system was developed for screening inhibitors of dipeptidyl peptidase-4, a therapeutic target for type 2 diabetes mellitus.",
+        "entities": [
+          "dipeptidyl peptidase-4",
+          "type 2 diabetes mellitus"
+        ],
+        "quote": "A system was developed for screening inhibitors of dipeptidyl peptidase-4, a therapeutic target for type 2 diabetes mellitus.",
+        "claim_id": "c-010",
+        "verification_status": "supported",
+        "verification_reason": "The abstract explicitly states the system was developed for screening DPP-4 inhibitors for type 2 diabetes."
+      },
+      {
+        "paper_id": "PMID:43033392",
+        "sources": [
+          "europepmc"
+        ],
+        "type": "target_disease_link",
+        "text": "dipeptidyl peptidase-4 is a therapeutic target for type 2 diabetes mellitus.",
+        "entities": [
+          "dipeptidyl peptidase-4",
+          "type 2 diabetes mellitus"
+        ],
+        "quote": "A system was developed for screening inhibitors of dipeptidyl peptidase-4, a therapeutic target for type 2 diabetes mellitus.",
+        "claim_id": "c-011",
+        "verification_status": "supported",
+        "verification_reason": "The abstract directly describes DPP-4 as a therapeutic target for type 2 diabetes mellitus."
+      },
+      {
+        "paper_id": "PMID:43033392",
+        "sources": [
+          "europepmc"
+        ],
+        "type": "method",
+        "text": "Recombinant secretory DPP4 variant lacking the transmembrane domain was expressed in a CHO-K1-S cell suspension culture.",
+        "entities": [
+          "recombinant secretory DPP4 variant",
+          "CHO-K1-S cell suspension culture"
+        ],
+        "quote": "Recombinant secretory DPP4 variant lacking the transmembrane domain was expressed in a CHO-K1-S cell suspension culture.",
+        "claim_id": "c-012",
+        "verification_status": "supported",
+        "verification_reason": "The abstract confirms expression of a recombinant secretory DPP4 variant lacking the transmembrane domain in CHO‑K1‑S suspension culture."
+      },
+      {
+        "paper_id": "PMID:43033392",
+        "sources": [
+          "europepmc"
+        ],
+        "type": "method",
+        "text": "Affinity purification yielded 0.125 g/L of the target protein.",
+        "entities": [
+          "affinity purification",
+          "target protein"
+        ],
+        "quote": "Affinity purification yielded 0.125 g/L of the target protein.",
+        "claim_id": "c-013",
+        "verification_status": "supported",
+        "verification_reason": "The abstract reports that affinity purification yielded 0.125 g/L of the target protein."
+      },
+      {
+        "paper_id": "PMID:43033392",
+        "sources": [
+          "europepmc"
+        ],
+        "type": "method",
+        "text": "The validated system represents a reliable tool for preclinical screening for new gliptins.",
+        "entities": [
+          "validated system",
+          "preclinical screening",
+          "gliptins"
+        ],
+        "quote": "This validated system represents a reliable tool for preclinical screening for new gliptins.",
+        "claim_id": "c-014",
+        "verification_status": "supported",
+        "verification_reason": "The abstract states the validated system is a reliable tool for preclinical screening of new gliptins."
+      },
+      {
+        "paper_id": "PMID:43058995",
+        "sources": [
+          "europepmc"
+        ],
+        "type": "target_disease_link",
+        "text": "Heart transplant (HT) recipients with type 2 diabetes mellitus (T2DM) face elevated risks of cardiac allograft vasculopathy (CAV), rejection, and cardiovascular events.",
+        "entities": [
+          "Heart transplant recipients",
+          "type 2 diabetes mellitus",
+          "cardiac allograft vasculopathy",
+          "rejection",
+          "cardiovascular events"
+        ],
+        "quote": "Heart transplant (HT) recipients with type 2 diabetes mellitus (T2DM) face elevated risks of cardiac allograft vasculopathy (CAV), rejection, and cardiovascular events.",
+        "claim_id": "c-015",
+        "verification_status": "supported",
+        "verification_reason": "Exact statement appears in abstract"
+      },
+      {
+        "paper_id": "PMID:43058995",
+        "sources": [
+          "europepmc"
+        ],
+        "type": "mechanism",
+        "text": "Glucagon-like peptide-1 receptor agonists (GLP-1 RAs) confer cardiorenal protection in general T2DM patients.",
+        "entities": [
+          "Glucagon-like peptide-1 receptor agonists",
+          "cardiorenal protection",
+          "general T2DM patients"
+        ],
+        "quote": "Glucagon-like peptide-1 receptor agonists (GLP-1 RAs) confer cardiorenal protection in general T2DM patients, but data specific to HT recipients are scarce.",
+        "claim_id": "c-016",
+        "verification_status": "supported",
+        "verification_reason": "Exact statement appears in abstract"
+      },
+      {
+        "paper_id": "PMID:43058995",
+        "sources": [
+          "europepmc"
+        ],
+        "type": "method",
+        "text": "We conducted a retrospective propensity score-matched cohort study using the TriNetX Global Collaborative Network.",
+        "entities": [
+          "retrospective propensity score-matched cohort study",
+          "TriNetX Global Collaborative Network"
+        ],
+        "quote": "We conducted a retrospective propensity score-matched cohort study using the TriNetX Global Collaborative Network.",
+        "claim_id": "c-017",
+        "verification_status": "supported",
+        "verification_reason": "Exact statement appears in abstract"
+      },
+      {
+        "paper_id": "PMID:43058995",
+        "sources": [
+          "europepmc"
+        ],
+        "type": "method",
+        "text": "Adult HT recipients with T2DM who initiated a GLP-1 RA or a dipeptidyl peptidase-4 (DPP-4) inhibitor after transplantation between January 1, 2016, and December 31, 2025, were matched 1:1 on 36 covariates.",
+        "entities": [
+          "Adult HT recipients",
+          "T2DM",
+          "GLP-1 RA",
+          "dipeptidyl peptidase-4 inhibitor",
+          "36 covariates"
+        ],
+        "quote": "Adult HT recipients with T2DM who initiated a GLP-1 RA or a dipeptidyl peptidase-4 (DPP-4) inhibitor after transplantation between January 1, 2016, and December 31, 2025, were matched 1:1 on 36 covariates.",
+        "claim_id": "c-018",
+        "verification_status": "supported",
+        "verification_reason": "Exact statement appears in abstract"
+      },
+      {
+        "paper_id": "PMID:43058995",
+        "sources": [
+          "europepmc"
+        ],
+        "type": "method",
+        "text": "The primary outcome was a 3-year graft-specific composite of CAV (T86.290), HT rejection (T86.21), or HT failure (T86.22).",
+        "entities": [
+          "primary outcome",
+          "3-year graft-specific composite",
+          "CAV",
+          "HT rejection",
+          "HT failure"
+        ],
+        "quote": "The primary outcome was a 3-year graft-specific composite of CAV (T86.290), HT rejection (T86.21), or HT failure (T86.22).",
+        "claim_id": "c-019",
+        "verification_status": "supported",
+        "verification_reason": "Exact statement appears in abstract"
+      },
+      {
+        "paper_id": "PMID:43058995",
+        "sources": [
+          "europepmc"
+        ],
+        "type": "target_disease_link",
+        "text": "At 3 years, the graft-specific composite occurred in 12.1% of GLP-1 RA recipients versus 29.2% of DPP-4 inhibitor recipients, driven by lower HT rejection and HT failure; CAV did not differ.",
+        "entities": [
+          "graft-specific composite",
+          "GLP-1 RA recipients",
+          "DPP-4 inhibitor recipients",
+          "HT rejection",
+          "HT failure",
+          "CAV"
+        ],
+        "quote": "At 3 y, the graft-specific composite occurred in 12.1% of GLP-1 RA recipients versus 29.2% of DPP-4 inhibitor recipients (risk ratio [RR] 0.416; 95% confidence interval, 0.299-0.579; P < 0.001), driven by lower HT rejection (8.2% versus 22.4%; RR 0.365) and HT failure (3.5% versus 6.2%; RR 0.560); CAV did not differ (9.6% versus 10.5%; P = 0.609).",
+        "claim_id": "c-020",
+        "verification_status": "supported",
+        "verification_reason": "Exact statement appears in abstract"
+      },
+      {
+        "paper_id": "PMID:43058995",
+        "sources": [
+          "europepmc"
+        ],
+        "type": "target_disease_link",
+        "text": "All-cause mortality was lower in GLP-1 RA recipients (7.5%) versus DPP-4 inhibitor recipients (17.5%); myocardial infarction/ischemic stroke rates were also lower (6.9% vs 15.3%).",
+        "entities": [
+          "All-cause mortality",
+          "myocardial infarction",
+          "ischemic stroke"
+        ],
+        "quote": "All-cause mortality was 7.5% versus 17.5% (RR 0.426), and myocardial infarction/ischemic stroke 6.9% versus 15.3% (RR 0.450).",
+        "claim_id": "c-021",
+        "verification_status": "supported",
+        "verification_reason": "Exact statement appears in abstract"
+      },
+      {
+        "paper_id": "PMID:43058995",
+        "sources": [
+          "europepmc"
+        ],
+        "type": "target_disease_link",
+        "text": "Acute kidney injury and gastrointestinal adverse events did not differ between the groups.",
+        "entities": [
+          "Acute kidney injury",
+          "gastrointestinal adverse events"
+        ],
+        "quote": "Acute kidney injury and gastrointestinal adverse events did not differ.",
+        "claim_id": "c-022",
+        "verification_status": "supported",
+        "verification_reason": "Exact statement appears in abstract"
+      },
+      {
+        "paper_id": "PMID:43058995",
+        "sources": [
+          "europepmc"
+        ],
+        "type": "target_disease_link",
+        "text": "Findings were consistent at 1 and 5 years.",
+        "entities": [
+          "Findings",
+          "1 year",
+          "5 years"
+        ],
+        "quote": "Findings were consistent at 1 and 5 y.",
+        "claim_id": "c-023",
+        "verification_status": "supported",
+        "verification_reason": "Exact statement appears in abstract"
+      },
+      {
+        "paper_id": "PMID:43058995",
+        "sources": [
+          "europepmc"
+        ],
+        "type": "limitation",
+        "text": "Residual imbalance persisted for body mass index and HbA1c.",
+        "entities": [
+          "Residual imbalance",
+          "body mass index",
+          "HbA1c"
+        ],
+        "quote": "Residual imbalance persisted for body mass index and HbA1c.",
+        "claim_id": "c-024",
+        "verification_status": "supported",
+        "verification_reason": "Exact statement appears in abstract"
+      },
+      {
+        "paper_id": "PMID:43058995",
+        "sources": [
+          "europepmc"
+        ],
+        "type": "limitation",
+        "text": "These observational findings are hypothesis-generating and require prospective validation.",
+        "entities": [
+          "observational findings",
+          "hypothesis-generating",
+          "prospective validation"
+        ],
+        "quote": "These observational findings are hypothesis-generating and require prospective validation.",
+        "claim_id": "c-025",
+        "verification_status": "supported",
+        "verification_reason": "Exact statement appears in abstract"
+      }
+    ],
+    "errors": [],
+    "status": "success"
+  },
+  "summary": {
+    "candidate_count": 10,
+    "prediction_count": 10,
+    "literature_paper_count": 3,
+    "literature_claim_count": 25
+  }
+}

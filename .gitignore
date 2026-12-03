@@ -2,12 +2,15 @@
 __pycache__/
 *.py[cod]
 .venv/
+**/.venv/
 
 # Editor history
 .history/
 
-# Generated Molecule Agent outputs
-agents/molecule_agent/outputs/
+# Generated reports and caches
+outputs/
+**/.cache/
+**/live_output.json
 
 # Environment variables
-.env
+**/.env

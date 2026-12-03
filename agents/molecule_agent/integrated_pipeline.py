@@ -22,7 +22,7 @@ sys.path.insert(0, str(PREDICTION_PACKAGE_ROOT))
 
 from agents.molecule_agent.molecule_agent import SUPPORTED_TARGETS
 from agents.molecule_agent.feedback_evaluator import run_with_feedback
-from agents.prediction_agent.agent import PredictionAgent
+from agents.prediction_agent.agents.prediction_agent.agent import PredictionAgent
 
 
 # --------------------------------------------------
