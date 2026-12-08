@@ -12,7 +12,6 @@ from typing import Any
 
 
 AGENTS = {"target", "literature", "both", "integrated"}
-DEMO_DISEASES = {"BACE1": "Alzheimer's Disease", "DPP4": "Type 2 Diabetes"}
 SOURCES = {"chembl", "pubmed", "europepmc"}
 REQUEST_KEYS = {"agent", "target", "gene", "disease", "objective", "options"}
 OPTION_KEYS = {"run_id", "output_dir", "output_file", "no_cache", "sources", "max_papers", "fast"}
@@ -89,7 +88,7 @@ def validate_request(request: Any) -> dict:
         raise ValueError("The Target Agent needs 'target', 'gene', or 'objective'.")
     if agent == "literature" and not has_target:
         raise ValueError("The Literature Agent needs 'target' or 'gene'.")
-    if agent in {"literature", "both", "integrated"} and not normalized.get("disease"):
+    if agent in {"literature", "both"} and not normalized.get("disease"):
         raise ValueError("The Literature Agent needs 'disease'.")
     if agent == "both" and not has_target:
         raise ValueError("Both agents need 'target' or 'gene'.")
@@ -140,6 +139,10 @@ def _run_target(request: dict, *, literature_report: dict | None = None) -> dict
     )
 
 
+def _literature_query(target: str, disease: str = "") -> str:
+    return f'"{target}" "{disease}"' if disease else f'"{target}"'
+
+
 def _run_literature(request: dict) -> dict:
     from agents.literature_agent.run_live import (
         PROJECT_ROOT,
@@ -152,7 +155,7 @@ def _run_literature(request: dict) -> dict:
 
     options = request["options"]
     target = request.get("target") or request.get("gene")
-    disease = request["disease"]
+    disease = request.get("disease") or ""
     output_dir = options.get("output_dir")
     output_path = None
     if not options.get("output_file"):
@@ -160,7 +163,7 @@ def _run_literature(request: dict) -> dict:
 
     email, ncbi_key = os.getenv("NCBI_EMAIL", ""), os.getenv("NCBI_API_KEY", "")
     fast = options.get("fast", False)
-    queries = [f'"{target}" "{disease}"'] if fast else None
+    queries = [_literature_query(target, disease)] if fast or not disease else None
     sources = options.get("sources", ["europepmc"] if fast else ["chembl", "pubmed", "europepmc"])
     max_papers = options.get("max_papers", 3 if fast else 8)
     if fast:
@@ -335,12 +338,14 @@ def _run_integrated(request: dict) -> dict:
 
     target, disease = target_report.get("target") or {}, target_report.get("disease") or {}
     keys = ("name", "gene_symbol", "uniprot_id", "target_type")
-    if not all(target.get(key) for key in keys) or not disease.get("name"):
+    if not all(target.get(key) for key in keys):
         record("molecule_agent", {"status": "failed", "reason": "Incomplete Target Agent handoff."})
         return finish("molecule_agent")
     molecule_input = {
         "target": {key: target[key] for key in keys},
-        "disease": {"name": disease["name"]},
+        # The existing evaluator requires a non-empty label. This is not a diagnosis
+        # and is never sent to the upstream Literature or Target Agent.
+        "disease": {"name": disease.get("name") or "Not specified"},
     }
 
     progress("molecule_agent", "running")
@@ -403,7 +408,7 @@ def main(argv: list[str] | None = None) -> int:
     )
     parser.add_argument("request", nargs="?", help="Path to request JSON, or '-' to read stdin.")
     parser.add_argument("--target", help="Target name or gene symbol for the integrated pipeline.")
-    parser.add_argument("--disease", help="Disease for --target (defaults for BACE1 and DPP4).")
+    parser.add_argument("--disease", help="Optional disease filter for --target.")
     parser.add_argument("--json", action="store_true", help="Also print the full result JSON.")
     args = parser.parse_args(argv)
     if (args.request is None) == (args.target is None):
@@ -416,13 +421,9 @@ def main(argv: list[str] | None = None) -> int:
             target = args.target.strip()
             if not target:
                 raise ValueError("--target cannot be empty.")
-            demo_name = target.upper()
-            disease = (args.disease or DEMO_DISEASES.get(demo_name) or "").strip()
-            if not disease:
-                raise ValueError("--disease is required for targets other than BACE1 and DPP4.")
             request = validate_request({
-                "agent": "integrated", "target": demo_name if demo_name in DEMO_DISEASES else target,
-                "disease": disease, "options": {"fast": True},
+                "agent": "integrated", "target": target,
+                "disease": args.disease, "options": {"fast": True},
             })
         else:
             request = load_request(args.request)

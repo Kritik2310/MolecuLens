@@ -178,11 +178,13 @@ For the full integrated workflow, run this from the repository root:
 ```powershell
 python main.py --target BACE1
 python main.py --target DPP4
+python main.py --target EGFR
 python main.py --target EGFR --disease "lung cancer"
 ```
 
-Only BACE1 and DPP4 have default diseases and Prediction demo models. A custom
-target requires `--disease`; Prediction is skipped if the target has no model.
+The `--target` value goes directly to Literature, and `--disease` is an optional
+search filter. No disease is assumed when it is omitted. Prediction demo models
+are currently available only for BACE1 and DPP4; other targets skip Prediction.
 Integrated runs show stage progress and print the absolute path to the saved
 result, not the JSON body. Use `--json` if you also want JSON on stdout.
 

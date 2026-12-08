@@ -44,11 +44,11 @@ class JsonRequestTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "needs 'disease'"):
             main.validate_request({"agent": "both", "target": "EGFR"})
 
-    def test_integrated_request_requires_target_and_disease(self):
+    def test_integrated_request_requires_target_but_disease_is_optional(self):
         with self.assertRaisesRegex(ValueError, "needs 'target' or 'gene'"):
             main.validate_request({"agent": "integrated", "disease": "lung cancer"})
-        with self.assertRaisesRegex(ValueError, "needs 'disease'"):
-            main.validate_request({"agent": "integrated", "gene": "EGFR"})
+        request = main.validate_request({"agent": "integrated", "gene": "EGFR"})
+        self.assertIsNone(request.get("disease"))
 
     def integrated_request(self, output_dir):
         return {"agent": "integrated", "gene": "BACE1", "disease": "Alzheimer's Disease",
@@ -228,10 +228,10 @@ class JsonRequestTests(unittest.TestCase):
             patch.object(main, "run_request", return_value=report) as run,
             patch("sys.stdout", new_callable=io.StringIO) as output,
         ):
-            self.assertEqual(main.main(["--target", "bace1"]), 0)
+            self.assertEqual(main.main(["--target", "BACE1"]), 0)
         request = run.call_args.args[0]
         self.assertEqual(request["target"], "BACE1")
-        self.assertEqual(request["disease"], "Alzheimer's Disease")
+        self.assertIsNone(request["disease"])
         self.assertEqual(output.getvalue().splitlines(), [
             f"Result: {Path(report['output_directory'], 'integrated_pipeline.json').resolve()}"
         ])
@@ -249,10 +249,30 @@ class JsonRequestTests(unittest.TestCase):
         self.assertEqual(json.loads(output.getvalue()), report)
         self.assertIn("integrated_pipeline.json", terminal.getvalue())
 
-    def test_cli_requires_disease_for_custom_target(self):
-        with patch.object(main, "run_request") as run, patch("sys.stderr", new_callable=io.StringIO):
-            self.assertEqual(main.main(["--target", "EGFR"]), 2)
-        run.assert_not_called()
+    def test_cli_target_only_reaches_literature_and_downstream(self):
+        target_report = self.target_report()
+        target_report.update(disease={"name": ""})
+        with (
+            tempfile.TemporaryDirectory() as output_dir,
+            patch.object(main, "_create_integrated_output_dir", return_value=Path(output_dir)),
+            patch.object(main, "_run_literature", return_value={"papers": [{}]}) as literature,
+            patch.object(main, "_run_target", return_value=target_report) as target,
+            patch.object(main, "_evaluate_molecules", return_value={
+                "status": "PASS",
+                "molecule_output": {"status": "success", "candidate_molecules": [{}]},
+            }) as molecule,
+            patch.object(main, "_predict_molecules", return_value={"status": "skipped"}),
+            patch("sys.stdout", new_callable=io.StringIO),
+            patch("sys.stderr", new_callable=io.StringIO),
+        ):
+            self.assertEqual(main.main(["--target", "EGFR"]), 0)
+            self.assertTrue((Path(output_dir) / "integrated_pipeline.json").exists())
+        self.assertEqual(literature.call_args.args[0]["target"], "EGFR")
+        self.assertIsNone(literature.call_args.args[0]["disease"])
+        self.assertIsNone(target.call_args.args[0]["disease"])
+        self.assertEqual(molecule.call_args.args[0]["disease"]["name"], "Not specified")
+        self.assertEqual(main._literature_query("EGFR"), '"EGFR"')
+        self.assertEqual(main._literature_query("EGFR", "lung cancer"), '"EGFR" "lung cancer"')
 
     def test_rejects_unknown_fields_and_invalid_options(self):
         with self.assertRaisesRegex(ValueError, "Unknown request field"):
