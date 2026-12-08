@@ -240,6 +240,7 @@ def _predict_molecules(molecule_result: dict, gene_symbol: str) -> dict:
     from agents.prediction_agent.agents.prediction_agent.agent import PredictionAgent
 
     training_dir = Path(__file__).resolve().parent / "data" / "sample"
+    print("[4/4] Prediction Agent: ranking candidates", file=sys.stderr, flush=True)
     with redirect_stdout(sys.stderr):
         return PredictionAgent(str(training_dir)).run(molecule_result)
 
@@ -259,9 +260,21 @@ def _run_integrated(request: dict) -> dict:
             "output_file": str(run_dir / f"{name}.json"),
         }}
 
+    labels = {
+        "literature_agent": "[1/4] Literature Agent",
+        "target_agent": "[2/4] Target Agent",
+        "molecule_agent": "[3/4] Molecule Agent + Feedback",
+        "prediction_agent": "[4/4] Prediction Agent",
+    }
+
+    def progress(name, message):
+        print(f"{labels[name]}: {message}", file=sys.stderr, flush=True)
+
     def record(name, report):
         result[name] = report
         _save_json(report, run_dir / f"{name}.json")
+        if name in labels:
+            progress(name, str(report.get("status", "unknown")).upper())
 
     def finish(failed_stage=None):
         for name in ("literature_agent", "target_agent", "molecule_agent", "prediction_agent"):
@@ -291,6 +304,7 @@ def _run_integrated(request: dict) -> dict:
         return result
 
     # Literature uses the requested target and disease; Target still resolves canonical IDs.
+    progress("literature_agent", "running")
     try:
         lit = _run_literature(stage_request("literature_agent"))
         lit = {**lit, "status": "partial" if lit.get("errors") or not lit.get("papers") else "success"}
@@ -302,6 +316,7 @@ def _run_integrated(request: dict) -> dict:
                                       "Check dependencies, GROQ_API_KEY, and source connectivity."}]}
     record("literature_agent", lit)
 
+    progress("target_agent", "running")
     try:
         target_report = _run_target(
             stage_request("target_agent"), literature_report=lit if lit.get("papers") else None,
@@ -324,6 +339,7 @@ def _run_integrated(request: dict) -> dict:
         "disease": {"name": disease["name"]},
     }
 
+    progress("molecule_agent", "running")
     try:
         feedback = _evaluate_molecules(molecule_input)
     except Exception as exc:
@@ -332,6 +348,8 @@ def _run_integrated(request: dict) -> dict:
     record("molecule_evaluation", {key: feedback.get(key) for key in (
         "cycle_id", "status", "reason", "attempt_count", "evaluation", "feedback",
     )})
+    progress("molecule_agent", f"evaluation {feedback.get('status', 'UNKNOWN')} "
+             f"({feedback.get('attempt_count') or 0} attempt(s))")
     molecule_result = feedback.get("molecule_output") or {}
     if (feedback.get("status") not in ("PASS", "WARNING")
             or molecule_result.get("status") != "success"
@@ -341,6 +359,8 @@ def _run_integrated(request: dict) -> dict:
         return finish("molecule_evaluation")
     record("molecule_agent", molecule_result)
 
+    if molecule_result["candidate_molecules"]:
+        progress("prediction_agent", "checking candidates and target support")
     try:
         prediction = _predict_molecules(molecule_result, target["gene_symbol"])
     except Exception as exc:

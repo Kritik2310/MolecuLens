@@ -1,4 +1,5 @@
 import importlib
+import io
 import json
 import tempfile
 import unittest
@@ -116,9 +117,21 @@ class JsonRequestTests(unittest.TestCase):
             patch.object(main, "_run_target", side_effect=profile),
             patch.object(main, "_evaluate_molecules", side_effect=evaluate),
             patch.object(main, "_predict_molecules", side_effect=predict),
+            patch("sys.stderr", new_callable=io.StringIO) as terminal,
         ):
             result = main.run_request(self.integrated_request(output_dir))
             files = {path.name for path in Path(result["output_directory"]).glob("*.json")}
+        messages = terminal.getvalue()
+        expected = [
+            "[1/4] Literature Agent: running", "[1/4] Literature Agent: SUCCESS",
+            "[2/4] Target Agent: running", "[2/4] Target Agent: SUCCESS",
+            "[3/4] Molecule Agent + Feedback: running",
+            "[3/4] Molecule Agent + Feedback: evaluation WARNING (2 attempt(s))",
+            "[4/4] Prediction Agent: checking candidates and target support",
+            "[4/4] Prediction Agent: SUCCESS",
+        ]
+        positions = [messages.index(line) for line in expected]
+        self.assertEqual(positions, sorted(positions))
         self.assertEqual(stages, ["literature", "target", "molecule", "prediction"])
         self.assertEqual(result["status"], "success")
         self.assertEqual(result["summary"]["evaluation_attempts"], 2)
