@@ -3,13 +3,14 @@ from __future__ import annotations
 
 import json
 from typing import Optional
+from urllib.parse import quote as url_quote
 
 from . import prompts
 from .evidence import DIRECT_FACTOR, LIT_STUDY_TYPES, EvidenceStore, literature_confidence, verify_quote
 from .http_client import HttpClient, SourceError
 from .llm import LLMError
 from .sources import europepmc
-from .util import as_list, as_str
+from .util import as_list, as_str, norm_ws
 
 BATCH = 4
 MAX_CLAIMS_PER_PAPER = 3
@@ -88,3 +89,38 @@ def extract_claims(llm, store: EvidenceStore, papers: list[dict], names: list[st
             per_paper[pmid] = per_paper.get(pmid, 0) + 1
             added += 1
     return added
+
+
+def import_verified_claims(report: dict, store: EvidenceStore, max_papers: int) -> tuple[int, set[str]]:
+    """Reuse supported upstream claims with matching paper IDs and verbatim quotes."""
+    papers = {
+        p["paper_id"]: p for p in as_list(report.get("papers"))[:max_papers]
+        if isinstance(p, dict) and isinstance(p.get("paper_id"), str)
+    }
+    evidence_ids = set()
+    per_paper: dict[str, int] = {}
+    for claim in as_list(report.get("claims")):
+        if not isinstance(claim, dict) or claim.get("verification_status") != "supported":
+            continue
+        paper_id = as_str(claim.get("paper_id"))
+        paper = papers.get(paper_id)
+        if not paper or per_paper.get(paper_id, 0) >= MAX_CLAIMS_PER_PAPER:
+            continue
+        text = as_str(claim.get("text"))
+        quote = norm_ws(as_str(claim.get("quote")))
+        abstract = norm_ws(as_str(paper.get("abstract")))
+        if not text or len(quote) < 15 or quote.casefold() not in abstract.casefold():
+            continue
+        pmid, doi = as_str(paper.get("pmid")), as_str(paper.get("doi"))
+        if pmid.isascii() and pmid.isdigit():
+            source, url = f"PubMed:{pmid}", f"https://pubmed.ncbi.nlm.nih.gov/{pmid}/"
+        elif doi.startswith("10.") and "/" in doi:
+            source, url = f"DOI:{doi}", "https://doi.org/" + url_quote(doi, safe="/")
+        else:
+            continue
+        evidence_ids.add(store.add(
+            claim=text, source=source, url=url, quote=quote[:300],
+            confidence=literature_confidence("unclear", "indirect"), study_type="unclear",
+        ))
+        per_paper[paper_id] = per_paper.get(paper_id, 0) + 1
+    return len(papers), evidence_ids

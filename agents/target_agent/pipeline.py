@@ -51,7 +51,8 @@ def _empty_report(run_id, objective, status, name, disease, used, versions, warn
 
 def run_target_agent(objective: Optional[str] = None, *, target: Optional[str] = None, gene: Optional[str] = None,
                      disease: Optional[str] = None, run_id: Optional[str] = None, cfg: Optional[Config] = None,
-                     http: Optional[HttpClient] = None, llm=None, write: bool = True) -> dict:
+                     http: Optional[HttpClient] = None, llm=None, write: bool = True,
+                     literature_report: Optional[dict] = None) -> dict:
     cfg = cfg or Config.from_env()
     http = http or HttpClient(cfg)
     run_id = run_id or next_run_id(cfg.output_dir)
@@ -230,7 +231,17 @@ def run_target_agent(objective: Optional[str] = None, *, target: Optional[str] =
 
     # ---- 6. literature -----------------------------------------------------------
     n_papers = n_claims = 0
-    if llm is not None:
+    if literature_report is not None:
+        n_papers, imported_ids = literature.import_verified_claims(
+            literature_report, store, cfg.max_papers,
+        )
+        n_claims = len(imported_ids)
+        base_cited.update(imported_ids)
+        if imported_ids:
+            use("Literature Agent")
+        elif n_papers:
+            warnings.append("No usable verified claims were provided by the Literature Agent.")
+    elif llm is not None:
         names = [n for n in (target_block["name"], gene_symbol, tname) if n]
         papers = literature.gather_papers(http, names, dname, cfg.max_papers, warnings)
         n_papers = len(papers)
@@ -289,8 +300,8 @@ def run_target_agent(objective: Optional[str] = None, *, target: Optional[str] =
     uncertainties = []
     if llm is not None and "clinical" not in types:
         uncertainties.append("No direct human clinical evidence was found in the retrieved sources.")
-    if llm is not None and n_claims and not (types & {"clinical", "in_vivo"}):
-        uncertainties.append("Mechanistic evidence comes from in vitro, computational or review sources only.")
+    if n_claims and not (types & {"clinical", "in_vivo"}):
+        uncertainties.append("No clinical or in vivo study type was established for the literature claims.")
     if not entry["pdb_ids"]:
         uncertainties.append("No experimental PDB structure was found for this target.")
     if chembl_ok and not ligands_out:

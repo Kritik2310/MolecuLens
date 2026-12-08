@@ -1,7 +1,6 @@
+import importlib
 import json
-import sys
 import tempfile
-import types
 import unittest
 from pathlib import Path
 from unittest.mock import patch
@@ -50,171 +49,166 @@ class JsonRequestTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "needs 'disease'"):
             main.validate_request({"agent": "integrated", "gene": "EGFR"})
 
-    def test_integrated_pipeline_skips_downstream_agents_when_target_fails(self):
-        target_report = {"status": "failed", "run_id": "run-failed"}
-        with tempfile.TemporaryDirectory() as output_dir:
-            with patch.object(main, "_run_target", return_value=target_report):
-                result = main._run_integrated({
-                    "agent": "integrated",
-                    "gene": "EGFR",
-                    "disease": "lung cancer",
-                    "options": {"output_dir": output_dir},
-                })
-            saved_files = {
-                path.name for path in Path(result["output_directory"]).glob("*.json")
-            }
+    def integrated_request(self, output_dir):
+        return {"agent": "integrated", "gene": "BACE1", "disease": "Alzheimer's Disease",
+                "options": {"output_dir": output_dir}}
 
-        self.assertEqual(result["status"], "failed")
-        self.assertEqual(result["target_agent"], target_report)
+    def target_report(self):
+        return {
+            "status": "success", "run_id": "run-test",
+            "target": {"name": "Beta-secretase 1", "gene_symbol": "BACE1",
+                       "uniprot_id": "P56817", "target_type": "protein"},
+            "disease": {"name": "Alzheimer's Disease"},
+        }
+
+    def test_integrated_pipeline_preserves_literature_when_target_fails(self):
+        target = {"status": "failed", "run_id": "run-failed"}
+        with (
+            tempfile.TemporaryDirectory() as output_dir,
+            patch.object(main, "_run_literature", return_value={"papers": [{}], "claims": []}),
+            patch.object(main, "_run_target", return_value=target),
+            patch.object(main, "_evaluate_molecules") as molecule,
+            patch.object(main, "_predict_molecules") as predict,
+        ):
+            result = main.run_request(self.integrated_request(output_dir))
+            saved = json.loads((Path(result["output_directory"]) /
+                                "integrated_pipeline.json").read_text(encoding="utf-8"))
+            self.assertEqual(saved, result)
+        self.assertEqual(result["failed_stage"], "target_agent")
+        self.assertEqual(result["target_agent"], target)
+        self.assertEqual(result["literature_agent"]["status"], "success")
         self.assertEqual(result["molecule_agent"]["status"], "skipped")
         self.assertEqual(result["prediction_agent"]["status"], "skipped")
-        self.assertEqual(result["literature_agent"]["status"], "skipped")
-        self.assertEqual(saved_files, {
-                "target_agent.json",
-                "molecule_agent.json",
-                "prediction_agent.json",
-                "literature_agent.json",
-                "integrated_pipeline.json",
-            })
+        molecule.assert_not_called()
+        predict.assert_not_called()
 
-    def test_integrated_pipeline_hands_off_resolved_target(self):
-        target_report = {
-            "status": "success",
-            "run_id": "run-test",
-            "target": {
-                "name": "Beta-secretase 1",
-                "gene_symbol": "BACE1",
-                "uniprot_id": "P56817",
-                "target_type": "protein",
-            },
-            "disease": {"name": "Alzheimer's Disease"},
-        }
-        molecule_result = {
-            "status": "success",
-            "candidate_molecules": [{"name": "candidate"}],
-        }
-        molecule_inputs = []
-        prediction_inputs = []
-        molecule_module = types.ModuleType("agents.molecule_agent.molecule_agent")
-        molecule_module.molecule_agent = lambda data: (
-            molecule_inputs.append(data) or molecule_result
-        )
+    def test_integrated_pipeline_handoffs_and_warning_gate(self):
+        stages = []
+        papers = [{"paper_id": "PMID:123"}]
+        target = self.target_report()
+        accepted = {"status": "success", "candidate_molecules": [{"name": "candidate"}]}
 
-        prediction_module = types.ModuleType(
-            "agents.prediction_agent.agents.prediction_agent.agent"
-        )
-        prediction_config = types.ModuleType(
-            "agents.prediction_agent.agents.prediction_agent.config"
-        )
-        prediction_config.SUPPORTED_TARGETS = {"BACE1", "DPP4"}
+        def literature(request):
+            stages.append("literature")
+            self.assertEqual(request["gene"], "BACE1")
+            return {"papers": papers, "claims": [], "errors": []}
 
-        class FakePredictionAgent:
-            def __init__(self, training_dir):
-                self.training_dir = training_dir
+        def profile(request, *, literature_report):
+            stages.append("target")
+            self.assertIs(literature_report["papers"], papers)
+            return target
 
-            def run(self, input_data):
-                prediction_inputs.append(input_data)
-                return {"status": "success", "predictions": []}
+        def evaluate(payload):
+            stages.append("molecule")
+            self.assertEqual(payload["target"], target["target"])
+            self.assertEqual(payload["disease"], target["disease"])
+            return {"status": "WARNING", "attempt_count": 2, "molecule_output": accepted}
 
-        prediction_module.PredictionAgent = FakePredictionAgent
-        literature_reports = []
+        def predict(payload, gene):
+            stages.append("prediction")
+            self.assertIs(payload, accepted)
+            self.assertEqual(gene, "BACE1")
+            return {"status": "success", "predictions": [{"rank": 1}]}
 
-        with tempfile.TemporaryDirectory() as output_dir:
-            with (
-                patch.object(main, "_run_target", return_value=target_report),
-                patch.object(
-                    main,
-                    "_run_literature",
-                    side_effect=lambda request: literature_reports.append(request) or {
-                        "papers": [],
-                        "claims": [],
-                        "errors": [],
-                    },
-                ),
-                patch.dict(
-                    sys.modules,
-                    {
-                        "agents.molecule_agent.molecule_agent": molecule_module,
-                        "agents.prediction_agent.agents.prediction_agent.agent": prediction_module,
-                        "agents.prediction_agent.agents.prediction_agent.config": prediction_config,
-                    },
-                ),
-            ):
-                result = main._run_integrated({
-                    "agent": "integrated",
-                    "gene": "BACE1",
-                    "disease": "Alzheimer's Disease",
-                    "options": {"output_dir": output_dir},
-                })
-            integrated_output_dir = Path(result["output_directory"])
-            saved_files = {path.name for path in integrated_output_dir.glob("*.json")}
-            molecule_file = (integrated_output_dir / "molecule_agent.json").read_text(
-                encoding="utf-8"
-            )
-
+        with (
+            tempfile.TemporaryDirectory() as output_dir,
+            patch.object(main, "_run_literature", side_effect=literature),
+            patch.object(main, "_run_target", side_effect=profile),
+            patch.object(main, "_evaluate_molecules", side_effect=evaluate),
+            patch.object(main, "_predict_molecules", side_effect=predict),
+        ):
+            result = main.run_request(self.integrated_request(output_dir))
+            files = {path.name for path in Path(result["output_directory"]).glob("*.json")}
+        self.assertEqual(stages, ["literature", "target", "molecule", "prediction"])
         self.assertEqual(result["status"], "success")
-        self.assertEqual(result["target_agent"], target_report)
-        self.assertEqual(molecule_inputs[0]["target"]["uniprot_id"], "P56817")
-        self.assertEqual(molecule_inputs[0]["target"]["gene_symbol"], "BACE1")
-        self.assertEqual(molecule_inputs[0]["disease"]["name"], "Alzheimer's Disease")
-        self.assertIs(prediction_inputs[0], molecule_result)
-        self.assertEqual(literature_reports[0]["gene"], "BACE1")
-        self.assertEqual(literature_reports[0]["disease"], "Alzheimer's Disease")
-        self.assertEqual(
-            literature_reports[0]["options"]["output_file"],
-            str(Path(result["output_directory"]) / "literature_agent.json"),
-        )
-        self.assertEqual(result["literature_agent"]["status"], "success")
-        self.assertEqual(result["summary"]["candidate_count"], 1)
-        self.assertEqual(saved_files, {
-                "target_agent.json",
-                "molecule_agent.json",
-                "prediction_agent.json",
-                "literature_agent.json",
-                "integrated_pipeline.json",
-            })
-        self.assertEqual(json.loads(molecule_file), molecule_result)
+        self.assertEqual(result["summary"]["evaluation_attempts"], 2)
+        self.assertEqual(result["summary"]["evaluation_status"], "WARNING")
+        self.assertEqual(result["summary"]["prediction_count"], 1)
+        self.assertEqual(files, {
+            "literature_agent.json", "target_agent.json", "molecule_agent.json",
+            "molecule_evaluation.json", "prediction_agent.json", "integrated_pipeline.json",
+        })
 
-    def test_integrated_pipeline_marks_literature_warnings_partial(self):
-        target_report = {
-            "status": "success",
-            "run_id": "run-test",
-            "target": {
-                "name": "Beta-secretase 1",
-                "gene_symbol": "BACE1",
-                "uniprot_id": "P56817",
-                "target_type": "protein",
-            },
-            "disease": {"name": "Alzheimer's Disease"},
-        }
-        molecule_module = types.ModuleType("agents.molecule_agent.molecule_agent")
-        molecule_module.molecule_agent = lambda data: {
-            "status": "success",
-            "candidate_molecules": [],
-        }
+    def test_integrated_pipeline_never_predicts_after_evaluation_failure(self):
+        feedback = {"status": "FAIL", "attempt_count": 3, "reason": "Retries exhausted.",
+                    "molecule_output": {"status": "success", "candidate_molecules": [{}]}}
+        with (
+            tempfile.TemporaryDirectory() as output_dir,
+            patch.object(main, "_run_literature", return_value={"papers": [{}]}),
+            patch.object(main, "_run_target", return_value=self.target_report()),
+            patch.object(main, "_evaluate_molecules", return_value=feedback),
+            patch.object(main, "_predict_molecules") as predict,
+        ):
+            result = main.run_request(self.integrated_request(output_dir))
+        self.assertEqual(result["failed_stage"], "molecule_evaluation")
+        self.assertEqual(result["summary"]["evaluation_attempts"], 3)
+        self.assertEqual(result["prediction_agent"]["status"], "skipped")
+        predict.assert_not_called()
 
-        with tempfile.TemporaryDirectory() as output_dir:
-            with (
-                patch.object(main, "_run_target", return_value=target_report),
-                patch.object(main, "_run_literature", return_value={
-                    "papers": [],
-                    "claims": [],
-                    "errors": [{"node": "search_text_sources", "message": "source unavailable"}],
-                }),
-                patch.dict(
-                    sys.modules,
-                    {"agents.molecule_agent.molecule_agent": molecule_module},
-                ),
-            ):
-                result = main._run_integrated({
-                    "agent": "integrated",
-                    "gene": "BACE1",
-                    "disease": "Alzheimer's Disease",
-                    "options": {"output_dir": output_dir},
-                })
-
-        self.assertEqual(result["literature_agent"]["status"], "partial")
+    def test_literature_unavailability_yields_partial_run(self):
+        with (
+            tempfile.TemporaryDirectory() as output_dir,
+            patch.object(main, "_run_literature", side_effect=KeyError("GROQ_API_KEY")),
+            patch.object(main, "_run_target", return_value=self.target_report()) as target,
+            patch.object(main, "_evaluate_molecules", return_value={
+                "status": "PASS", "molecule_output": {"status": "success", "candidate_molecules": [{}]},
+            }),
+            patch.object(main, "_predict_molecules", return_value={"status": "success"}),
+        ):
+            result = main.run_request(self.integrated_request(output_dir))
+        self.assertEqual(result["literature_agent"]["status"], "failed")
         self.assertEqual(result["status"], "partial")
+        self.assertIsNone(target.call_args.kwargs["literature_report"])
+
+    def test_bace1_with_real_feedback_and_prediction_on_fixtures(self):
+        target = self.target_report()
+        retrieval = importlib.import_module("agents.molecule_agent.molecule_agent")
+        # Synthetic assay row exercises both real components, not biological validity.
+        candidate = {
+            "name": "Test candidate", "chembl_id": "CHEMBL1", "smiles": "CCOc1ccccc1",
+            "source": "ChEMBL",
+            "activity_records": [{"target_chembl_id": "CHEMBL4822", "standard_type": "IC50",
+                                  "standard_value": 100, "standard_units": "nM",
+                                  "assay_chembl_id": "CHEMBL2"}],
+        }
+        accepted = {"status": "success", "run_id": "fixture-bace1",
+                    "target": {**target["target"], "chembl_target_id": "CHEMBL4822"},
+                    "disease": target["disease"], "candidate_molecules": [candidate]}
+        with (
+            tempfile.TemporaryDirectory() as output_dir,
+            patch.object(main, "_run_literature", return_value={"papers": [{"paper_id": "fixture"}]}),
+            patch.object(main, "_run_target", return_value=target),
+            patch.object(retrieval, "molecule_agent", return_value=accepted) as retrieve,
+            patch.object(retrieval, "OUTPUT_DIR", Path(output_dir)),
+        ):
+            result = main.run_request(self.integrated_request(output_dir))
+        retrieve.assert_called_once()
+        self.assertEqual(result["status"], "success", result.get("failed_stage"))
+        self.assertIn(result["summary"]["evaluation_status"], ("PASS", "WARNING"))
+        self.assertEqual(result["summary"]["prediction_count"], 1)
+
+    def test_prediction_skips_unsupported_target_or_empty_list(self):
+        self.assertEqual(main._predict_molecules({"candidate_molecules": [{}]}, "EGFR")["status"], "skipped")
+        self.assertEqual(main._predict_molecules({"candidate_molecules": []}, "BACE1")["status"], "skipped")
+
+    def test_target_imports_only_supported_claims_with_a_verbatim_quote(self):
+        from agents.target_agent.evidence import EvidenceStore
+        from agents.target_agent.literature import import_verified_claims
+
+        quote = "The cited abstract describes a measured change."
+        supported = {"paper_id": "PMID:123", "verification_status": "supported",
+                     "text": "A measured change was reported.", "quote": quote}
+        report = {
+            "papers": [{"paper_id": "PMID:123", "pmid": "123", "abstract": quote}],
+            "claims": [supported,
+                       {**supported, "text": "Wrong paper", "paper_id": "PMID:456"},
+                       {**supported, "text": "Wrong quote", "quote": "This is absent from the abstract."},
+                       {**supported, "text": "Wrong verdict", "verification_status": "uncertain"}],
+        }
+        store = EvidenceStore()
+        n, ids = import_verified_claims(report, store, max_papers=3)
+        self.assertEqual((n, len(ids)), (1, 1))
+        self.assertEqual(store.all()[0]["source"], "PubMed:123")
 
     def test_rejects_unknown_fields_and_invalid_options(self):
         with self.assertRaisesRegex(ValueError, "Unknown request field"):

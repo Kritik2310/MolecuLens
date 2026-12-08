@@ -4,6 +4,7 @@ from __future__ import annotations
 import argparse
 import json
 import sys
+from contextlib import redirect_stdout
 from datetime import datetime
 from pathlib import Path
 from typing import Any
@@ -106,7 +107,7 @@ def load_request(path: str) -> dict:
     return validate_request(data)
 
 
-def _run_target(request: dict) -> dict:
+def _run_target(request: dict, *, literature_report: dict | None = None) -> dict:
     from agents.target_agent.config import Config
     from agents.target_agent.pipeline import run_target_agent
 
@@ -133,6 +134,7 @@ def _run_target(request: dict) -> dict:
         run_id=options.get("run_id"),
         cfg=config,
         write=not options.get("output_file"),
+        **({"literature_report": literature_report} if literature_report is not None else {}),
     )
 
 
@@ -215,127 +217,137 @@ def _save_json(data: dict, path: Path) -> None:
     path.write_text(json.dumps(data, indent=2, ensure_ascii=False), encoding="utf-8")
 
 
+def _evaluate_molecules(molecule_input: dict) -> dict:
+    from agents.molecule_agent.feedback_evaluator import run_with_feedback
+
+    # Keep the JSON request CLI's stdout machine-readable.
+    with redirect_stdout(sys.stderr):
+        return run_with_feedback(molecule_input)
+
+
+def _predict_molecules(molecule_result: dict, gene_symbol: str) -> dict:
+    from agents.prediction_agent.agents.prediction_agent.config import SUPPORTED_TARGETS
+
+    prediction_target = gene_symbol.upper()
+    if prediction_target not in SUPPORTED_TARGETS:
+        return {"status": "skipped", "reason": (
+            f"Prediction Agent does not support {prediction_target}. "
+            f"Supported targets: {', '.join(sorted(SUPPORTED_TARGETS))}."
+        )}
+    if not molecule_result["candidate_molecules"]:
+        return {"status": "skipped", "reason": "Molecule Agent returned no candidates."}
+
+    from agents.prediction_agent.agents.prediction_agent.agent import PredictionAgent
+
+    training_dir = Path(__file__).resolve().parent / "data" / "sample"
+    with redirect_stdout(sys.stderr):
+        return PredictionAgent(str(training_dir)).run(molecule_result)
+
+
 def _run_integrated(request: dict) -> dict:
     options = request["options"]
     run_dir = _create_integrated_output_dir(options.get("output_dir", "outputs"))
-    target_path = run_dir / "target_agent.json"
-    target_request = {
-        **request,
-        "options": {
-            **options,
-            "output_dir": str(run_dir),
-            "output_file": str(target_path),
-        },
+    result = {
+        "agent": "MolecuLensIntegratedPipeline",
+        "run_id": options.get("run_id") or run_dir.name,
+        "output_directory": str(run_dir),
     }
-    target_report = _run_target(target_request)
-    _save_json(target_report, target_path)
-    if target_report.get("status") == "failed":
-        result = {
-            "agent": "MolecuLensIntegratedPipeline",
-            "run_id": target_report.get("run_id"),
-            "status": "failed",
-            "target_agent": target_report,
-            "molecule_agent": {"status": "skipped", "reason": "Target Agent failed."},
-            "prediction_agent": {"status": "skipped", "reason": "Target Agent failed."},
-            "literature_agent": {"status": "skipped", "reason": "Target Agent failed."},
-            "output_directory": str(run_dir),
+
+    def stage_request(name):
+        return {**request, "options": {
+            **options, "output_dir": str(run_dir),
+            "output_file": str(run_dir / f"{name}.json"),
+        }}
+
+    def record(name, report):
+        result[name] = report
+        _save_json(report, run_dir / f"{name}.json")
+
+    def finish(failed_stage=None):
+        for name in ("literature_agent", "target_agent", "molecule_agent", "prediction_agent"):
+            if name not in result:
+                record(name, {"status": "skipped", "reason": f"Stopped at {failed_stage}."})
+        molecule = result["molecule_agent"]
+        prediction = result["prediction_agent"]
+        literature = result["literature_agent"]
+        evaluation = result.get("molecule_evaluation", {})
+        result["summary"] = {
+            "candidate_count": len(molecule.get("candidate_molecules", [])),
+            "prediction_count": len(prediction.get("predictions", [])),
+            "literature_paper_count": len(literature.get("papers", [])),
+            "literature_claim_count": len(literature.get("claims", [])),
+            "evaluation_status": evaluation.get("status"),
+            "evaluation_attempts": evaluation.get("attempt_count", 0),
         }
-        for name in ("molecule_agent", "prediction_agent", "literature_agent"):
-            _save_json(result[name], run_dir / f"{name}.json")
+        if failed_stage:
+            result.update(status="failed", failed_stage=failed_stage)
+        elif all(result[name]["status"] == "success" for name in (
+            "literature_agent", "target_agent", "molecule_agent", "prediction_agent"
+        )):
+            result["status"] = "success"
+        else:
+            result["status"] = "partial"
         _save_json(result, run_dir / "integrated_pipeline.json")
         return result
 
-    from agents.molecule_agent.molecule_agent import molecule_agent
+    # Literature uses the requested target and disease; Target still resolves canonical IDs.
+    try:
+        lit = _run_literature(stage_request("literature_agent"))
+        lit = {**lit, "status": "partial" if lit.get("errors") or not lit.get("papers") else "success"}
+    except (Exception, SystemExit) as exc:
+        # Do not copy provider exceptions into reports; they can contain credentials or URLs.
+        lit = {"status": "failed", "papers": [], "claims": [],
+               "errors": [{"node": "literature_agent",
+                           "message": f"Literature unavailable ({type(exc).__name__}). "
+                                      "Check dependencies, GROQ_API_KEY, and source connectivity."}]}
+    record("literature_agent", lit)
 
-    target = target_report["target"]
-    disease = target_report["disease"]
-    gene_symbol = target.get("gene_symbol")
-    if not gene_symbol:
-        raise ValueError("Target Agent did not resolve a gene symbol for the Molecule Agent.")
+    try:
+        target_report = _run_target(
+            stage_request("target_agent"), literature_report=lit if lit.get("papers") else None,
+        )
+    except Exception as exc:
+        target_report = {"status": "failed",
+                         "reason": f"Target Agent could not complete ({type(exc).__name__})."}
+    record("target_agent", target_report)
+    result["run_id"] = target_report.get("run_id") or result["run_id"]
+    if target_report.get("status") not in ("success", "partial"):
+        return finish("target_agent")
+
+    target, disease = target_report.get("target") or {}, target_report.get("disease") or {}
+    keys = ("name", "gene_symbol", "uniprot_id", "target_type")
+    if not all(target.get(key) for key in keys) or not disease.get("name"):
+        record("molecule_agent", {"status": "failed", "reason": "Incomplete Target Agent handoff."})
+        return finish("molecule_agent")
     molecule_input = {
-        "target": {
-            "name": target["name"],
-            "gene_symbol": gene_symbol,
-            "uniprot_id": target["uniprot_id"],
-            "target_type": target["target_type"],
-        },
+        "target": {key: target[key] for key in keys},
         "disease": {"name": disease["name"]},
     }
-    molecule_result = molecule_agent(molecule_input)
-    _save_json(molecule_result, run_dir / "molecule_agent.json")
-    if molecule_result.get("status") != "success":
-        raise RuntimeError("Molecule Agent did not complete successfully.")
 
-    from agents.prediction_agent.agents.prediction_agent.agent import PredictionAgent
-    from agents.prediction_agent.agents.prediction_agent.config import SUPPORTED_TARGETS
+    try:
+        feedback = _evaluate_molecules(molecule_input)
+    except Exception as exc:
+        feedback = {"status": "FAIL", "attempt_count": 0,
+                    "reason": f"Molecule Agent or evaluator could not complete ({type(exc).__name__})."}
+    record("molecule_evaluation", {key: feedback.get(key) for key in (
+        "cycle_id", "status", "reason", "attempt_count", "evaluation", "feedback",
+    )})
+    molecule_result = feedback.get("molecule_output") or {}
+    if (feedback.get("status") not in ("PASS", "WARNING")
+            or molecule_result.get("status") != "success"
+            or not isinstance(molecule_result.get("candidate_molecules"), list)):
+        record("molecule_agent", {**molecule_result, "status": "failed",
+                                  "reason": feedback.get("reason") or "Invalid evaluator output."})
+        return finish("molecule_evaluation")
+    record("molecule_agent", molecule_result)
 
-    prediction_target = str(gene_symbol or target["name"]).upper()
-    candidates = molecule_result.get("candidate_molecules")
-    if not isinstance(candidates, list):
-        raise ValueError("Molecule Agent candidate_molecules must be a list.")
-    if prediction_target not in SUPPORTED_TARGETS:
-        prediction_result = {
-            "status": "skipped",
-            "reason": (
-                f"Prediction Agent does not support {prediction_target}. "
-                f"Supported targets: {', '.join(sorted(SUPPORTED_TARGETS))}."
-            ),
-        }
-    elif not candidates:
-        prediction_result = {
-            "status": "skipped",
-            "reason": "Molecule Agent returned no candidates to predict.",
-        }
-    else:
-        training_dir = Path(__file__).resolve().parent / "data" / "sample"
-        prediction_result = PredictionAgent(str(training_dir)).run(molecule_result)
-    _save_json(prediction_result, run_dir / "prediction_agent.json")
-
-    literature_request = {
-        **request,
-        "target": target["name"],
-        "gene": target.get("gene_symbol"),
-        "disease": disease["name"],
-        "options": {
-            **options,
-            "output_dir": str(run_dir),
-            "output_file": str(run_dir / "literature_agent.json"),
-        },
-    }
-    literature_data = _run_literature(literature_request)
-    literature_errors = literature_data.get("errors", [])
-    literature_result = {
-        **literature_data,
-        "status": "partial" if literature_errors else "success",
-    }
-    _save_json(literature_result, run_dir / "literature_agent.json")
-
-    statuses = {
-        target_report.get("status"),
-        molecule_result.get("status"),
-        prediction_result.get("status"),
-        literature_result["status"],
-    }
-    status = "success" if statuses == {"success"} else "partial"
-
-    result = {
-        "agent": "MolecuLensIntegratedPipeline",
-        "run_id": target_report.get("run_id"),
-        "status": status,
-        "target_agent": target_report,
-        "molecule_agent": molecule_result,
-        "prediction_agent": prediction_result,
-        "literature_agent": literature_result,
-        "summary": {
-            "candidate_count": len(candidates),
-            "prediction_count": len(prediction_result.get("predictions", [])),
-            "literature_paper_count": len(literature_result.get("papers", [])),
-            "literature_claim_count": len(literature_result.get("claims", [])),
-        },
-        "output_directory": str(run_dir),
-    }
-    _save_json(result, run_dir / "integrated_pipeline.json")
-    return result
+    try:
+        prediction = _predict_molecules(molecule_result, target["gene_symbol"])
+    except Exception as exc:
+        prediction = {"status": "failed",
+                      "reason": f"Prediction Agent could not complete ({type(exc).__name__})."}
+    record("prediction_agent", prediction)
+    return finish("prediction_agent" if prediction.get("status") in {"failed", "error"} else None)
 
 
 def run_request(request: dict) -> dict:

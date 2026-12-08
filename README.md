@@ -153,18 +153,17 @@ python -m pip install -r agents/literature_agent/requirements.txt
 python -m pip install -r agents/target_agent/requirements.txt
 ```
 
-Create each agent's environment file from its example. In macOS/Linux:
+Create a local environment file for each agent. In macOS/Linux:
 
 ```bash
-cp agents/literature_agent/.env.example agents/literature_agent/.env
-cp agents/target_agent/.env.example agents/target_agent/.env
+touch agents/literature_agent/.env agents/target_agent/.env
 ```
 
 In Windows PowerShell:
 
 ```powershell
-Copy-Item agents\literature_agent\.env.example agents\literature_agent\.env
-Copy-Item agents\target_agent\.env.example agents\target_agent\.env
+notepad agents\literature_agent\.env
+notepad agents\target_agent\.env
 ```
 
 Each agent reads its own `.env`, so they can use different API keys. Add your
@@ -177,17 +176,17 @@ files.
 For the full integrated workflow, run this from the repository root:
 
 ```bash
-python main.py examples/requests/all_agents.json
+python main.py examples/requests/integrated.json
 ```
 
 On Windows PowerShell, use the same command:
 
 ```powershell
-python main.py examples/requests/all_agents.json
+python main.py examples/requests/integrated.json
 ```
 
 The run creates a timestamped directory under `outputs/integrated/` with
-separate Target, Molecule, Prediction, Literature, and combined JSON reports.
+separate Literature, Target, Molecule, Molecule Evaluation, Prediction, and combined JSON reports.
 The Prediction Agent has demo models only for BACE1 and DPP4; other targets skip
 that stage. Its included training CSVs are synthetic demonstration data, not
 biological activity measurements.
@@ -314,12 +313,13 @@ handled separately by the Prediction Agent.
 The normal way to run it is as part of the integrated workflow:
 
 ```bash
-python main.py examples/requests/all_agents.json
+python main.py examples/requests/integrated.json
 ```
 
-In an integrated run, the Target and Literature Agents start in parallel.
-After target resolution, Molecule retrieves up to 10 candidate compounds, then
-Prediction runs if the target is supported and candidates are available. The
+In an integrated run, Literature runs first and hands supported, source-linked
+claims to Target. After target resolution, Molecule retrieves up to 10 candidate
+compounds. The existing feedback evaluator must accept the batch before
+Prediction runs for a supported target with candidates. The
 Molecule result is saved as `molecule_agent.json` in that run's timestamped
 `outputs/integrated/` directory.
 
@@ -414,9 +414,8 @@ overrides that limit. For example, `"fast": true` with `"max_papers": 8` request
 up to eight papers. This can produce less complete reports; omit fast mode for
 the full search. Existing agent-specific CLI commands continue to work unchanged.
 
-Use `"agent": "integrated"` to run the Target and Literature Agents in parallel.
-Once the Target Agent resolves the target, the Molecule Agent retrieves
-candidates and the Prediction Agent ranks them when supported:
+Use `"agent": "integrated"` for Literature → Target → Molecule → Prediction.
+The Molecule Agent uses its existing feedback and retry loop before Prediction:
 
 ```json
 {
@@ -425,7 +424,7 @@ candidates and the Prediction Agent ranks them when supported:
   "disease": "Alzheimer's Disease",
   "options": {
     "fast": true,
-    "max_papers": 8
+    "max_papers": 3
   }
 }
 ```
@@ -433,20 +432,24 @@ candidates and the Prediction Agent ranks them when supported:
 Each integrated run saves separate JSON files in a timestamped folder under
 `outputs/integrated/` (or under `options.output_dir/integrated/` when configured):
 `target_agent.json`, `molecule_agent.json`, `prediction_agent.json`,
-`literature_agent.json`, and `integrated_pipeline.json`. If `options.output_file`
+`literature_agent.json`, `molecule_evaluation.json` when the Molecule Agent is
+reached, and `integrated_pipeline.json`. If `options.output_file`
 is provided, an additional copy of the combined result is written to that path.
 The included Prediction Agent only supports BACE1 and DPP4 and uses demo training
 labels; other targets still receive target, molecule, and literature results,
 but prediction is marked as skipped. Treat predictions as demo prioritization
 only, not scientific evidence.
 
-The integrated workflow passes the Target Agent's resolved target and disease
-to the Molecule Agent, then passes its candidate list to the Prediction Agent.
-The Literature Agent starts concurrently using the target and disease from the
-request. A failed target profile fails the combined run and skips Molecule and
-Prediction; Literature still completes. Any partial agent result or skipped
-prediction marks the combined run partial. Literature source warnings remain
-in its `errors` list and also mark the combined run partial.
+Literature starts using the target and disease in the request. Target reuses
+supported claims with a known paper and a matching quote; it still resolves the
+canonical target itself. If Literature is unavailable or returns no papers,
+Target uses its normal profiling flow and the combined run is marked partial if
+the downstream stages finish. Target failure stops Molecule and Prediction.
+
+The existing Molecule evaluator controls the next handoff: `PASS` and `WARNING`
+allow Prediction; `FAIL` blocks it and preserves the evaluation report. Unsupported
+targets or empty accepted batches skip Prediction and make the run partial. Provider
+and model limitations remain visible in the relevant stage results.
 
 ## Tests
 
