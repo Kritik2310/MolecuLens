@@ -1,477 +1,119 @@
-# MolecuLens
+# MolecuLens: Integrated Agents
 
-MolecuLens includes agents for target profiling, literature search, molecule
-retrieval, and candidate prioritization. Run commands from the repository root
-(the folder containing `agents/`). Setup instructions are provided for Windows,
-macOS, and Linux.
+This branch connects the four research agents in one run:
 
-## Project structure
+**Literature → Target → Molecule + Feedback → Prediction**
 
-```text
-MolecuLens/
-|-- agents/
-|   |-- __init__.py
-|   |-- molecule_agent/               # ChEMBL retrieval and feedback
-|   |   |-- molecule_agent.py
-|   |   |-- feedback_evaluator.py
-|   |   |-- integrated_pipeline.py
-|   |   |-- requirements.txt
-|   |   |-- outputs/bace1_molecule_output.json
-|   |   `-- README.md
-|   |-- prediction_agent/             # Candidate activity prioritization
-|   |   |-- README.md
-|   |   |-- requirements.txt
-|   |   |-- outputs/
-|   |   |   |-- bace1_prediction_cli.json
-|   |   |   `-- bace1_prediction_output.json
-|   |   `-- agents/
-|   |       `-- prediction_agent/
-|   |           |-- __init__.py
-|   |           |-- agent.py
-|   |           |-- config.py
-|   |           |-- featurizer.py
-|   |           |-- postprocessing.py
-|   |           |-- prediction_engine.py
-|   |           |-- preprocessing.py
-|   |           `-- predictor.py
-|   |-- literature_agent/
-|   |   |-- __init__.py
-|   |   |-- literature_agent.py       # Literature LangGraph workflow
-|   |   |-- run_live.py               # Literature Agent CLI
-|   |   |-- tools.py                  # ChEMBL, PubMed, Europe PMC clients
-|   |   |-- .env.example
-|   |   |-- requirements.txt
-|   |   `-- tests/
-|   |       `-- test_literature_agent.py
-|   `-- target_agent/
-|       |-- __init__.py
-|       |-- __main__.py               # Biology/Target Agent CLI
-|       |-- config.py
-|       |-- evidence.py
-|       |-- http_client.py
-|       |-- langgraph_node.py
-|       |-- literature.py
-|       |-- llm.py
-|       |-- pipeline.py
-|       |-- prompts.py
-|       |-- schema.py
-|       |-- synthesis.py
-|       |-- util.py
-|       |-- .env.example
-|       |-- README.md
-|       |-- requirements.txt
-|       |-- sources/
-|       |   |-- __init__.py
-|       |   |-- chembl.py
-|       |   |-- europepmc.py
-|       |   |-- kegg.py
-|       |   |-- opentargets.py
-|       |   |-- pubchem.py
-|       |   `-- uniprot.py
-|       `-- tests/
-|           |-- __init__.py
-|           |-- fakes.py
-|           `-- test_target_agent.py
-|-- data/sample/                       # Shared Prediction Agent training data
-|   |-- bace1_demo_training.csv
-|   `-- dpp4_demo_training.csv
-|-- data/
-|   `-- sample/
-|       |-- bace1_demo_training.csv
-|       `-- dpp4_demo_training.csv
-|-- examples/
-|   `-- requests/
-|       |-- all_agents.json
-|       |-- both.json
-|       |-- braf_melanoma.json
-|       |-- dpp4_diabetes.json
-|       |-- egfr_lung_cancer.json
-|       |-- integrated.json
-|       |-- literature.json
-|       `-- target.json
-|-- outputs/                           # Generated reports (git-ignored)
-|-- tests/
-|   `-- test_json_input.py
-|-- main.py
-|-- run_molecule.py                    # Molecule Agent CLI
-|-- run_pipeline.py                    # Molecule + Prediction CLI
-|-- test_input.json                    # Molecule Agent sample input
-|-- request.json
-|-- requirements.txt
-`-- README.md
-```
+**Start here:** From the repository root on `integrated-agents`, run `python main.py --target BACE1`. The terminal shows which stage is running and prints the path to the saved report when the run finishes.
 
-Local `.env` files, virtual environments, and caches are ignored by Git.
-Generated output reports are also ignored by default; only the request examples
-under `examples/requests/` are tracked as source files.
+[Quick start](#quick-start) · [How the agents connect](#how-the-agents-connect) · [Reading the statuses](#reading-the-statuses) · [Output files](#output-files) · [Tests and Git workflow](#tests-and-git-workflow)
 
-## Setup
+## Quick start
 
-Clone the repository and enter its root folder:
+### 1. Get the branch
 
-```bash
-git clone https://github.com/Kritik2310/MolecuLens.git
+For a new checkout:
+
+```powershell
+git clone --branch integrated-agents https://github.com/Kritik2310/MolecuLens.git
 cd MolecuLens
 ```
 
-These commands also work in Windows PowerShell.
-
-Use Python 3.11 or 3.12 for the broadest compatibility with the scientific
-Python dependencies.
-
-Create and activate a virtual environment:
-
-```bash
-# macOS/Linux
-python3.11 -m venv .venv
-source .venv/bin/activate
-python -m pip install --upgrade pip
-```
+If you already have the repo, use the same folder. Run `git status` first so you know whether you have local edits:
 
 ```powershell
-# Windows PowerShell
-py -3.11 -m venv .venv
-.venv\Scripts\Activate.ps1
-python -m pip install --upgrade pip
+git fetch origin
+git switch integrated-agents
+git pull --ff-only origin integrated-agents
 ```
 
-Install the shared Molecule/Prediction dependencies and both other agents'
-dependencies into that same environment:
+### 2. Install the packages
+
+Use a Python virtual environment. Python 3.11 or 3.12 is a good starting point. In the VS Code PowerShell terminal:
 
 ```powershell
-# Windows PowerShell
-python -m pip install -r requirements.txt
-python -m pip install -r agents\literature_agent\requirements.txt
-python -m pip install -r agents\target_agent\requirements.txt
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt -r agents/literature_agent/requirements.txt -r agents/target_agent/requirements.txt
 ```
 
-The same install commands work in macOS/Linux shells with forward slashes:
+On macOS/Linux, use `python3 -m venv .venv` and `source .venv/bin/activate`, then run the same install command. If PowerShell blocks activation, use `.\.venv\Scripts\python.exe` in place of `python` for the remaining commands.
 
-```bash
-python -m pip install -r requirements.txt
-python -m pip install -r agents/literature_agent/requirements.txt
-python -m pip install -r agents/target_agent/requirements.txt
-```
+### 3. Configure Groq for live evidence
 
-Create a local environment file for each agent. In macOS/Linux:
+Set `GROQ_API_KEY` in your local environment, or put it in both of these local files:
 
-```bash
-touch agents/literature_agent/.env agents/target_agent/.env
-```
+- `agents/literature_agent/.env`
+- `agents/target_agent/.env`
 
-In Windows PowerShell:
+Use a line like `GROQ_API_KEY=your_key_here`, replacing the placeholder in your own editor. Never commit or share the real key. Without it, Literature cannot extract claims and Target skips its LLM-based synthesis. A missing key does not automatically stop the rest of the pipeline.
 
-```powershell
-notepad agents\literature_agent\.env
-notepad agents\target_agent\.env
-```
-
-Each agent reads its own `.env`, so they can use different API keys. Add your
-Groq API key to both local `.env` files for the complete integrated workflow.
-The Literature Agent requires a working key; without one, LLM-based literature
-extraction cannot run. Optional NCBI contact details can improve responsible
-NCBI access. Never put real credentials in `.env.example` or commit local `.env`
-files.
-
-For the full integrated workflow, run this from the repository root:
+### 4. Run a target
 
 ```powershell
 python main.py --target BACE1
 python main.py --target DPP4
 python main.py --target EGFR
-python main.py --target EGFR --disease "lung cancer"
+python main.py --target BACE1 --disease "Alzheimer's disease"
 ```
 
-The `--target` value goes directly to Literature, and `--disease` is an optional
-search filter. No disease is assumed when it is omitted. Prediction demo models
-are currently available only for BACE1 and DPP4; other targets skip Prediction.
-Integrated runs show stage progress and print the absolute path to the saved
-result, not the JSON body. Use `--json` if you also want JSON on stdout.
+- The value after `--target` goes straight to Literature. Use the target name or gene symbol. Put multi-word names in quotes.
+- `--disease` is optional. Without it, the search is target-only; the pipeline does not pick a disease for you.
+- **Prediction has demo models for BACE1 and DPP4 only.** Other targets can run through the earlier stages when the sources resolve them. If an unsupported target reaches Prediction, that stage is skipped.
+- The short command uses fast mode. For an existing request file, use `python main.py examples/requests/integrated.json`. See the [request examples](examples/requests/) for options such as source selection or output directories.
+- Integrated runs show progress and the result path, not the full JSON. Add `--json` if you need the complete result printed to stdout.
 
-The JSON request form still works:
+## How the agents connect
 
-```bash
-python main.py examples/requests/integrated.json
-```
+| Stage | What it does | What the next stage receives |
+| --- | --- | --- |
+| **1. Literature** | Looks up papers for the target, with a disease filter if supplied. Extracts claims and checks them against their source text. | Target can reuse supported claims with a matching paper and quote. |
+| **2. Target** | Resolves the target and gathers biological context. It can still profile the target if Literature is unavailable. | Target name, gene symbol, UniProt ID, target type, and disease context if supplied. |
+| **3. Molecule + Feedback** | Retrieves candidate compounds from ChEMBL, enriches them with PubChem, and calls the existing feedback evaluator. The evaluator can ask Molecule to retry. | Only candidates from an accepted batch go to Prediction. Warnings are saved with the run. |
+| **4. Prediction** | Ranks accepted candidates for a supported target with the existing demo model. | The run report records candidate rankings, model details, and limitations. |
 
-On Windows PowerShell, use the same command:
+The prediction training labels are synthetic demo data. Treat the rankings as a software demonstration, not experimental evidence of activity, safety, or efficacy. This branch covers the four-agent workflow; the UI and Report Agent are separate work.
 
-```powershell
-python main.py examples/requests/integrated.json
-```
+## Reading the statuses
 
-The run creates a timestamped directory under `outputs/integrated/` with
-separate Literature, Target, Molecule, Molecule Evaluation, Prediction, and combined JSON reports.
-The Prediction Agent has demo models only for BACE1 and DPP4; other targets skip
-that stage. Its included training CSVs are synthetic demonstration data, not
-biological activity measurements.
+| Terminal status | What it means | Where to look |
+| --- | --- | --- |
+| **RUNNING** | The stage has started. A network-backed stage can take time to respond. | Wait for its next status line. |
+| **SUCCESS** | The stage produced a result and met its completion criteria. A successful Literature stage can still have zero verified claims, and Prediction can still list rejected candidates. | Open the stage JSON if you need details. |
+| **PARTIAL** | The stage produced a usable result but missed some evidence or work. For example, Target can resolve a UniProt ID without disease-specific evidence when you omit `--disease`. | Check `target_agent.json` → `warnings` or `literature_agent.json` → `errors`. |
+| **FAILED** | The stage could not complete. A Literature failure can still leave enough information for Target to continue. A failed Target, rejected Molecule batch, or failed Prediction makes the overall run fail. | Read that stage's `reason`, `errors`, or `warnings`. The combined report identifies the blocking stage with `failed_stage` when applicable. |
+| **SKIPPED** | The stage did not run, for example because a required stage failed, no candidates were available, or the target has no prediction model. | Read the stage's `reason`. |
 
-The agents call external services (including Groq, ChEMBL, PubChem, Europe PMC,
-UniProt, KEGG, and Open Targets). A successful setup does not guarantee every
-run will complete: network access, service availability/rate limits, valid API
-credentials, and currently available LLM models can affect results. Check the
-run's status and warnings in its JSON output.
+**Molecule evaluation has its own verdict:** `PASS` proceeds; `WARNING` proceeds and keeps the issues in the report; `FAIL` can trigger a bounded retry and blocks Prediction if the batch is still rejected. Look in `molecule_evaluation.json` for the verdict and attempt count.
 
-### Literature Agent environment
+**Overall result:** `success` means all four stages reported success. `partial` means a stage was incomplete or skipped without a blocking failure, for example if Literature failed but the later stages completed. `failed` means a required handoff or Prediction failed. The CLI exit code is `0` for success or partial, `1` for a failed integrated run, and `2` for invalid input. Check the saved status rather than relying on the exit code alone.
 
-| Variable | Purpose |
-|---|---|
-| `GROQ_API_KEY` | Groq API key used by the Literature Agent (required). |
-| `GROQ_MODEL` | Optional Groq model override; otherwise the agent selects an available model. |
-| `NCBI_EMAIL` | Optional contact email for NCBI requests. |
-| `NCBI_API_KEY` | Optional NCBI API key. |
+## Output files
 
-### Biology/Target Agent environment
-
-| Variable | Purpose |
-|---|---|
-| `GROQ_API_KEY` | Groq API key used by the Target Agent (needed for LLM features). |
-| `GROQ_MODEL` | Groq model name; defaults to `openai/gpt-oss-120b`. |
-| `CONTACT_EMAIL` | Optional contact email sent in the NCBI/EBI User-Agent. |
-| `ORGANISM_ID` | NCBI taxonomy ID; defaults to `9606` (human). |
-| `MAX_PAPERS` | Maximum literature papers; defaults to `10`. |
-| `MAX_LIGANDS` | Maximum ligands; defaults to `8`. |
-| `MAX_PATHWAYS` | Maximum pathways; defaults to `8`. |
-| `CACHE_DIR` | API and LLM response cache directory. |
-| `OUTPUT_DIR` | Report directory; defaults to `outputs`. |
-
-## Run the Literature Agent
-
-Basic run (uses ChEMBL, PubMed, and Europe PMC):
-
-```powershell
-python -m agents.literature_agent.run_live "EGFR" "non-small cell lung cancer"
-```
-
-The optional third positional argument selects sources. Available sources are
-`chembl`, `pubmed`, and `europepmc`:
-
-```powershell
-# All sources
-python -m agents.literature_agent.run_live "EGFR" "non-small cell lung cancer" "chembl,pubmed,europepmc"
-
-# One source
-python -m agents.literature_agent.run_live "EGFR" "non-small cell lung cancer" "chembl"
-python -m agents.literature_agent.run_live "EGFR" "non-small cell lung cancer" "pubmed"
-python -m agents.literature_agent.run_live "EGFR" "non-small cell lung cancer" "europepmc"
-
-# Two sources
-python -m agents.literature_agent.run_live "EGFR" "non-small cell lung cancer" "chembl,pubmed"
-python -m agents.literature_agent.run_live "EGFR" "non-small cell lung cancer" "chembl,europepmc"
-python -m agents.literature_agent.run_live "EGFR" "non-small cell lung cancer" "pubmed,europepmc"
-```
-
-Use `--out` to write to a specific JSON file instead of the automatically named
-report:
-
-```powershell
-python -m agents.literature_agent.run_live "EGFR" "non-small cell lung cancer" --out outputs\egfr_literature.json
-```
-
-The terminal shows a short running message and a completion message with the report
-path. Detailed papers, claims, and any source errors are saved in the JSON report.
-
-Show command help:
-
-```powershell
-python -m agents.literature_agent.run_live --help
-```
-
-## Run the Biology/Target Agent
-
-Give a target and disease. The gene symbol is optional:
-
-```powershell
-python -m agents.target_agent --target "EGFR" --gene EGFR --disease "non-small cell lung cancer"
-python -m agents.target_agent --target "EGFR" --disease "non-small cell lung cancer"
-python -m agents.target_agent --gene EGFR --disease "non-small cell lung cancer"
-```
-
-Or pass a free-text objective for the agent's LLM to parse:
-
-```powershell
-python -m agents.target_agent --objective "Find small-molecule inhibitors for EGFR in non-small cell lung cancer"
-```
-
-Optional flags:
-
-```powershell
-# Print the complete report to the console as well as saving it
-python -m agents.target_agent --target EGFR --disease "non-small cell lung cancer" --print
-
-# Bypass the API/LLM cache for this run
-python -m agents.target_agent --target EGFR --disease "non-small cell lung cancer" --no-cache
-
-# Choose the output directory (this is a directory, not a filename)
-python -m agents.target_agent --target EGFR --disease "non-small cell lung cancer" --out outputs
-
-# Assign a custom run ID
-python -m agents.target_agent --target EGFR --disease "non-small cell lung cancer" --run-id egfr_lung_cancer_01
-
-# Show command help
-python -m agents.target_agent --help
-```
-
-The Target Agent saves reports to `OUTPUT_DIR` (default `outputs`). Its report
-filename includes the run ID, agent name, and sanitized target/disease labels.
-In the terminal it shows a short running message and a completion status with the
-report path; detailed warnings and report data remain in the saved JSON. Use
-`--print` only when you want the full JSON echoed to the terminal.
-
-## Molecule Agent
-
-The Molecule Agent uses the Target Agent's resolved target to find associated
-compounds in ChEMBL, then enriches compound names and PubChem CIDs using
-PubChem. It does not rank compounds by potency; candidate prioritization is
-handled separately by the Prediction Agent.
-
-The normal way to run it is as part of the integrated workflow:
-
-```bash
-python main.py examples/requests/integrated.json
-```
-
-In an integrated run, Literature runs first and hands supported, source-linked
-claims to Target. After target resolution, Molecule retrieves up to 10 candidate
-compounds. The existing feedback evaluator must accept the batch before
-Prediction runs for a supported target with candidates. The
-Molecule result is saved as `molecule_agent.json` in that run's timestamped
-`outputs/integrated/` directory.
-
-To run its standalone demo from the repository root:
-
-```bash
-python -m agents.molecule_agent.molecule_agent
-```
-
-The standalone script defaults to BACE1; change `selected_target` in
-`agents/molecule_agent/molecule_agent.py` to `DPP4` to run the other built-in
-example. Molecule resolves its ChEMBL target using the supplied UniProt ID and
-requires network access to ChEMBL and PubChem. No API key is required for these
-public endpoints. See [the Molecule Agent README](agents/molecule_agent/README.md)
-for its input format, output details, and limitations.
-
-## Run both agents
-
-Run the agents one after the other from the repository root. Each loads its own
-environment file and writes a separate report:
-
-```powershell
-python -m agents.literature_agent.run_live "EGFR" "non-small cell lung cancer"
-python -m agents.target_agent --target "EGFR" --gene EGFR --disease "non-small cell lung cancer"
-```
-
-Automatically generated report names resemble:
+Open the absolute path printed after **Result:** in the VS Code terminal. Each run gets its own timestamped folder:
 
 ```text
-outputs\run_2026_10_04_001_literature_agent_egfr_non_small_cell_lung_cancer.json
-outputs\run_2026_10_04_001_target_agent_egfr_non_small_cell_lung_cancer.json
+outputs/integrated/<run-folder>/
+  integrated_pipeline.json   Combined result, statuses, and counts
+  literature_agent.json      Papers, claims, and source errors
+  target_agent.json          Resolved target, evidence, and warnings
+  molecule_agent.json        Candidate batch or failure details
+  molecule_evaluation.json   Verdict and attempt count, when evaluated
+  prediction_agent.json      Rankings, or why Prediction was skipped
 ```
 
-Each agent maintains its run counter independently. The Literature Agent can also
-be used as a LangGraph node via `build_literature_graph`; the Target Agent exposes
-`target_agent_node` from `agents.target_agent.langgraph_node`.
+Start with `integrated_pipeline.json`, then open the individual stage file for any warning or failure. The output stays on your machine unless you share it.
 
-## Run agents with JSON input
-
-The root `main.py` accepts a JSON request file (or `-` to read JSON from standard
-input). Choose `"target"`, `"literature"`, `"both"`, or `"integrated"` in the
-`agent` field.
-
-Target Agent request:
-
-```json
-{
-  "agent": "target",
-  "target": "EGFR",
-  "gene": "EGFR",
-  "disease": "non-small cell lung cancer",
-  "options": {
-    "run_id": "egfr-lung-01",
-    "output_dir": "outputs",
-    "no_cache": false
-  }
-}
-```
-
-Literature Agent request:
-
-```json
-{
-  "agent": "literature",
-  "target": "EGFR",
-  "disease": "non-small cell lung cancer",
-  "objective": "inhibitors",
-  "options": {
-    "sources": ["chembl", "pubmed", "europepmc"],
-    "max_papers": 8,
-    "fast": true
-  }
-}
-```
-
-Run a request file or pipe a request to stdin:
+## Tests and Git workflow
 
 ```powershell
-python main.py request.json
-Get-Content request.json | python main.py -
+python -m pytest -q
 ```
 
-Use `"agent": "both"` to run both against the same target and disease. The JSON
-result is printed to stdout; unless `options.output_file` is provided, each
-agent also saves its usual report under `outputs/` (or `options.output_dir`).
-With `output_file`, the JSON result is saved at that path instead. The
-`output_file` option must name a file; `output_dir` must name a directory.
-Set `"fast": true` to limit literature searching to one query, reduce Target
-Agent source limits, and use shorter network timeouts with fewer retries. Fast
-mode defaults to three literature papers, but an explicit `max_papers` value
-overrides that limit. For example, `"fast": true` with `"max_papers": 8` requests
-up to eight papers. This can produce less complete reports; omit fast mode for
-the full search. Existing agent-specific CLI commands continue to work unchanged.
+These tests use fixtures rather than requiring live API keys. Passing them verifies the code paths, not live provider availability. For a live check, try BACE1 or DPP4 and inspect all four stage statuses in the saved result.
 
-Use `"agent": "integrated"` for Literature → Target → Molecule → Prediction.
-The Molecule Agent uses its existing feedback and retry loop before Prediction:
+- Keep integration changes on `integrated-agents`. Do not commit or push to `main`.
+- Stage only the files you intend to share. Check `git diff --cached --name-only` before committing.
+- Keep `.env`, virtual environments, caches, and generated outputs out of commits. Some old output JSON is already tracked, so `.gitignore` alone will not keep new edits to those files out of a commit.
 
-```json
-{
-  "agent": "integrated",
-  "gene": "BACE1",
-  "disease": "Alzheimer's Disease",
-  "options": {
-    "fast": true,
-    "max_papers": 3
-  }
-}
-```
-
-Each integrated run saves separate JSON files in a timestamped folder under
-`outputs/integrated/` (or under `options.output_dir/integrated/` when configured):
-`target_agent.json`, `molecule_agent.json`, `prediction_agent.json`,
-`literature_agent.json`, `molecule_evaluation.json` when the Molecule Agent is
-reached, and `integrated_pipeline.json`. If `options.output_file`
-is provided, an additional copy of the combined result is written to that path.
-The included Prediction Agent only supports BACE1 and DPP4 and uses demo training
-labels; other targets still receive target, molecule, and literature results,
-but prediction is marked as skipped. Treat predictions as demo prioritization
-only, not scientific evidence.
-
-Literature starts using the target and disease in the request. Target reuses
-supported claims with a known paper and a matching quote; it still resolves the
-canonical target itself. If Literature is unavailable or returns no papers,
-Target uses its normal profiling flow and the combined run is marked partial if
-the downstream stages finish. Target failure stops Molecule and Prediction.
-
-The existing Molecule evaluator controls the next handoff: `PASS` and `WARNING`
-allow Prediction; `FAIL` blocks it and preserves the evaluation report. Unsupported
-targets or empty accepted batches skip Prediction and make the run partial. Provider
-and model limitations remain visible in the relevant stage results.
-
-## Tests
-
-The test suites use fake API/LLM responses and can be run offline:
-
-```powershell
-python -m unittest discover -s tests
-python -m pytest agents\literature_agent\tests
-python -m unittest discover -s agents\target_agent\tests
-```
+For more detail: [CLI runner](main.py) · [Literature code](agents/literature_agent/) · [Target Agent](agents/target_agent/README.md) · [Molecule Agent](agents/molecule_agent/README.md) · [Prediction Agent](agents/prediction_agent/README.md).
