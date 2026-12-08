@@ -175,6 +175,19 @@ files.
 
 For the full integrated workflow, run this from the repository root:
 
+```powershell
+python main.py --target BACE1
+python main.py --target DPP4
+python main.py --target EGFR --disease "lung cancer"
+```
+
+Only BACE1 and DPP4 have default diseases and Prediction demo models. A custom
+target requires `--disease`; Prediction is skipped if the target has no model.
+Integrated runs show stage progress and print the absolute path to the saved
+result, not the JSON body. Use `--json` if you also want JSON on stdout.
+
+The JSON request form still works:
+
 ```bash
 python main.py examples/requests/integrated.json
 ```

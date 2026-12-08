@@ -126,8 +126,7 @@ class JsonRequestTests(unittest.TestCase):
             "[1/4] Literature Agent: running", "[1/4] Literature Agent: SUCCESS",
             "[2/4] Target Agent: running", "[2/4] Target Agent: SUCCESS",
             "[3/4] Molecule Agent + Feedback: running",
-            "[3/4] Molecule Agent + Feedback: evaluation WARNING (2 attempt(s))",
-            "[4/4] Prediction Agent: checking candidates and target support",
+            "[4/4] Prediction Agent: running",
             "[4/4] Prediction Agent: SUCCESS",
         ]
         positions = [messages.index(line) for line in expected]
@@ -222,6 +221,38 @@ class JsonRequestTests(unittest.TestCase):
         n, ids = import_verified_claims(report, store, max_papers=3)
         self.assertEqual((n, len(ids)), (1, 1))
         self.assertEqual(store.all()[0]["source"], "PubMed:123")
+
+    def test_cli_target_default_prints_only_the_result_path(self):
+        report = {"status": "success", "output_directory": "outputs/integrated/run-demo"}
+        with (
+            patch.object(main, "run_request", return_value=report) as run,
+            patch("sys.stdout", new_callable=io.StringIO) as output,
+        ):
+            self.assertEqual(main.main(["--target", "bace1"]), 0)
+        request = run.call_args.args[0]
+        self.assertEqual(request["target"], "BACE1")
+        self.assertEqual(request["disease"], "Alzheimer's Disease")
+        self.assertEqual(output.getvalue().splitlines(), [
+            f"Result: {Path(report['output_directory'], 'integrated_pipeline.json').resolve()}"
+        ])
+
+    def test_cli_custom_target_and_json_opt_in(self):
+        report = {"status": "partial", "output_directory": "outputs/integrated/run-demo"}
+        with (
+            patch.object(main, "run_request", return_value=report) as run,
+            patch("sys.stdout", new_callable=io.StringIO) as output,
+            patch("sys.stderr", new_callable=io.StringIO) as terminal,
+        ):
+            self.assertEqual(main.main(["--target", "EGFR", "--disease", "lung cancer", "--json"]), 0)
+        self.assertEqual(run.call_args.args[0]["target"], "EGFR")
+        self.assertEqual(run.call_args.args[0]["disease"], "lung cancer")
+        self.assertEqual(json.loads(output.getvalue()), report)
+        self.assertIn("integrated_pipeline.json", terminal.getvalue())
+
+    def test_cli_requires_disease_for_custom_target(self):
+        with patch.object(main, "run_request") as run, patch("sys.stderr", new_callable=io.StringIO):
+            self.assertEqual(main.main(["--target", "EGFR"]), 2)
+        run.assert_not_called()
 
     def test_rejects_unknown_fields_and_invalid_options(self):
         with self.assertRaisesRegex(ValueError, "Unknown request field"):

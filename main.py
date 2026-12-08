@@ -3,14 +3,16 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
-from contextlib import redirect_stdout
+from contextlib import redirect_stderr, redirect_stdout
 from datetime import datetime
 from pathlib import Path
 from typing import Any
 
 
 AGENTS = {"target", "literature", "both", "integrated"}
+DEMO_DISEASES = {"BACE1": "Alzheimer's Disease", "DPP4": "Type 2 Diabetes"}
 SOURCES = {"chembl", "pubmed", "europepmc"}
 REQUEST_KEYS = {"agent", "target", "gene", "disease", "objective", "options"}
 OPTION_KEYS = {"run_id", "output_dir", "output_file", "no_cache", "sources", "max_papers", "fast"}
@@ -217,12 +219,16 @@ def _save_json(data: dict, path: Path) -> None:
     path.write_text(json.dumps(data, indent=2, ensure_ascii=False), encoding="utf-8")
 
 
+def _quiet_call(fn, *args, **kwargs):
+    # Integrated runs show stage progress instead of dumping individual agent logs.
+    with open(os.devnull, "w", encoding="utf-8") as sink, redirect_stdout(sink), redirect_stderr(sink):
+        return fn(*args, **kwargs)
+
+
 def _evaluate_molecules(molecule_input: dict) -> dict:
     from agents.molecule_agent.feedback_evaluator import run_with_feedback
 
-    # Keep the JSON request CLI's stdout machine-readable.
-    with redirect_stdout(sys.stderr):
-        return run_with_feedback(molecule_input)
+    return _quiet_call(run_with_feedback, molecule_input)
 
 
 def _predict_molecules(molecule_result: dict, gene_symbol: str) -> dict:
@@ -240,9 +246,7 @@ def _predict_molecules(molecule_result: dict, gene_symbol: str) -> dict:
     from agents.prediction_agent.agents.prediction_agent.agent import PredictionAgent
 
     training_dir = Path(__file__).resolve().parent / "data" / "sample"
-    print("[4/4] Prediction Agent: ranking candidates", file=sys.stderr, flush=True)
-    with redirect_stdout(sys.stderr):
-        return PredictionAgent(str(training_dir)).run(molecule_result)
+    return _quiet_call(lambda: PredictionAgent(str(training_dir)).run(molecule_result))
 
 
 def _run_integrated(request: dict) -> dict:
@@ -306,7 +310,7 @@ def _run_integrated(request: dict) -> dict:
     # Literature uses the requested target and disease; Target still resolves canonical IDs.
     progress("literature_agent", "running")
     try:
-        lit = _run_literature(stage_request("literature_agent"))
+        lit = _quiet_call(_run_literature, stage_request("literature_agent"))
         lit = {**lit, "status": "partial" if lit.get("errors") or not lit.get("papers") else "success"}
     except (Exception, SystemExit) as exc:
         # Do not copy provider exceptions into reports; they can contain credentials or URLs.
@@ -318,8 +322,8 @@ def _run_integrated(request: dict) -> dict:
 
     progress("target_agent", "running")
     try:
-        target_report = _run_target(
-            stage_request("target_agent"), literature_report=lit if lit.get("papers") else None,
+        target_report = _quiet_call(
+            _run_target, stage_request("target_agent"), literature_report=lit if lit.get("papers") else None,
         )
     except Exception as exc:
         target_report = {"status": "failed",
@@ -348,8 +352,6 @@ def _run_integrated(request: dict) -> dict:
     record("molecule_evaluation", {key: feedback.get(key) for key in (
         "cycle_id", "status", "reason", "attempt_count", "evaluation", "feedback",
     )})
-    progress("molecule_agent", f"evaluation {feedback.get('status', 'UNKNOWN')} "
-             f"({feedback.get('attempt_count') or 0} attempt(s))")
     molecule_result = feedback.get("molecule_output") or {}
     if (feedback.get("status") not in ("PASS", "WARNING")
             or molecule_result.get("status") != "success"
@@ -360,7 +362,7 @@ def _run_integrated(request: dict) -> dict:
     record("molecule_agent", molecule_result)
 
     if molecule_result["candidate_molecules"]:
-        progress("prediction_agent", "checking candidates and target support")
+        progress("prediction_agent", "running")
     try:
         prediction = _predict_molecules(molecule_result, target["gene_symbol"])
     except Exception as exc:
@@ -390,27 +392,50 @@ def run_request(request: dict) -> dict:
         path = Path(output_file)
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(json.dumps(result, indent=2, ensure_ascii=False), encoding="utf-8")
-        print(f"Result saved to: {path}", file=sys.stderr)
-    if agent == "integrated":
-        print(f"Integrated agent outputs saved to: {result['output_directory']}", file=sys.stderr)
+        if agent != "integrated":
+            print(f"Result saved to: {path}", file=sys.stderr)
     return result
 
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
-        description="Run a MolecuLens agent using a JSON request file, or '-' for stdin."
+        description="Run MolecuLens with --target, a JSON request file, or stdin.",
     )
-    parser.add_argument("request", help="Path to request JSON, or '-' to read from stdin.")
+    parser.add_argument("request", nargs="?", help="Path to request JSON, or '-' to read stdin.")
+    parser.add_argument("--target", help="Target name or gene symbol for the integrated pipeline.")
+    parser.add_argument("--disease", help="Disease for --target (defaults for BACE1 and DPP4).")
+    parser.add_argument("--json", action="store_true", help="Also print the full result JSON.")
     args = parser.parse_args(argv)
+    if (args.request is None) == (args.target is None):
+        parser.error("Provide either a JSON request or --target, not both.")
+    if args.disease is not None and args.target is None:
+        parser.error("--disease requires --target.")
 
     try:
-        request = load_request(args.request)
+        if args.target is not None:
+            target = args.target.strip()
+            if not target:
+                raise ValueError("--target cannot be empty.")
+            demo_name = target.upper()
+            disease = (args.disease or DEMO_DISEASES.get(demo_name) or "").strip()
+            if not disease:
+                raise ValueError("--disease is required for targets other than BACE1 and DPP4.")
+            request = validate_request({
+                "agent": "integrated", "target": demo_name if demo_name in DEMO_DISEASES else target,
+                "disease": disease, "options": {"fast": True},
+            })
+        else:
+            request = load_request(args.request)
     except (OSError, json.JSONDecodeError, ValueError) as exc:
         print(f"Invalid request: {exc}", file=sys.stderr)
         return 2
 
     result = run_request(request)
-    print(json.dumps(result, indent=2, ensure_ascii=False))
+    if request["agent"] == "integrated":
+        report = (Path(result["output_directory"]) / "integrated_pipeline.json").resolve()
+        print(f"Result: {report}", file=sys.stderr if args.json else sys.stdout, flush=True)
+    if request["agent"] != "integrated" or args.json:
+        print(json.dumps(result, indent=2, ensure_ascii=False))
     target_result = result if request["agent"] == "target" else result.get(
         "target_agent" if request["agent"] == "integrated" else "target"
     )
